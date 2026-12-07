@@ -60,6 +60,12 @@ tools/
 
 ## Dirección de arte de la home
 
+- **Hero de la home** (`.qb-hero--foto`): la foto del taller (técnicos bajo los autos en los elevadores) ocupa todo el
+  hero; no hay panel azul. En escritorio el texto va sobre un degradado azul-noche cuyo borde sigue la diagonal de
+  −10.6°. En móvil la foto va arriba, limpia y grande (recorte cuadrado propio, `01-hero-taller-m`), y se funde con el
+  texto. El contraste del texto sobre la foto se midió píxel a píxel: mínimo 4.6:1. Las páginas internas mantienen su hero.
+- **Fotos con orden:** todas son rectángulos limpios, sin cortes diagonales que corten personas o vehículos, y en
+  pocas proporciones: 4:5 para las series verticales, 16:9 para fotos sueltas y panorámica para las de ancho completo.
 - **Odómetro** (`partials/cifras.html`, también en `flotas.html`): «050000» en tambores que ruedan hasta la cifra al entrar
   en pantalla. El cero de la izquierda está apagado y el tambor de las unidades es naranja (el que sigue girando).
   Sin JavaScript o con movimiento reducido, los tambores ya muestran la cifra final. El lector de pantalla lee
@@ -68,9 +74,10 @@ tools/
   el cursor o el foco (solo CSS, `:has()`); en móvil cada fila lleva su miniatura. Los `id` `servicio-*` se mantienen.
 - **Flotas como orden de trabajo:** lo que incluye el servicio, como una hoja de taller sobre la foto del asesor.
 - **Así trabajamos** (`#como-trabajamos`): los 4 pasos de la visita (recibimos, encontramos la causa, te explicamos,
-  hacemos el trabajo), con fotos en paralelogramo a −10.6°. Va numerado porque es un orden real.
-- **Por qué Quick & Better:** panorámica del equipo con el borde inferior en diagonal, y 3 razones en lista, sin íconos.
-- **Dentro del taller:** mosaico de 5 fotos (pintura, cabina, lavado, detalle de pintura, secado).
+  hacemos el trabajo), con 4 fotos verticales iguales. Va numerado porque es un orden real.
+- **Por qué Quick & Better:** panorámica del asesor revisando las unidades, y 3 razones en lista, sin íconos.
+- **Dentro del taller:** una panorámica del área de pintura y debajo 4 fotos verticales iguales (cabina, lavado,
+  detalle de pintura, secado).
 - Menos antetítulos: solo donde dicen algo que el título no dice.
 
 ## Fotos: cómo reemplazarlas
@@ -85,24 +92,25 @@ En WordPress puede salir de un campo ACF.
 1. Crea `assets/img/originales/` y coloca allí cada foto con el **mismo nombre base** (JPG o PNG en buena resolución).
 2. Ejecuta `python3 tools/imagenes.py optimizar` (requiere `pip install Pillow`).
    El script recorta cada foto al aspect ratio correcto (centrado) y genera el JPG y el WebP en todos los tamaños.
+   **Nunca amplía:** el tamaño final de cada espacio cabe dentro del original (las fotos del cliente miden 2000 px
+   por el lado mayor), y hay variantes para móvil y pantallas retina, con un enfoque suave tras reducir.
+3. Si cambiaste tamaños en `FOTOS`, ejecuta `python3 tools/imagenes.py srcset`: reescribe en todas las páginas los
+   `srcset`, el preload del hero y el `width`/`height` de cada `<img>` con las variantes reales.
 
 | Archivo | Tamaño final | Qué debe mostrar |
 |---|---|---|
-| `01-hero-diagnostico` | 1600×900 hoy · 2400×1350 con foto horizontal (16:9) | Técnico con escáner explicando el diagnóstico al cliente. **Sujeto en el tercio derecho**: a la izquierda va el panel azul |
-| `02-diagnostico` | 1200×800 (3:2) | Escáner conectado al OBD / pantalla con datos |
-| `03-mantenimiento` | 1200×800 | Cambio de aceite / filtros, auto en elevador |
-| `04-reparacion` | 1200×800 | Técnico trabajando en motor o caja |
-| `05-pintura` | 1200×800 | Auto en cabina de pintura / horno |
-| `06-pickup` · `07-furgoneta` · `08-camion` | 1200×900 (4:3) | Cada tipo de vehículo comercial en el taller (deja aire abajo a la izquierda: ahí va la etiqueta) |
-| `09-flota-patio` | 1200×675 (16:9) | Varias unidades de una flota (hero de `flotas.html` y foto de flotas en la home) |
-| `10-asesor-checklist` | 1200×675 (16:9) | Asesor con checklist junto a las unidades (foto de flotas en la home) |
-| `11-grua` | 1200×800 | Grúa trasladando un vehículo |
-| `12-equipo` | 1600×700 | Técnicos trabajando en los elevadores (panorámica de «Por qué Quick & Better») |
-| `18-recepcion` · `19-inspeccion` · `20-explicacion` · `21-trabajo` | 800×1000 (4:5) | Los 4 pasos de «Así trabajamos» |
-| `22-taller-pintura` | 1600×680 | Área de pintura (foto ancha de «Dentro del taller») |
-| `23-cabina` · `24-lavado` · `25-pintura-detalle` · `26-secado` | 800×1000 (4:5) | Resto del mosaico «Dentro del taller» |
-| `13-sede-salamanca` · `14-sede-lamolina` | 1200×675 (16:9) | Fachada de cada sede, reconocible desde la calle (ya tienen las fotos reales que envió el cliente) |
-| `15-blog-mantenimiento` · `16-blog-diagnostico` · `17-blog-flotas` | 1200×675 (16:9) | Fotos de los artículos del blog |
+| `01-hero-taller` | 2000×1116 (+ 1280 y 1600) | Hero de la home en escritorio: técnicos trabajando bajo autos en los elevadores |
+| `01-hero-taller-m` | 1116×1116 (+ 480 y 760) | Recorte cuadrado de la misma foto para el hero en móvil (sale del mismo original) |
+| `02-diagnostico` … `05-pintura` | 1600×1067 (3:2) | Fotos de cada servicio (`servicio.html`); sus versiones `-v` (1080×1350, 4:5) van en la lista de servicios de la home |
+| `06-pickup` · `07-furgoneta` · `08-camion` | 860×645 (4:3) | Cada vehículo comercial frente a la sede (encuadre cerrado con `RECORTE`) |
+| `09-flota-patio` | 1600×900 (16:9) | Furgoneta, camión y pick-up frente a la sede La Molina (hero de `flotas.html` y foto de flotas en la home) |
+| `10-asesor-checklist` | 2000×875 (panorámica) | Asesor con checklist junto a las unidades («Por qué Quick & Better») |
+| `11-grua` | 1200×800 | Grúa trasladando un vehículo (placeholder, sin uso) |
+| `18-recepcion` · `19-inspeccion` · `20-explicacion` · `21-trabajo` | 1080×1350 (4:5) | Los 4 pasos de «Así trabajamos» |
+| `22-taller-pintura` | 2000×848 (panorámica) | Área de pintura (foto ancha de «Dentro del taller») |
+| `23-cabina` · `24-lavado` · `25-pintura-detalle` · `26-secado` | 1080×1350 (4:5) | Las 4 verticales de «Dentro del taller» |
+| `13-sede-salamanca` · `14-sede-lamolina` | 1080×608 · 1200×675 (16:9) | Fachada de cada sede (fotos reales del cliente; la de Salamanca llegó a 1080 px) |
+| `15-blog-mantenimiento` · `16-blog-diagnostico` · `17-blog-flotas` | 1100×619 (16:9) | Fotos de los artículos del blog |
 | `clientes/logo-1.svg` … `logo-8.svg` | SVG (o PNG transparente de unos 400×160) | Logos de clientes, con su autorización |
 
 ## Datos por confirmar antes de publicar
@@ -187,10 +195,10 @@ reutilizando el mismo template-part y CSS, para que el equipo arme páginas desd
   menú móvil con trampa de foco, Esc y devolución del foco al botón.
 - `prefers-reduced-motion`: sin animaciones ni carrusel en movimiento. Sin JavaScript, el contenido y las cifras se ven igual.
 - Lighthouse (servidor con gzip y caché, como un hosting real), en móvil y escritorio:
-  - Con el rediseño de la home (odómetro, índice de servicios, orden de trabajo), en móvil: Home 99 en rendimiento
-    y 100 en accesibilidad, buenas prácticas y SEO. En escritorio, 100 en las cuatro. CLS 0–0.007.
+  - Con el hero a foto completa y las fotos en alta: Home 95 en rendimiento en móvil y 99 en escritorio; 100 en
+    accesibilidad, buenas prácticas y SEO. Flotas y Servicio, 97–99 en móvil. CLS 0.
 - Pruebas de punta a punta de la home: 35 (incluye el odómetro armado, rodando y en la cifra final sin JS
   o con movimiento reducido, y el cambio de foto de servicios).
 - Chat: 28 pruebas de punta a punta (flujos, mensajes de WhatsApp, formulario prellenado, teclado, móvil, movimiento
   reducido) y axe sin incidencias con el chat abierto.
-  - Optimiza cada foto nueva con `tools/imagenes.py` (calidad 78–82, WebP).
+  - Optimiza cada foto nueva con `tools/imagenes.py` (WebP calidad 78; el hero móvil, 70).

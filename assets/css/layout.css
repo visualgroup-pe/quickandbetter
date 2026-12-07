@@ -269,6 +269,85 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   Hero de la home (.qb-hero--foto): la foto es la protagonista y ocupa todo el
+   hero. El texto va sobre un degradado azul-noche, sin panel sólido.
+   -------------------------------------------------------------------------- */
+.qb-hero--foto {
+  background: var(--azul-noche);
+}
+
+/* Móvil: la foto arriba, grande y limpia (sin texto encima); se funde en
+   azul-noche y el texto empieza sobre el final del fundido. */
+.qb-hero--foto {
+  --hero-foto-m: min(100vw, 34rem);
+}
+
+.qb-hero--foto .qb-hero__media {
+  inset: 0 0 auto;
+  height: var(--hero-foto-m);
+}
+
+.qb-hero--foto .qb-hero__media img {
+  object-position: var(--foco-movil, 50% 50%);
+}
+
+.qb-hero--foto .qb-hero__media::after {
+  background: linear-gradient(180deg, rgba(3, 25, 42, 0) 55%, rgba(3, 25, 42, 0.9) 88%, var(--azul-noche) 100%);
+}
+
+.qb-hero--foto .qb-hero__inner {
+  padding-top: calc(var(--hero-foto-m) - 1.25rem);
+  padding-bottom: 0;
+}
+
+.qb-hero--foto .qb-hero__panel {
+  padding: 0 var(--gutter) clamp(2.5rem, 8vw, 4rem);
+  background: none;
+  clip-path: none;
+}
+
+.qb-hero--foto .qb-hero__content {
+  text-shadow: 0 1px 12px rgba(3, 25, 42, 0.45);
+}
+
+@media (min-width: 1024px) {
+  .qb-hero--foto .qb-hero__media {
+    inset: 0;
+    height: auto;
+  }
+
+  .qb-hero--foto .qb-hero__media img {
+    object-position: var(--foco, 50% 50%);
+  }
+
+  /* Escritorio: degradado lateral cuyo borde sigue la diagonal de −10.6° */
+  .qb-hero--foto .qb-hero__media::after {
+    display: block;
+    background: linear-gradient(
+      100.6deg,
+      rgba(3, 25, 42, 0.94) 0%,
+      rgba(3, 25, 42, 0.9) 36%,
+      rgba(3, 25, 42, 0.55) 52%,
+      rgba(3, 25, 42, 0) 70%
+    );
+  }
+
+  .qb-hero--foto .qb-hero__inner {
+    padding-top: 0;
+    min-height: clamp(36rem, calc(100svh - var(--alto-header) - var(--alto-topbar)), 52rem);
+  }
+
+  .qb-hero--foto .qb-hero__panel {
+    width: min(48%, 38rem);
+    padding: var(--sp-8) 0;
+  }
+
+  .qb-hero--foto .qb-hero__panel::before {
+    display: none;
+  }
+}
+
 /* ==========================================================================
    SECTION: vehículos comerciales
    ========================================================================== */

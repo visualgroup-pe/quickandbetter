@@ -21,9 +21,10 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <!-- LCP: la foto del hero se pide antes que todo -->
-<link rel="preload" as="image" type="image/webp" fetchpriority="high"
-      imagesrcset="assets/img/01-hero-diagnostico-800.webp 800w, assets/img/01-hero-diagnostico.webp 1600w"
-      imagesizes="100vw">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-width: 1023.98px)"
+      imagesrcset="assets/img/01-hero-taller-m-480.webp 480w, assets/img/01-hero-taller-m-760.webp 760w, assets/img/01-hero-taller-m.webp 1116w" imagesizes="min(100vw, 34rem)">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(min-width: 1024px)"
+      imagesrcset="assets/img/01-hero-taller-1280.webp 1280w, assets/img/01-hero-taller-1600.webp 1600w, assets/img/01-hero-taller.webp 2000w" imagesizes="100vw">
 <!-- INCLUDE:head -->
 <meta name="theme-color" content="#082b4a">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -170,7 +171,7 @@
   <div class="qb-header">
     <div class="qb-container qb-header__inner">
       <a class="qb-header__logo" href="index.html" aria-label="Quick &amp; Better — Inicio">
-        <img src="assets/img/logo-qb.svg" alt="Quick &amp; Better · Disfruta tu vehículo" width="918" height="286">
+        <img src="assets/img/logo-qb.svg" alt="Quick &amp; Better · Disfruta tu vehículo" width="918" height="286" fetchpriority="high">
       </a>
 
       <nav class="qb-nav" aria-label="Principal">
@@ -267,11 +268,13 @@
 <main id="contenido">
 
   <!-- SECTION: hero -->
-  <section class="qb-hero" id="inicio" aria-labelledby="hero-title">
-    <div class="qb-hero__media" style="--foco-movil: 80% 45%">
+  <section class="qb-hero qb-hero--foto" id="inicio" aria-labelledby="hero-title">
+    <div class="qb-hero__media">
       <picture>
-        <source type="image/webp" srcset="assets/img/01-hero-diagnostico-800.webp 800w, assets/img/01-hero-diagnostico.webp 1600w" sizes="100vw">
-        <img src="assets/img/01-hero-diagnostico.jpg" srcset="assets/img/01-hero-diagnostico-800.jpg 800w, assets/img/01-hero-diagnostico.jpg 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" decoding="async" alt="Técnico de Quick &amp; Better revisa con una lámpara el acabado de una camioneta en la cabina de pintura">
+        <source type="image/webp" media="(max-width: 1023.98px)" srcset="assets/img/01-hero-taller-m-480.webp 480w, assets/img/01-hero-taller-m-760.webp 760w, assets/img/01-hero-taller-m.webp 1116w" sizes="min(100vw, 34rem)">
+        <source type="image/jpeg" media="(max-width: 1023.98px)" srcset="assets/img/01-hero-taller-m-480.jpg 480w, assets/img/01-hero-taller-m-760.jpg 760w, assets/img/01-hero-taller-m.jpg 1116w" sizes="min(100vw, 34rem)">
+        <source type="image/webp" srcset="assets/img/01-hero-taller-1280.webp 1280w, assets/img/01-hero-taller-1600.webp 1600w, assets/img/01-hero-taller.webp 2000w" sizes="100vw">
+        <img src="assets/img/01-hero-taller-1280.jpg" srcset="assets/img/01-hero-taller-1280.jpg 1280w, assets/img/01-hero-taller-1600.jpg 1600w, assets/img/01-hero-taller.jpg 2000w" sizes="100vw" width="2000" height="1116" fetchpriority="high" decoding="async" alt="Cuatro técnicos de Quick &amp; Better trabajan bajo tres autos levantados en los elevadores del taller">
       </picture>
     </div>
     <div class="qb-container qb-hero__inner">
@@ -334,16 +337,16 @@
 
       <!-- Foto que acompaña al servicio activo (escritorio). Solo decorativa: cada servicio tiene su texto. -->
       <div class="qb-svc__media" aria-hidden="true">
-        <div class="qb-svc__photo" data-svc="diagnostico"><picture><source type="image/webp" srcset="assets/img/02-diagnostico-v-480.webp 480w, assets/img/02-diagnostico-v.webp 800w" sizes="(min-width: 1280px) 460px, 38vw"><img src="assets/img/02-diagnostico-v-480.jpg" srcset="assets/img/02-diagnostico-v-480.jpg 480w, assets/img/02-diagnostico-v.jpg 800w" sizes="(min-width: 1280px) 460px, 38vw" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></div>
-        <div class="qb-svc__photo" data-svc="mantenimiento"><picture><source type="image/webp" srcset="assets/img/03-mantenimiento-v-480.webp 480w, assets/img/03-mantenimiento-v.webp 800w" sizes="(min-width: 1280px) 460px, 38vw"><img src="assets/img/03-mantenimiento-v-480.jpg" srcset="assets/img/03-mantenimiento-v-480.jpg 480w, assets/img/03-mantenimiento-v.jpg 800w" sizes="(min-width: 1280px) 460px, 38vw" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></div>
-        <div class="qb-svc__photo" data-svc="reparacion"><picture><source type="image/webp" srcset="assets/img/04-reparacion-v-480.webp 480w, assets/img/04-reparacion-v.webp 800w" sizes="(min-width: 1280px) 460px, 38vw"><img src="assets/img/04-reparacion-v-480.jpg" srcset="assets/img/04-reparacion-v-480.jpg 480w, assets/img/04-reparacion-v.jpg 800w" sizes="(min-width: 1280px) 460px, 38vw" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></div>
-        <div class="qb-svc__photo" data-svc="pintura"><picture><source type="image/webp" srcset="assets/img/05-pintura-v-480.webp 480w, assets/img/05-pintura-v.webp 800w" sizes="(min-width: 1280px) 460px, 38vw"><img src="assets/img/05-pintura-v-480.jpg" srcset="assets/img/05-pintura-v-480.jpg 480w, assets/img/05-pintura-v.jpg 800w" sizes="(min-width: 1280px) 460px, 38vw" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></div>
+        <div class="qb-svc__photo" data-svc="diagnostico"><picture><source type="image/webp" srcset="assets/img/02-diagnostico-v-480.webp 480w, assets/img/02-diagnostico-v-800.webp 800w, assets/img/02-diagnostico-v.webp 1080w" sizes="(min-width: 1280px) 460px, 34vw"><img src="assets/img/02-diagnostico-v-480.jpg" srcset="assets/img/02-diagnostico-v-480.jpg 480w, assets/img/02-diagnostico-v-800.jpg 800w, assets/img/02-diagnostico-v.jpg 1080w" sizes="(min-width: 1280px) 460px, 34vw" width="1080" height="1350" loading="lazy" decoding="async" alt=""></picture></div>
+        <div class="qb-svc__photo" data-svc="mantenimiento"><picture><source type="image/webp" srcset="assets/img/03-mantenimiento-v-480.webp 480w, assets/img/03-mantenimiento-v-800.webp 800w, assets/img/03-mantenimiento-v.webp 1080w" sizes="(min-width: 1280px) 460px, 34vw"><img src="assets/img/03-mantenimiento-v-480.jpg" srcset="assets/img/03-mantenimiento-v-480.jpg 480w, assets/img/03-mantenimiento-v-800.jpg 800w, assets/img/03-mantenimiento-v.jpg 1080w" sizes="(min-width: 1280px) 460px, 34vw" width="1080" height="1350" loading="lazy" decoding="async" alt=""></picture></div>
+        <div class="qb-svc__photo" data-svc="reparacion"><picture><source type="image/webp" srcset="assets/img/04-reparacion-v-480.webp 480w, assets/img/04-reparacion-v-800.webp 800w, assets/img/04-reparacion-v.webp 1080w" sizes="(min-width: 1280px) 460px, 34vw"><img src="assets/img/04-reparacion-v-480.jpg" srcset="assets/img/04-reparacion-v-480.jpg 480w, assets/img/04-reparacion-v-800.jpg 800w, assets/img/04-reparacion-v.jpg 1080w" sizes="(min-width: 1280px) 460px, 34vw" width="1080" height="1350" loading="lazy" decoding="async" alt=""></picture></div>
+        <div class="qb-svc__photo" data-svc="pintura"><picture><source type="image/webp" srcset="assets/img/05-pintura-v-480.webp 480w, assets/img/05-pintura-v-800.webp 800w, assets/img/05-pintura-v.webp 1080w" sizes="(min-width: 1280px) 460px, 34vw"><img src="assets/img/05-pintura-v-480.jpg" srcset="assets/img/05-pintura-v-480.jpg 480w, assets/img/05-pintura-v-800.jpg 800w, assets/img/05-pintura-v.jpg 1080w" sizes="(min-width: 1280px) 460px, 34vw" width="1080" height="1350" loading="lazy" decoding="async" alt=""></picture></div>
       </div>
 
       <ul class="qb-svc__list" role="list" data-reveal-group>
         <li class="qb-svc__item" id="servicio-diagnostico" data-svc="diagnostico" data-reveal>
           <a class="qb-svc__link" href="servicio.html">
-            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/02-diagnostico-v-480.webp 480w, assets/img/02-diagnostico-v.webp 800w" sizes="96px"><img src="assets/img/02-diagnostico-v-480.jpg" srcset="assets/img/02-diagnostico-v-480.jpg 480w, assets/img/02-diagnostico-v.jpg 800w" sizes="96px" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></span>
+            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/02-diagnostico-v-480.webp 480w, assets/img/02-diagnostico-v-800.webp 800w, assets/img/02-diagnostico-v.webp 1080w" sizes="80px"><img src="assets/img/02-diagnostico-v-480.jpg" srcset="assets/img/02-diagnostico-v-480.jpg 480w, assets/img/02-diagnostico-v-800.jpg 800w, assets/img/02-diagnostico-v.jpg 1080w" sizes="80px" width="1080" height="1350" loading="lazy" decoding="async" alt=""></picture></span>
             <span class="qb-svc__text">
               <span class="qb-svc__name">Diagnóstico Avanzado</span>
               <span class="qb-svc__desc">Escáner, afinamiento electrónico, diagnóstico 360 y revisión pre-compra.</span>
@@ -353,7 +356,7 @@
         </li>
         <li class="qb-svc__item" id="servicio-mantenimiento" data-svc="mantenimiento" data-reveal>
           <a class="qb-svc__link" href="#contacto" data-servicio="mantenimiento">
-            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/03-mantenimiento-v-480.webp 480w, assets/img/03-mantenimiento-v.webp 800w" sizes="96px"><img src="assets/img/03-mantenimiento-v-480.jpg" srcset="assets/img/03-mantenimiento-v-480.jpg 480w, assets/img/03-mantenimiento-v.jpg 800w" sizes="96px" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></span>
+            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/03-mantenimiento-v-480.webp 480w, assets/img/03-mantenimiento-v-800.webp 800w, assets/img/03-mantenimiento-v.webp 1080w" sizes="80px"><img src="assets/img/03-mantenimiento-v-480.jpg" srcset="assets/img/03-mantenimiento-v-480.jpg 480w, assets/img/03-mantenimiento-v-800.jpg 800w, assets/img/03-mantenimiento-v.jpg 1080w" sizes="80px" width="1080" height="1350" loading="lazy" decoding="async" alt=""></picture></span>
             <span class="qb-svc__text">
               <span class="qb-svc__name">Mantenimiento Preventivo</span>
               <span class="qb-svc__desc">Express, menor y mayor, según el kilometraje de tu vehículo.</span>
@@ -363,7 +366,7 @@
         </li>
         <li class="qb-svc__item" id="servicio-reparacion" data-svc="reparacion" data-reveal>
           <a class="qb-svc__link" href="#contacto" data-servicio="reparacion">
-            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/04-reparacion-v-480.webp 480w, assets/img/04-reparacion-v.webp 800w" sizes="96px"><img src="assets/img/04-reparacion-v-480.jpg" srcset="assets/img/04-reparacion-v-480.jpg 480w, assets/img/04-reparacion-v.jpg 800w" sizes="96px" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></span>
+            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/04-reparacion-v-480.webp 480w, assets/img/04-reparacion-v-800.webp 800w, assets/img/04-reparacion-v.webp 1080w" sizes="80px"><img src="assets/img/04-reparacion-v-480.jpg" srcset="assets/img/04-reparacion-v-480.jpg 480w, assets/img/04-reparacion-v-800.jpg 800w, assets/img/04-reparacion-v.jpg 1080w" sizes="80px" width="1080" height="1350" loading="lazy" decoding="async" alt=""></picture></span>
             <span class="qb-svc__text">
               <span class="qb-svc__name">Reparación Especializada</span>
               <span class="qb-svc__desc">Mantenimiento correctivo de motor, caja y sistemas del vehículo.</span>
@@ -373,7 +376,7 @@
         </li>
         <li class="qb-svc__item" id="servicio-pintura" data-svc="pintura" data-reveal>
           <a class="qb-svc__link" href="#contacto" data-servicio="carroceria-pintura">
-            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/05-pintura-v-480.webp 480w, assets/img/05-pintura-v.webp 800w" sizes="96px"><img src="assets/img/05-pintura-v-480.jpg" srcset="assets/img/05-pintura-v-480.jpg 480w, assets/img/05-pintura-v.jpg 800w" sizes="96px" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></span>
+            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/05-pintura-v-480.webp 480w, assets/img/05-pintura-v-800.webp 800w, assets/img/05-pintura-v.webp 1080w" sizes="80px"><img src="assets/img/05-pintura-v-480.jpg" srcset="assets/img/05-pintura-v-480.jpg 480w, assets/img/05-pintura-v-800.jpg 800w, assets/img/05-pintura-v.jpg 1080w" sizes="80px" width="1080" height="1350" loading="lazy" decoding="async" alt=""></picture></span>
             <span class="qb-svc__text">
               <span class="qb-svc__name">Carrocería y Pintura</span>
               <span class="qb-svc__desc">Planchado y pintura en horno, tratamiento cerámico, undercoating y zincado.</span>
@@ -393,22 +396,22 @@
       <h2 class="qb-steps__heading" id="como-trabajamos-title" data-reveal>Así trabajamos</h2>
       <ol class="qb-steps__list" role="list" data-reveal-group>
         <li class="qb-steps__item" data-reveal>
-          <div class="qb-steps__photo"><picture><source type="image/webp" srcset="assets/img/18-recepcion-480.webp 480w, assets/img/18-recepcion.webp 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 25vw, 70vw"><img src="assets/img/18-recepcion-480.jpg" srcset="assets/img/18-recepcion-480.jpg 480w, assets/img/18-recepcion.jpg 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 25vw, 70vw" width="800" height="1000" loading="lazy" decoding="async" alt="Un cliente entrega las llaves de su auto a un técnico de Quick &amp; Better en el patio del taller"></picture></div>
+          <div class="qb-steps__photo"><picture><source type="image/webp" srcset="assets/img/18-recepcion-360.webp 360w, assets/img/18-recepcion-480.webp 480w, assets/img/18-recepcion-800.webp 800w, assets/img/18-recepcion.webp 1080w" sizes="(min-width: 1280px) 302px, (min-width: 768px) 23vw, 45vw"><img src="assets/img/18-recepcion-480.jpg" srcset="assets/img/18-recepcion-360.jpg 360w, assets/img/18-recepcion-480.jpg 480w, assets/img/18-recepcion-800.jpg 800w, assets/img/18-recepcion.jpg 1080w" sizes="(min-width: 1280px) 302px, (min-width: 768px) 23vw, 45vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Un cliente entrega las llaves de su auto a un técnico de Quick &amp; Better en el patio del taller"></picture></div>
           <h3 class="qb-steps__title">Recibimos tu vehículo</h3>
           <p class="qb-steps__text">Nos cuentas qué notas y lo dejas en buenas manos.</p>
         </li>
         <li class="qb-steps__item" data-reveal>
-          <div class="qb-steps__photo"><picture><source type="image/webp" srcset="assets/img/19-inspeccion-480.webp 480w, assets/img/19-inspeccion.webp 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 25vw, 70vw"><img src="assets/img/19-inspeccion-480.jpg" srcset="assets/img/19-inspeccion-480.jpg 480w, assets/img/19-inspeccion.jpg 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 25vw, 70vw" width="800" height="1000" loading="lazy" decoding="async" alt="Técnico inspecciona con una lámpara la parte de abajo de una camioneta levantada en el elevador"></picture></div>
+          <div class="qb-steps__photo"><picture><source type="image/webp" srcset="assets/img/19-inspeccion-360.webp 360w, assets/img/19-inspeccion-480.webp 480w, assets/img/19-inspeccion-800.webp 800w, assets/img/19-inspeccion.webp 1080w" sizes="(min-width: 1280px) 302px, (min-width: 768px) 23vw, 45vw"><img src="assets/img/19-inspeccion-480.jpg" srcset="assets/img/19-inspeccion-360.jpg 360w, assets/img/19-inspeccion-480.jpg 480w, assets/img/19-inspeccion-800.jpg 800w, assets/img/19-inspeccion.jpg 1080w" sizes="(min-width: 1280px) 302px, (min-width: 768px) 23vw, 45vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Técnico inspecciona con una lámpara la parte de abajo de una camioneta levantada en el elevador"></picture></div>
           <h3 class="qb-steps__title">Encontramos la causa</h3>
           <p class="qb-steps__text">Lo revisamos con diagnóstico antes de reparar.</p>
         </li>
         <li class="qb-steps__item" data-reveal>
-          <div class="qb-steps__photo"><picture><source type="image/webp" srcset="assets/img/20-explicacion-480.webp 480w, assets/img/20-explicacion.webp 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 25vw, 70vw"><img src="assets/img/20-explicacion-480.jpg" srcset="assets/img/20-explicacion-480.jpg 480w, assets/img/20-explicacion.jpg 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 25vw, 70vw" width="800" height="1000" loading="lazy" decoding="async" alt="Técnico muestra en una tablet el diagnóstico a un cliente junto a su auto"></picture></div>
+          <div class="qb-steps__photo"><picture><source type="image/webp" srcset="assets/img/20-explicacion-360.webp 360w, assets/img/20-explicacion-480.webp 480w, assets/img/20-explicacion-800.webp 800w, assets/img/20-explicacion.webp 1080w" sizes="(min-width: 1280px) 302px, (min-width: 768px) 23vw, 45vw"><img src="assets/img/20-explicacion-480.jpg" srcset="assets/img/20-explicacion-360.jpg 360w, assets/img/20-explicacion-480.jpg 480w, assets/img/20-explicacion-800.jpg 800w, assets/img/20-explicacion.jpg 1080w" sizes="(min-width: 1280px) 302px, (min-width: 768px) 23vw, 45vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Técnico muestra en una tablet el diagnóstico a un cliente junto a su auto"></picture></div>
           <h3 class="qb-steps__title">Te explicamos las opciones</h3>
           <p class="qb-steps__text">Antes de empezar sabes qué tiene tu vehículo y qué opciones tienes.</p>
         </li>
         <li class="qb-steps__item" data-reveal>
-          <div class="qb-steps__photo"><picture><source type="image/webp" srcset="assets/img/21-trabajo-480.webp 480w, assets/img/21-trabajo.webp 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 25vw, 70vw"><img src="assets/img/21-trabajo-480.jpg" srcset="assets/img/21-trabajo-480.jpg 480w, assets/img/21-trabajo.jpg 800w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 25vw, 70vw" width="800" height="1000" loading="lazy" decoding="async" alt="Dos técnicos de Quick &amp; Better trabajan bajo un auto levantado en el elevador"></picture></div>
+          <div class="qb-steps__photo"><picture><source type="image/webp" srcset="assets/img/21-trabajo-360.webp 360w, assets/img/21-trabajo-480.webp 480w, assets/img/21-trabajo-800.webp 800w, assets/img/21-trabajo.webp 1080w" sizes="(min-width: 1280px) 302px, (min-width: 768px) 23vw, 45vw"><img src="assets/img/21-trabajo-480.jpg" srcset="assets/img/21-trabajo-360.jpg 360w, assets/img/21-trabajo-480.jpg 480w, assets/img/21-trabajo-800.jpg 800w, assets/img/21-trabajo.jpg 1080w" sizes="(min-width: 1280px) 302px, (min-width: 768px) 23vw, 45vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Dos técnicos de Quick &amp; Better trabajan bajo un auto levantado en el elevador"></picture></div>
           <h3 class="qb-steps__title">Hacemos el trabajo</h3>
           <p class="qb-steps__text">En nuestras sedes de Salamanca (Ate) y La Molina.</p>
         </li>
@@ -437,8 +440,8 @@
         <figure class="qb-vehicle" data-reveal>
           <div class="qb-media qb-media--4x3">
             <picture>
-              <source type="image/webp" srcset="assets/img/06-pickup-600.webp 600w, assets/img/06-pickup.webp 1200w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw">
-              <img src="assets/img/06-pickup-600.jpg" srcset="assets/img/06-pickup-600.jpg 600w, assets/img/06-pickup.jpg 1200w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw" width="1200" height="900" loading="lazy" decoding="async" alt="Pick-up plateada frente a la sede La Molina de Quick &amp; Better">
+              <source type="image/webp" srcset="assets/img/06-pickup-600.webp 600w, assets/img/06-pickup.webp 860w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw">
+              <img src="assets/img/06-pickup-600.jpg" srcset="assets/img/06-pickup-600.jpg 600w, assets/img/06-pickup.jpg 860w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw" width="860" height="645" loading="lazy" decoding="async" alt="Pick-up plateada frente a la sede La Molina de Quick &amp; Better">
             </picture>
           </div>
           <figcaption class="qb-vehicle__caption">Pick-ups</figcaption>
@@ -446,8 +449,8 @@
         <figure class="qb-vehicle" data-reveal>
           <div class="qb-media qb-media--4x3">
             <picture>
-              <source type="image/webp" srcset="assets/img/07-furgoneta-600.webp 600w, assets/img/07-furgoneta.webp 1200w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw">
-              <img src="assets/img/07-furgoneta-600.jpg" srcset="assets/img/07-furgoneta-600.jpg 600w, assets/img/07-furgoneta.jpg 1200w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw" width="1200" height="900" loading="lazy" decoding="async" alt="Furgoneta comercial blanca frente al taller">
+              <source type="image/webp" srcset="assets/img/07-furgoneta-600.webp 600w, assets/img/07-furgoneta.webp 860w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw">
+              <img src="assets/img/07-furgoneta-600.jpg" srcset="assets/img/07-furgoneta-600.jpg 600w, assets/img/07-furgoneta.jpg 860w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw" width="860" height="645" loading="lazy" decoding="async" alt="Furgoneta comercial blanca frente al taller">
             </picture>
           </div>
           <figcaption class="qb-vehicle__caption">Furgonetas y minivans</figcaption>
@@ -455,8 +458,8 @@
         <figure class="qb-vehicle" data-reveal>
           <div class="qb-media qb-media--4x3">
             <picture>
-              <source type="image/webp" srcset="assets/img/08-camion-600.webp 600w, assets/img/08-camion.webp 1200w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw">
-              <img src="assets/img/08-camion-600.jpg" srcset="assets/img/08-camion-600.jpg 600w, assets/img/08-camion.jpg 1200w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw" width="1200" height="900" loading="lazy" decoding="async" alt="Camión liviano con furgón de carga frente al taller">
+              <source type="image/webp" srcset="assets/img/08-camion-600.webp 600w, assets/img/08-camion.webp 860w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw">
+              <img src="assets/img/08-camion-600.jpg" srcset="assets/img/08-camion-600.jpg 600w, assets/img/08-camion.jpg 860w" sizes="(min-width: 1280px) 410px, (min-width: 768px) 33vw, 100vw" width="860" height="645" loading="lazy" decoding="async" alt="Camión liviano con furgón de carga frente al taller">
             </picture>
           </div>
           <figcaption class="qb-vehicle__caption">Camiones livianos</figcaption>
@@ -481,8 +484,8 @@
       <div class="qb-fleet__visual">
         <div class="qb-fleet__photo">
           <picture>
-            <source type="image/webp" srcset="assets/img/10-asesor-checklist-600.webp 600w, assets/img/10-asesor-checklist.webp 1200w" sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 100vw">
-            <img src="assets/img/10-asesor-checklist-600.jpg" srcset="assets/img/10-asesor-checklist-600.jpg 600w, assets/img/10-asesor-checklist.jpg 1200w" sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Asesor de Quick &amp; Better revisa un checklist junto a una fila de vehículos estacionados en el taller">
+            <source type="image/webp" srcset="assets/img/09-flota-patio-600.webp 600w, assets/img/09-flota-patio-1000.webp 1000w, assets/img/09-flota-patio.webp 1600w" sizes="(min-width: 1280px) 705px, (min-width: 1024px) 55vw, 100vw">
+            <img src="assets/img/09-flota-patio-600.jpg" srcset="assets/img/09-flota-patio-600.jpg 600w, assets/img/09-flota-patio-1000.jpg 1000w, assets/img/09-flota-patio.jpg 1600w" sizes="(min-width: 1280px) 705px, (min-width: 1024px) 55vw, 100vw" width="1600" height="900" loading="lazy" decoding="async" alt="Una furgoneta, un camión liviano y una pick-up estacionados frente a la sede La Molina de Quick &amp; Better">
           </picture>
         </div>
 
@@ -511,8 +514,8 @@
     <div class="qb-container qb-why2__grid">
       <div class="qb-why2__media" data-reveal>
         <picture>
-          <source type="image/webp" srcset="assets/img/12-equipo-800.webp 800w, assets/img/12-equipo.webp 1600w" sizes="(min-width: 1280px) 1200px, 100vw">
-          <img src="assets/img/12-equipo-800.jpg" srcset="assets/img/12-equipo-800.jpg 800w, assets/img/12-equipo.jpg 1600w" sizes="(min-width: 1280px) 1200px, 100vw" width="1600" height="700" loading="lazy" decoding="async" alt="Cuatro técnicos de Quick &amp; Better trabajan bajo tres autos levantados en los elevadores del taller">
+          <source type="image/webp" srcset="assets/img/10-asesor-checklist-800.webp 800w, assets/img/10-asesor-checklist-1280.webp 1280w, assets/img/10-asesor-checklist.webp 2000w" sizes="(min-width: 1280px) 1280px, 100vw">
+          <img src="assets/img/10-asesor-checklist-800.jpg" srcset="assets/img/10-asesor-checklist-800.jpg 800w, assets/img/10-asesor-checklist-1280.jpg 1280w, assets/img/10-asesor-checklist.jpg 2000w" sizes="(min-width: 1280px) 1280px, 100vw" width="2000" height="875" loading="lazy" decoding="async" alt="Asesor de Quick &amp; Better revisa con su checklist una fila de vehículos estacionados en el taller">
         </picture>
       </div>
 
@@ -544,32 +547,32 @@
       <div class="qb-gallery__grid" data-reveal>
         <figure class="qb-gallery__item qb-gallery__item--a">
           <picture>
-            <source type="image/webp" srcset="assets/img/22-taller-pintura-800.webp 800w, assets/img/22-taller-pintura.webp 1600w" sizes="(min-width: 1024px) 50vw, 100vw">
-            <img src="assets/img/22-taller-pintura-800.jpg" srcset="assets/img/22-taller-pintura-800.jpg 800w, assets/img/22-taller-pintura.jpg 1600w" sizes="(min-width: 1024px) 50vw, 100vw" width="1600" height="680" loading="lazy" decoding="async" alt="Área de pintura del taller: un técnico pinta un auto deportivo, otro auto espera en la cabina y un tercero recibe pulido">
+            <source type="image/webp" srcset="assets/img/22-taller-pintura-800.webp 800w, assets/img/22-taller-pintura-1280.webp 1280w, assets/img/22-taller-pintura.webp 2000w" sizes="(min-width: 1280px) 1280px, 100vw">
+            <img src="assets/img/22-taller-pintura-800.jpg" srcset="assets/img/22-taller-pintura-800.jpg 800w, assets/img/22-taller-pintura-1280.jpg 1280w, assets/img/22-taller-pintura.jpg 2000w" sizes="(min-width: 1280px) 1280px, 100vw" width="2000" height="848" loading="lazy" decoding="async" alt="Área de pintura del taller: un técnico pinta un auto deportivo, otro auto espera en la cabina y un tercero recibe pulido">
           </picture>
         </figure>
         <figure class="qb-gallery__item qb-gallery__item--b">
           <picture>
-            <source type="image/webp" srcset="assets/img/23-cabina-480.webp 480w, assets/img/23-cabina.webp 800w" sizes="(min-width: 1024px) 25vw, 50vw">
-            <img src="assets/img/23-cabina-480.jpg" srcset="assets/img/23-cabina-480.jpg 480w, assets/img/23-cabina.jpg 800w" sizes="(min-width: 1024px) 25vw, 50vw" width="800" height="1000" loading="lazy" decoding="async" alt="Pick-up negra dentro de la cabina de pintura">
+            <source type="image/webp" srcset="assets/img/23-cabina-360.webp 360w, assets/img/23-cabina-480.webp 480w, assets/img/23-cabina-800.webp 800w, assets/img/23-cabina.webp 1080w" sizes="(min-width: 1280px) 308px, (min-width: 768px) 24vw, 50vw">
+            <img src="assets/img/23-cabina-480.jpg" srcset="assets/img/23-cabina-360.jpg 360w, assets/img/23-cabina-480.jpg 480w, assets/img/23-cabina-800.jpg 800w, assets/img/23-cabina.jpg 1080w" sizes="(min-width: 1280px) 308px, (min-width: 768px) 24vw, 50vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Pick-up negra dentro de la cabina de pintura">
           </picture>
         </figure>
         <figure class="qb-gallery__item qb-gallery__item--c">
           <picture>
-            <source type="image/webp" srcset="assets/img/24-lavado-480.webp 480w, assets/img/24-lavado.webp 800w" sizes="(min-width: 1024px) 25vw, 50vw">
-            <img src="assets/img/24-lavado-480.jpg" srcset="assets/img/24-lavado-480.jpg 480w, assets/img/24-lavado.jpg 800w" sizes="(min-width: 1024px) 25vw, 50vw" width="800" height="1000" loading="lazy" decoding="async" alt="Técnico lava con espuma y agua a presión un auto">
+            <source type="image/webp" srcset="assets/img/24-lavado-360.webp 360w, assets/img/24-lavado-480.webp 480w, assets/img/24-lavado-800.webp 800w, assets/img/24-lavado.webp 1080w" sizes="(min-width: 1280px) 308px, (min-width: 768px) 24vw, 50vw">
+            <img src="assets/img/24-lavado-480.jpg" srcset="assets/img/24-lavado-360.jpg 360w, assets/img/24-lavado-480.jpg 480w, assets/img/24-lavado-800.jpg 800w, assets/img/24-lavado.jpg 1080w" sizes="(min-width: 1280px) 308px, (min-width: 768px) 24vw, 50vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Técnico lava con espuma y agua a presión un auto">
           </picture>
         </figure>
         <figure class="qb-gallery__item qb-gallery__item--d">
           <picture>
-            <source type="image/webp" srcset="assets/img/25-pintura-detalle-480.webp 480w, assets/img/25-pintura-detalle.webp 800w" sizes="(min-width: 1024px) 25vw, 50vw">
-            <img src="assets/img/25-pintura-detalle-480.jpg" srcset="assets/img/25-pintura-detalle-480.jpg 480w, assets/img/25-pintura-detalle.jpg 800w" sizes="(min-width: 1024px) 25vw, 50vw" width="800" height="1000" loading="lazy" decoding="async" alt="Latas de pintura, vasos de mezcla y pistola de pintar frente a la cabina">
+            <source type="image/webp" srcset="assets/img/25-pintura-detalle-360.webp 360w, assets/img/25-pintura-detalle-480.webp 480w, assets/img/25-pintura-detalle-800.webp 800w, assets/img/25-pintura-detalle.webp 1080w" sizes="(min-width: 1280px) 308px, (min-width: 768px) 24vw, 50vw">
+            <img src="assets/img/25-pintura-detalle-480.jpg" srcset="assets/img/25-pintura-detalle-360.jpg 360w, assets/img/25-pintura-detalle-480.jpg 480w, assets/img/25-pintura-detalle-800.jpg 800w, assets/img/25-pintura-detalle.jpg 1080w" sizes="(min-width: 1280px) 308px, (min-width: 768px) 24vw, 50vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Latas de pintura, vasos de mezcla y pistola de pintar frente a la cabina">
           </picture>
         </figure>
         <figure class="qb-gallery__item qb-gallery__item--e">
           <picture>
-            <source type="image/webp" srcset="assets/img/26-secado-480.webp 480w, assets/img/26-secado.webp 800w" sizes="(min-width: 1024px) 25vw, 50vw">
-            <img src="assets/img/26-secado-480.jpg" srcset="assets/img/26-secado-480.jpg 480w, assets/img/26-secado.jpg 800w" sizes="(min-width: 1024px) 25vw, 50vw" width="800" height="1000" loading="lazy" decoding="async" alt="Técnico seca a mano una camioneta negra">
+            <source type="image/webp" srcset="assets/img/26-secado-360.webp 360w, assets/img/26-secado-480.webp 480w, assets/img/26-secado-800.webp 800w, assets/img/26-secado.webp 1080w" sizes="(min-width: 1280px) 308px, (min-width: 768px) 24vw, 50vw">
+            <img src="assets/img/26-secado-480.jpg" srcset="assets/img/26-secado-360.jpg 360w, assets/img/26-secado-480.jpg 480w, assets/img/26-secado-800.jpg 800w, assets/img/26-secado.jpg 1080w" sizes="(min-width: 1280px) 308px, (min-width: 768px) 24vw, 50vw" width="1080" height="1350" loading="lazy" decoding="async" alt="Técnico seca a mano una camioneta negra">
           </picture>
         </figure>
       </div>
@@ -768,8 +771,8 @@
 <article class="qb-sede" data-reveal aria-labelledby="sede-salamanca">
   <div class="qb-media qb-media--16x9">
     <picture>
-      <source type="image/webp" srcset="assets/img/13-sede-salamanca-600.webp 600w, assets/img/13-sede-salamanca.webp 1200w" sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw">
-      <img src="assets/img/13-sede-salamanca-600.jpg" srcset="assets/img/13-sede-salamanca-600.jpg 600w, assets/img/13-sede-salamanca.jpg 1200w" sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Fachada de la sede Salamanca de Quick &amp; Better en Ate, con el letrero sobre la entrada del taller">
+      <source type="image/webp" srcset="assets/img/13-sede-salamanca-600.webp 600w, assets/img/13-sede-salamanca.webp 1080w" sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw">
+      <img src="assets/img/13-sede-salamanca-600.jpg" srcset="assets/img/13-sede-salamanca-600.jpg 600w, assets/img/13-sede-salamanca.jpg 1080w" sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw" width="1080" height="608" loading="lazy" decoding="async" alt="Fachada de la sede Salamanca de Quick &amp; Better en Ate, con el letrero sobre la entrada del taller">
     </picture>
   </div>
   <div class="qb-sede__body">
@@ -851,8 +854,8 @@
         <article class="qb-card" data-reveal>
           <div class="qb-card__media qb-media qb-media--16x9">
             <picture>
-              <source type="image/webp" srcset="assets/img/15-blog-mantenimiento-600.webp 600w, assets/img/15-blog-mantenimiento.webp 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw">
-              <img src="assets/img/15-blog-mantenimiento-600.jpg" srcset="assets/img/15-blog-mantenimiento-600.jpg 600w, assets/img/15-blog-mantenimiento.jpg 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Técnico revisa con una lámpara el motor de una camioneta con el capó abierto">
+              <source type="image/webp" srcset="assets/img/15-blog-mantenimiento-600.webp 600w, assets/img/15-blog-mantenimiento.webp 1100w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw">
+              <img src="assets/img/15-blog-mantenimiento-600.jpg" srcset="assets/img/15-blog-mantenimiento-600.jpg 600w, assets/img/15-blog-mantenimiento.jpg 1100w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw" width="1100" height="619" loading="lazy" decoding="async" alt="Técnico revisa con una lámpara el motor de una camioneta con el capó abierto">
             </picture>
           </div>
           <div class="qb-card__body">
@@ -867,8 +870,8 @@
         <article class="qb-card" data-reveal>
           <div class="qb-card__media qb-media qb-media--16x9">
             <picture>
-              <source type="image/webp" srcset="assets/img/16-blog-diagnostico-600.webp 600w, assets/img/16-blog-diagnostico.webp 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw">
-              <img src="assets/img/16-blog-diagnostico-600.jpg" srcset="assets/img/16-blog-diagnostico-600.jpg 600w, assets/img/16-blog-diagnostico.jpg 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Técnico guía la entrada de una camioneta al taller">
+              <source type="image/webp" srcset="assets/img/16-blog-diagnostico-600.webp 600w, assets/img/16-blog-diagnostico.webp 1100w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw">
+              <img src="assets/img/16-blog-diagnostico-600.jpg" srcset="assets/img/16-blog-diagnostico-600.jpg 600w, assets/img/16-blog-diagnostico.jpg 1100w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw" width="1100" height="619" loading="lazy" decoding="async" alt="Técnico guía la entrada de una camioneta al taller">
             </picture>
           </div>
           <div class="qb-card__body">
@@ -883,8 +886,8 @@
         <article class="qb-card" data-reveal>
           <div class="qb-card__media qb-media qb-media--16x9">
             <picture>
-              <source type="image/webp" srcset="assets/img/17-blog-flotas-600.webp 600w, assets/img/17-blog-flotas.webp 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw">
-              <img src="assets/img/17-blog-flotas-600.jpg" srcset="assets/img/17-blog-flotas-600.jpg 600w, assets/img/17-blog-flotas.jpg 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw" width="1200" height="675" loading="lazy" decoding="async" alt="Técnico con una tablet camina por el patio del taller entre autos estacionados">
+              <source type="image/webp" srcset="assets/img/17-blog-flotas-600.webp 600w, assets/img/17-blog-flotas.webp 1100w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw">
+              <img src="assets/img/17-blog-flotas-600.jpg" srcset="assets/img/17-blog-flotas-600.jpg 600w, assets/img/17-blog-flotas.jpg 1100w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw" width="1100" height="619" loading="lazy" decoding="async" alt="Técnico con una tablet camina por el patio del taller entre autos estacionados">
             </picture>
           </div>
           <div class="qb-card__body">
