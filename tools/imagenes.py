@@ -34,7 +34,7 @@ FOTOS = {
     "06-pickup": (1200, 900, [600], "Pick-up de trabajo en el taller"),
     "07-furgoneta": (1200, 900, [600], "Furgoneta o minivan comercial"),
     "08-camion": (1200, 900, [600], "Camión liviano de reparto"),
-    "09-flota-patio": (1200, 800, [600], "Varias unidades de una flota en el patio"),
+    "09-flota-patio": (1200, 675, [600], "Varias unidades de una flota frente al taller"),
     "10-asesor-checklist": (1200, 800, [600], "Asesor con checklist / tablet junto a una unidad"),
     "11-grua": (1200, 800, [600], "Grúa trasladando un vehículo"),
     "12-equipo": (1200, 900, [600], "Equipo de técnicos con uniforme de la marca"),
@@ -66,6 +66,18 @@ FOCO = {
     "12-equipo": (0.5, 0.19),
     "13-sede-salamanca": (0.5, 0.15),  # conserva el letrero completo
     "14-sede-lamolina": (0.5, 0.5),
+    # Vehículos comerciales frente a la sede La Molina: el vehículo queda al centro
+    "06-pickup": (0.46, 0.5),
+    "07-furgoneta": (0.47, 0.5),
+    "08-camion": (0.49, 0.5),
+}
+
+# Recorte previo (x0, y0, x1, y1 en fracciones del original) para acercarse al tema
+# cuando la foto trae mucho cielo o fachada. Se aplica antes del encuadre final.
+RECORTE = {
+    "06-pickup": (0.235, 0.42, 0.685, 1.0),
+    "07-furgoneta": (0.245, 0.42, 0.695, 1.0),
+    "08-camion": (0.265, 0.42, 0.715, 1.0),
 }
 
 AZUL_MARCA = (8, 43, 74)
@@ -153,6 +165,9 @@ def cmd_optimizar():
         if not origen:
             continue
         img = ImageOps.exif_transpose(Image.open(origen)).convert("RGB")
+        if nombre in RECORTE:
+            x0, y0, x1, y1 = RECORTE[nombre]
+            img = img.crop((round(x0 * img.width), round(y0 * img.height), round(x1 * img.width), round(y1 * img.height)))
         img = ImageOps.fit(img, (w, h), Image.LANCZOS, centering=FOCO.get(nombre, (0.5, 0.5)) if not nombre.endswith("-v") else (0.5, 0.5))
         guardar(img, nombre, w, variantes)
         hechos += 1

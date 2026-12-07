@@ -72,9 +72,11 @@ tools/
 
 ## Fotos: cómo reemplazarlas
 
-Seis espacios ya tienen **fotos reales provisionales** (verticales, recortadas con el encuadre de `FOCO` en `tools/imagenes.py`):
-`01` hero (inspección con lámpara en cabina), `02` diagnóstico (tablet), `03` mantenimiento (aceite), `04` reparación
-(pulido de faro: **provisional**, falta una foto de motor o caja), `05` pintura (pistola en cabina) y `12` (tratamiento cerámico).
+Doce espacios ya tienen **fotos reales** (recortadas con el encuadre de `FOCO` y, si hace falta acercarse, `RECORTE`
+en `tools/imagenes.py`): `01` hero (inspección con lámpara en cabina), `02` diagnóstico (tablet), `03` mantenimiento
+(aceite), `04` reparación (pulido de faro: **provisional**, falta una foto de motor o caja), `05` pintura (pistola en
+cabina), `06` pick-up, `07` furgoneta y `08` camión (frente a la sede La Molina), `09` flota (las tres unidades juntas:
+hero de `flotas.html` y foto de la orden de trabajo en la home), `12` (tratamiento cerámico) y `13`/`14` fachadas de las sedes.
 El resto siguen siendo **placeholders de marca** con el nombre definitivo del archivo escrito.
 
 El encuadre del hero se ajusta por página con variables CSS en `.qb-hero__media`:
@@ -93,8 +95,8 @@ En WordPress puede salir de un campo ACF.
 | `04-reparacion` | 1200×800 | Técnico trabajando en motor o caja |
 | `05-pintura` | 1200×800 | Auto en cabina de pintura / horno |
 | `06-pickup` · `07-furgoneta` · `08-camion` | 1200×900 (4:3) | Cada tipo de vehículo comercial en el taller (deja aire abajo a la izquierda: ahí va la etiqueta) |
-| `09-flota-patio` | 1200×800 | Varias unidades de una flota en el patio (también es el hero de `flotas.html`) |
-| `10-asesor-checklist` | 1200×800 | Asesor con checklist o tablet junto a una unidad |
+| `09-flota-patio` | 1200×675 (16:9) | Varias unidades de una flota (hero de `flotas.html` y foto de flotas en la home) |
+| `10-asesor-checklist` | 1200×800 | Asesor con checklist o tablet junto a una unidad (hoy sin uso: reservado) |
 | `11-grua` | 1200×800 | Grúa trasladando un vehículo |
 | `12-equipo` | 1200×900 | Equipo de técnicos con uniforme (en la home se usa el recorte vertical `12-equipo-v`) |
 | `13-sede-salamanca` · `14-sede-lamolina` | 1200×675 (16:9) | Fachada de cada sede, reconocible desde la calle (ya tienen las fotos reales que envió el cliente) |
