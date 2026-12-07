@@ -1,6 +1,6 @@
 /* ==========================================================================
    Contadores animados al entrar en pantalla.
-   <span data-count="2.5" data-decimals="1">2.5</span>
+   <span data-count="50">50</span>  (decimales: data-decimals="1")
    El valor final está en el HTML (SEO y sin JS); el lector de pantalla
    lee el texto alternativo .qb-sr-only del contenedor.
    ========================================================================== */

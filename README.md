@@ -69,7 +69,7 @@ Las fotos actuales son **placeholders de marca** que llevan escrito el nombre de
 | `09-flota-patio` | 1200×800 | Varias unidades de una flota en el patio (también es el hero de `flotas.html`) |
 | `10-asesor-checklist` | 1200×800 | Asesor con checklist o tablet junto a una unidad |
 | `11-grua` | 1200×800 | Grúa trasladando un vehículo |
-| `12-equipo` | 1200×900 | Equipo de técnicos con uniforme (abajo a la izquierda va la placa «+10 años») |
+| `12-equipo` | 1200×900 | Equipo de técnicos con uniforme (abajo a la izquierda va la placa «+15 años») |
 | `13-sede-salamanca` · `14-sede-lamolina` | 1200×800 | Fachada de cada sede, reconocible desde la calle |
 | `15-blog-mantenimiento` · `16-blog-diagnostico` · `17-blog-flotas` | 1200×675 (16:9) | Fotos de los artículos del blog |
 | `clientes/logo-1.svg` … `logo-8.svg` | SVG (o PNG transparente de unos 400×160) | Logos de clientes, con su autorización |
