@@ -176,6 +176,23 @@
   text-wrap: pretty;
 }
 
+/* Slogan de la home: es corto, así que va en tamaño display. */
+.qb-hero__title--slogan {
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+/* Mensaje principal de la marca, justo bajo el slogan. */
+.qb-hero__lead {
+  font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--blanco);
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
 .qb-hero__text {
   font-size: var(--fs-lead);
   line-height: 1.6;
