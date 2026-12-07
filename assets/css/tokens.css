@@ -92,7 +92,7 @@
   /* ---------- Capas ---------- */
   --z-base: 1;
   --z-header: 100;
-  --z-nav-movil: 200;
+  --z-nav-movil: 400;
   --z-flotante: 300;
   --z-skip: 1000;
 

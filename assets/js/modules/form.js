@@ -133,6 +133,13 @@
   }
 
   function init() {
+    // Enlaces con data-servicio preseleccionan el servicio en el formulario
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-servicio]');
+      var sel = document.querySelector('[data-qb-form] select[name="servicio"]');
+      if (a && sel) sel.value = a.getAttribute('data-servicio');
+    });
+
     document.querySelectorAll('[data-qb-form]').forEach(function (form) {
       var tocados = {};
       var resumen = form.querySelector('[data-form-summary]');
