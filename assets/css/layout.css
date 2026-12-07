@@ -270,28 +270,6 @@
 }
 
 /* ==========================================================================
-   SECTION: cifras
-   ========================================================================== */
-.qb-stats {
-  background: var(--azul-noche);
-  color: var(--texto-tenue);
-  padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem);
-}
-
-.qb-stats__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-6) var(--sp-4);
-}
-
-@media (min-width: 768px) {
-  .qb-stats__list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--sp-4);
-  }
-}
-
-/* ==========================================================================
    SECTION: vehículos comerciales
    ========================================================================== */
 .qb-comerciales__intro {
@@ -319,69 +297,8 @@
 }
 
 /* ==========================================================================
-   SECTION: gestión de flota (filas alternadas)
+   Beneficios en cuadrícula (guía de estilos)
    ========================================================================== */
-.qb-rows {
-  display: grid;
-  gap: clamp(3rem, 2rem + 4vw, 6rem);
-}
-
-.qb-row {
-  display: grid;
-  gap: var(--sp-6);
-  align-items: center;
-}
-
-@media (min-width: 768px) {
-  .qb-row {
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 1rem + 3vw, 5rem);
-  }
-
-  .qb-row:nth-child(even) .qb-row__media {
-    order: 2;
-  }
-}
-
-.qb-row__body {
-  display: grid;
-  gap: var(--sp-4);
-  justify-items: start;
-}
-
-.qb-row__num {
-  font-size: clamp(3rem, 2.2rem + 3vw, 4.5rem);
-  font-weight: var(--fw-titulo);
-  font-style: italic;
-  line-height: 1;
-  color: var(--naranja-texto);
-  font-variant-numeric: tabular-nums;
-}
-
-.qb-rows__footer {
-  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
-  display: flex;
-  justify-content: center;
-}
-
-/* ==========================================================================
-   SECTION: por qué Quick & Better
-   ========================================================================== */
-.qb-why {
-  display: grid;
-  gap: clamp(2.5rem, 1.5rem + 4vw, 5rem);
-  align-items: center;
-}
-
-@media (min-width: 1024px) {
-  .qb-why {
-    grid-template-columns: 1.05fr 1fr;
-  }
-}
-
-.qb-why__content .qb-section-head {
-  margin-bottom: var(--sp-6);
-}
 
 .qb-benefits {
   display: grid;
@@ -392,11 +309,6 @@
   .qb-benefits {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-.qb-why__media {
-  position: relative;
-  overflow: hidden;
 }
 
 /* ==========================================================================

@@ -43,7 +43,17 @@ FOTOS = {
     "15-blog-mantenimiento": (1200, 675, [600], "Foto del artículo: mantenimiento preventivo"),
     "16-blog-diagnostico": (1200, 675, [600], "Foto del artículo: luces del tablero"),
     "17-blog-flotas": (1200, 675, [600], "Foto del artículo: gestión de flotas"),
+    # Versiones verticales 4:5 (lista de servicios y «por qué»). Salen del mismo original.
+    "02-diagnostico-v": (800, 1000, [480], "Diagnóstico (vertical)"),
+    "03-mantenimiento-v": (800, 1000, [480], "Mantenimiento (vertical)"),
+    "04-reparacion-v": (800, 1000, [480], "Reparación (vertical)"),
+    "05-pintura-v": (800, 1000, [480], "Pintura (vertical)"),
+    "12-equipo-v": (800, 1000, [480], "Equipo (vertical)"),
 }
+
+# Las versiones "-v" usan el original de su foto base (02-diagnostico-v → originales/02-diagnostico.*)
+def origen_de(nombre):
+    return nombre[:-2] if nombre.endswith("-v") else nombre
 
 # Punto de encuadre por foto (x, y de 0 a 1) para el recorte. Por defecto, centrado.
 # Las fotos provisionales son verticales: "y" elige qué franja horizontal se conserva.
@@ -137,11 +147,11 @@ def cmd_optimizar():
         sys.exit(f"Crea la carpeta {ORIGINALES} y coloca allí las fotos originales.")
     hechos = 0
     for nombre, (w, h, variantes, _) in FOTOS.items():
-        origen = next((p for p in ORIGINALES.glob(nombre + ".*") if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}), None)
+        origen = next((p for p in ORIGINALES.glob(origen_de(nombre) + ".*") if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}), None)
         if not origen:
             continue
         img = ImageOps.exif_transpose(Image.open(origen)).convert("RGB")
-        img = ImageOps.fit(img, (w, h), Image.LANCZOS, centering=FOCO.get(nombre, (0.5, 0.5)))
+        img = ImageOps.fit(img, (w, h), Image.LANCZOS, centering=FOCO.get(nombre, (0.5, 0.5)) if not nombre.endswith("-v") else (0.5, 0.5))
         guardar(img, nombre, w, variantes)
         hechos += 1
         print("ok", nombre)

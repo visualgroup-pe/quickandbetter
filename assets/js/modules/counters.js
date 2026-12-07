@@ -25,7 +25,32 @@
     window.requestAnimationFrame(paso);
   }
 
+  /* Odómetro: los tambores ya muestran la cifra final en el HTML.
+     Se "arman" en cero sin transición y, al verse, ruedan hasta su dígito. */
+  function odometros(reducido) {
+    var ventanas = document.querySelectorAll('[data-odometer]');
+    if (!ventanas.length || reducido || !('IntersectionObserver' in window)) return;
+
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        void e.target.offsetWidth; // fija la posición armada antes de soltar
+        e.target.classList.remove('is-armed');
+        e.target.classList.add('is-rolling');
+      });
+    }, { threshold: 0.5 });
+
+    ventanas.forEach(function (v) {
+      var tambores = v.querySelectorAll('.qb-odo__drum');
+      for (var i = 0; i < tambores.length; i++) tambores[i].style.setProperty('--i', i);
+      v.classList.add('is-armed');
+      io.observe(v);
+    });
+  }
+
   function init() {
+    odometros(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var contadores = document.querySelectorAll('[data-count]');
     if (!contadores.length) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;

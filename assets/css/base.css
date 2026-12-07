@@ -109,14 +109,24 @@ h1,
   font-size: var(--fs-h1);
 }
 
+/* Títulos de sección: rectos y compactos. La cursiva 800 queda para el hero,
+   el odómetro y el logo, así se nota cuando aparece. */
+h2,
+h3,
+h4,
+.qb-h2,
+.qb-h3 {
+  font-style: normal;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.022em;
+}
+
 /* ---------- Plata metálica (degradado de las letras del logo) ----------
    Títulos y cifras sobre fondos oscuros. El degradado se repite en cada línea (1lh)
    para que todas brillen igual. "color" queda como respaldo y referencia de contraste
    (el tono más oscuro, #a3adb7, da 6.3:1 sobre azul-marca y 4.9:1 sobre azul-luz). */
 .qb-metal,
-:is(.qb-dark, .qb-section--azul, .qb-section--noche, .qb-hero, .qb-page-hero, .qb-stats, .qb-footer, .qb-nav-mobile) :is(h1, h2, h3, .qb-h1, .qb-h2, .qb-h3),
-.qb-stat__num,
-.qb-plate__num,
+:is(.qb-dark, .qb-section--azul, .qb-section--noche, .qb-hero, .qb-page-hero, .qb-footer, .qb-nav-mobile) :is(h1, h2, h3, .qb-h1, .qb-h2, .qb-h3),
 .qb-nav-mobile__link,
 .qb-chat__title {
   color: var(--plata);
@@ -131,9 +141,7 @@ h1,
 
 @media (forced-colors: active), print {
   .qb-metal,
-  :is(.qb-dark, .qb-section--azul, .qb-section--noche, .qb-hero, .qb-page-hero, .qb-stats, .qb-footer, .qb-nav-mobile) :is(h1, h2, h3, .qb-h1, .qb-h2, .qb-h3),
-  .qb-stat__num,
-  .qb-plate__num,
+  :is(.qb-dark, .qb-section--azul, .qb-section--noche, .qb-hero, .qb-page-hero, .qb-footer, .qb-nav-mobile) :is(h1, h2, h3, .qb-h1, .qb-h2, .qb-h3),
   .qb-nav-mobile__link,
   .qb-chat__title {
     background: none;

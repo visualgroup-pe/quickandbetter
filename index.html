@@ -280,12 +280,6 @@
           <p class="qb-eyebrow">Servicio automotriz para personas y empresas</p>
           <h1 class="qb-hero__title qb-hero__title--slogan" id="hero-title">Disfruta tu vehículo</h1>
           <p class="qb-hero__lead">Aseguramos la continuidad operativa de empresas y emprendedores.</p>
-          <p class="qb-hero__text">Más de 15 años cuidando autos particulares, vehículos comerciales y flotas en nuestras sedes de Ate y La Molina.</p>
-          <ul class="qb-checks" role="list">
-            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Diagnóstico Avanzado</li>
-            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Mantenimiento Preventivo</li>
-            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Gestión de Flotas</li>
-          </ul>
           <div class="qb-hero__actions">
             <a class="qb-btn" href="#contacto">
               <svg class="qb-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
@@ -296,115 +290,101 @@
               WhatsApp 940 666 997
             </a>
           </div>
+          <ul class="qb-checks qb-checks--inline qb-hero__checks" role="list" aria-label="Especialidades">
+            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Diagnóstico Avanzado</li>
+            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Mantenimiento Preventivo</li>
+            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Gestión de Flotas</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
   <!-- INCLUDE:cifras -->
-<!-- SECTION: cifras -->
-  <section class="qb-stats" aria-label="Quick &amp; Better en cifras">
-    <div class="qb-container">
-      <ul class="qb-stats__list" role="list">
-        <li class="qb-stat">
-          <span class="qb-sr-only">Más de 15 años de experiencia</span>
-          <span class="qb-stat__num" aria-hidden="true"><span class="qb-stat__affix">+</span><span data-count="15">15</span></span>
-          <span class="qb-stat__label" aria-hidden="true">años de experiencia</span>
-        </li>
-        <li class="qb-stat">
-          <span class="qb-sr-only">Más de 50 000 vehículos atendidos</span>
-          <span class="qb-stat__num" aria-hidden="true"><span data-count="50">50</span><span class="qb-stat__affix">k+</span></span>
-          <span class="qb-stat__label" aria-hidden="true">vehículos atendidos</span>
-        </li>
-        <li class="qb-stat">
-          <span class="qb-sr-only">2 sedes en Lima Este</span>
-          <span class="qb-stat__num" aria-hidden="true"><span data-count="2">2</span></span>
-          <span class="qb-stat__label" aria-hidden="true">sedes en Lima Este</span>
-        </li>
-        <li class="qb-stat">
-          <span class="qb-sr-only">Servicio A1</span>
-          <span class="qb-stat__num" aria-hidden="true">A1</span>
-          <span class="qb-stat__label" aria-hidden="true">calidad de servicio</span>
-        </li>
+<!-- SECTION: cifras — el cuentakilómetros (template-parts/cifras.php) -->
+  <section class="qb-odo" aria-label="Quick &amp; Better en cifras">
+    <div class="qb-container qb-odo__inner">
+      <div class="qb-odo__meter">
+        <p class="qb-sr-only">Más de 50 000 vehículos atendidos</p>
+        <div class="qb-odo__window" aria-hidden="true" data-odometer>
+          <span class="qb-odo__drum qb-odo__drum--off" style="--d:0"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          <span class="qb-odo__drum" style="--d:5"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          <span class="qb-odo__drum" style="--d:0"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          <span class="qb-odo__drum" style="--d:0"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          <span class="qb-odo__drum" style="--d:0"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          <span class="qb-odo__drum qb-odo__drum--last" style="--d:0"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+        </div>
+        <p class="qb-odo__caption" aria-hidden="true">Vehículos atendidos <span>y contando</span></p>
+      </div>
+      <ul class="qb-odo__facts" role="list">
+        <li><strong>+15</strong> <span>años de experiencia</span></li>
+        <li><strong>2</strong> <span>sedes en Lima Este</span></li>
+        <li><strong>A1</strong> <span>calidad de servicio</span></li>
       </ul>
     </div>
   </section>
 <!-- /INCLUDE:cifras -->
 
   <!-- SECTION: servicios -->
-  <section class="qb-section qb-section--gris" id="servicios" aria-labelledby="servicios-title">
-    <div class="qb-container">
-      <div class="qb-section-head qb-section-head--split" data-reveal>
-        <p class="qb-eyebrow">Servicios principales</p>
-        <h2 id="servicios-title">Todo lo que tu vehículo necesita, en un solo taller</h2>
-        <p class="qb-lead">Primero entendemos qué tiene tu vehículo; luego te explicamos las opciones y hacemos el trabajo con el equipo adecuado.</p>
+  <section class="qb-section qb-svc" id="servicios" aria-labelledby="servicios-title">
+    <div class="qb-container qb-svc__grid">
+      <div class="qb-svc__head" data-reveal>
+        <h2 id="servicios-title">Lo que hacemos por tu vehículo</h2>
+        <p class="qb-lead">Primero encontramos la causa. Después te explicamos las opciones y hacemos el trabajo.</p>
       </div>
 
-      <div class="qb-grid qb-grid--cards" data-reveal-group>
-        <article class="qb-card" id="servicio-diagnostico" data-reveal>
-          <div class="qb-card__media qb-media qb-media--3x2">
-            <picture>
-              <source type="image/webp" srcset="assets/img/02-diagnostico-600.webp 600w, assets/img/02-diagnostico.webp 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw">
-              <img src="assets/img/02-diagnostico-600.jpg" srcset="assets/img/02-diagnostico-600.jpg 600w, assets/img/02-diagnostico.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico de Quick &amp; Better revisa en una tablet de diagnóstico los datos de una camioneta">
-            </picture>
-          </div>
-          <div class="qb-card__body">
-            <h3 class="qb-card__title">Diagnóstico Avanzado</h3>
-            <p class="qb-card__text">Escáner, afinamiento electrónico, diagnóstico 360 y revisión pre-compra para encontrar la causa real antes de reparar.</p>
-          </div>
-          <div class="qb-card__footer">
-            <a class="qb-link qb-card__link" href="servicio.html">Más información <span class="qb-sr-only">sobre Diagnóstico Avanzado</span><svg class="qb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          </div>
-        </article>
-
-        <article class="qb-card" id="servicio-mantenimiento" data-reveal>
-          <div class="qb-card__media qb-media qb-media--3x2">
-            <picture>
-              <source type="image/webp" srcset="assets/img/03-mantenimiento-600.webp 600w, assets/img/03-mantenimiento.webp 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw">
-              <img src="assets/img/03-mantenimiento-600.jpg" srcset="assets/img/03-mantenimiento-600.jpg 600w, assets/img/03-mantenimiento.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico de Quick &amp; Better revisa el nivel de aceite de una camioneta con el capó abierto">
-            </picture>
-          </div>
-          <div class="qb-card__body">
-            <h3 class="qb-card__title">Mantenimiento Preventivo</h3>
-            <p class="qb-card__text">Mantenimiento express, menor y mayor según el kilometraje, para evitar fallas y paradas inesperadas.</p>
-          </div>
-          <div class="qb-card__footer">
-            <a class="qb-link qb-card__link" href="#contacto" data-servicio="mantenimiento">Más información <span class="qb-sr-only">sobre Mantenimiento Preventivo</span><svg class="qb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          </div>
-        </article>
-
-        <article class="qb-card" id="servicio-reparacion" data-reveal>
-          <div class="qb-card__media qb-media qb-media--3x2">
-            <picture>
-              <source type="image/webp" srcset="assets/img/04-reparacion-600.webp 600w, assets/img/04-reparacion.webp 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw">
-              <img src="assets/img/04-reparacion-600.jpg" srcset="assets/img/04-reparacion-600.jpg 600w, assets/img/04-reparacion.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico de Quick &amp; Better pule el faro delantero de una camioneta">
-            </picture>
-          </div>
-          <div class="qb-card__body">
-            <h3 class="qb-card__title">Reparación Especializada</h3>
-            <p class="qb-card__text">Mantenimiento correctivo de motor, caja y sistemas del vehículo, con un plan de trabajo claro.</p>
-          </div>
-          <div class="qb-card__footer">
-            <a class="qb-link qb-card__link" href="#contacto" data-servicio="reparacion">Más información <span class="qb-sr-only">sobre Reparación Especializada</span><svg class="qb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          </div>
-        </article>
-
-        <article class="qb-card" id="servicio-pintura" data-reveal>
-          <div class="qb-card__media qb-media qb-media--3x2">
-            <picture>
-              <source type="image/webp" srcset="assets/img/05-pintura-600.webp 600w, assets/img/05-pintura.webp 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw">
-              <img src="assets/img/05-pintura-600.jpg" srcset="assets/img/05-pintura-600.jpg 600w, assets/img/05-pintura.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico de Quick &amp; Better con mascarilla pinta una camioneta con pistola en la cabina">
-            </picture>
-          </div>
-          <div class="qb-card__body">
-            <h3 class="qb-card__title">Carrocería y Pintura</h3>
-            <p class="qb-card__text">Planchado y pintura en horno, tratamiento cerámico, undercoating y zincado.</p>
-          </div>
-          <div class="qb-card__footer">
-            <a class="qb-link qb-card__link" href="#contacto" data-servicio="carroceria-pintura">Más información <span class="qb-sr-only">sobre Carrocería y Pintura</span><svg class="qb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          </div>
-        </article>
+      <!-- Foto que acompaña al servicio activo (escritorio). Solo decorativa: cada servicio tiene su texto. -->
+      <div class="qb-svc__media" aria-hidden="true">
+        <div class="qb-svc__photo" data-svc="diagnostico"><picture><source type="image/webp" srcset="assets/img/02-diagnostico-v-480.webp 480w, assets/img/02-diagnostico-v.webp 800w" sizes="(min-width: 1280px) 460px, 38vw"><img src="assets/img/02-diagnostico-v-480.jpg" srcset="assets/img/02-diagnostico-v-480.jpg 480w, assets/img/02-diagnostico-v.jpg 800w" sizes="(min-width: 1280px) 460px, 38vw" width="800" height="1000" loading="lazy" decoding="async" alt="" data-alt="Técnico de Quick &amp; Better revisa en una tablet de diagnóstico los datos de una camioneta"></picture></div>
+        <div class="qb-svc__photo" data-svc="mantenimiento"><picture><source type="image/webp" srcset="assets/img/03-mantenimiento-v-480.webp 480w, assets/img/03-mantenimiento-v.webp 800w" sizes="(min-width: 1280px) 460px, 38vw"><img src="assets/img/03-mantenimiento-v-480.jpg" srcset="assets/img/03-mantenimiento-v-480.jpg 480w, assets/img/03-mantenimiento-v.jpg 800w" sizes="(min-width: 1280px) 460px, 38vw" width="800" height="1000" loading="lazy" decoding="async" alt="" data-alt="Técnico de Quick &amp; Better revisa el nivel de aceite de una camioneta con el capó abierto"></picture></div>
+        <div class="qb-svc__photo" data-svc="reparacion"><picture><source type="image/webp" srcset="assets/img/04-reparacion-v-480.webp 480w, assets/img/04-reparacion-v.webp 800w" sizes="(min-width: 1280px) 460px, 38vw"><img src="assets/img/04-reparacion-v-480.jpg" srcset="assets/img/04-reparacion-v-480.jpg 480w, assets/img/04-reparacion-v.jpg 800w" sizes="(min-width: 1280px) 460px, 38vw" width="800" height="1000" loading="lazy" decoding="async" alt="" data-alt="Técnico de Quick &amp; Better pule el faro delantero de una camioneta"></picture></div>
+        <div class="qb-svc__photo" data-svc="pintura"><picture><source type="image/webp" srcset="assets/img/05-pintura-v-480.webp 480w, assets/img/05-pintura-v.webp 800w" sizes="(min-width: 1280px) 460px, 38vw"><img src="assets/img/05-pintura-v-480.jpg" srcset="assets/img/05-pintura-v-480.jpg 480w, assets/img/05-pintura-v.jpg 800w" sizes="(min-width: 1280px) 460px, 38vw" width="800" height="1000" loading="lazy" decoding="async" alt="" data-alt="Técnico de Quick &amp; Better con mascarilla pinta una camioneta con pistola en la cabina"></picture></div>
       </div>
+
+      <ul class="qb-svc__list" role="list" data-reveal-group>
+        <li class="qb-svc__item" id="servicio-diagnostico" data-svc="diagnostico" data-reveal>
+          <a class="qb-svc__link" href="servicio.html">
+            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/02-diagnostico-v-480.webp 480w, assets/img/02-diagnostico-v.webp 800w" sizes="96px"><img src="assets/img/02-diagnostico-v-480.jpg" srcset="assets/img/02-diagnostico-v-480.jpg 480w, assets/img/02-diagnostico-v.jpg 800w" sizes="96px" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></span>
+            <span class="qb-svc__text">
+              <span class="qb-svc__name">Diagnóstico Avanzado</span>
+              <span class="qb-svc__desc">Escáner, afinamiento electrónico, diagnóstico 360 y revisión pre-compra.</span>
+            </span>
+            <svg class="qb-icon qb-svc__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </li>
+        <li class="qb-svc__item" id="servicio-mantenimiento" data-svc="mantenimiento" data-reveal>
+          <a class="qb-svc__link" href="#contacto" data-servicio="mantenimiento">
+            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/03-mantenimiento-v-480.webp 480w, assets/img/03-mantenimiento-v.webp 800w" sizes="96px"><img src="assets/img/03-mantenimiento-v-480.jpg" srcset="assets/img/03-mantenimiento-v-480.jpg 480w, assets/img/03-mantenimiento-v.jpg 800w" sizes="96px" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></span>
+            <span class="qb-svc__text">
+              <span class="qb-svc__name">Mantenimiento Preventivo</span>
+              <span class="qb-svc__desc">Express, menor y mayor, según el kilometraje de tu vehículo.</span>
+            </span>
+            <svg class="qb-icon qb-svc__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </li>
+        <li class="qb-svc__item" id="servicio-reparacion" data-svc="reparacion" data-reveal>
+          <a class="qb-svc__link" href="#contacto" data-servicio="reparacion">
+            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/04-reparacion-v-480.webp 480w, assets/img/04-reparacion-v.webp 800w" sizes="96px"><img src="assets/img/04-reparacion-v-480.jpg" srcset="assets/img/04-reparacion-v-480.jpg 480w, assets/img/04-reparacion-v.jpg 800w" sizes="96px" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></span>
+            <span class="qb-svc__text">
+              <span class="qb-svc__name">Reparación Especializada</span>
+              <span class="qb-svc__desc">Mantenimiento correctivo de motor, caja y sistemas del vehículo.</span>
+            </span>
+            <svg class="qb-icon qb-svc__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </li>
+        <li class="qb-svc__item" id="servicio-pintura" data-svc="pintura" data-reveal>
+          <a class="qb-svc__link" href="#contacto" data-servicio="carroceria-pintura">
+            <span class="qb-svc__thumb" aria-hidden="true"><picture><source type="image/webp" srcset="assets/img/05-pintura-v-480.webp 480w, assets/img/05-pintura-v.webp 800w" sizes="96px"><img src="assets/img/05-pintura-v-480.jpg" srcset="assets/img/05-pintura-v-480.jpg 480w, assets/img/05-pintura-v.jpg 800w" sizes="96px" width="800" height="1000" loading="lazy" decoding="async" alt=""></picture></span>
+            <span class="qb-svc__text">
+              <span class="qb-svc__name">Carrocería y Pintura</span>
+              <span class="qb-svc__desc">Planchado y pintura en horno, tratamiento cerámico, undercoating y zincado.</span>
+            </span>
+            <svg class="qb-icon qb-svc__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </li>
+      </ul>
+
+      <p class="qb-svc__more">También atendemos <a class="qb-link" href="#comerciales">vehículos comerciales</a> y <a class="qb-link" href="#flotas">flotas de empresas</a>.</p>
     </div>
   </section>
 
@@ -458,123 +438,73 @@
   </section>
 
   <!-- SECTION: gestión de flota -->
-  <section class="qb-section" id="flotas" aria-labelledby="flotas-title">
-    <div class="qb-container">
-      <div class="qb-section-head qb-section-head--center" data-reveal>
-        <p class="qb-eyebrow">Gestión de flota</p>
+  <section class="qb-section qb-fleet" id="flotas" aria-labelledby="flotas-title">
+    <div class="qb-container qb-fleet__grid">
+      <div class="qb-fleet__intro" data-reveal>
+        <p class="qb-eyebrow">Para empresas</p>
         <h2 id="flotas-title">Tu flota en movimiento, sin paradas que no estaban en el plan</h2>
         <p class="qb-lead">Nos encargamos del mantenimiento de tus unidades para que tú te concentres en tu operación.</p>
-      </div>
-
-      <div class="qb-rows">
-        <article class="qb-row" data-reveal>
-          <div class="qb-row__media qb-media qb-media--3x2">
-            <picture>
-              <source type="image/webp" srcset="assets/img/09-flota-patio-600.webp 600w, assets/img/09-flota-patio.webp 1200w" sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw">
-              <img src="assets/img/09-flota-patio-600.jpg" srcset="assets/img/09-flota-patio-600.jpg 600w, assets/img/09-flota-patio.jpg 1200w" sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Unidades de una flota empresarial estacionadas en el patio del taller">
-            </picture>
-          </div>
-          <div class="qb-row__body">
-            <span class="qb-row__num" aria-hidden="true">01</span>
-            <h3>Mantenimiento programado y monitoreo preventivo</h3>
-            <p>Planificamos el mantenimiento de cada unidad según su kilometraje y hacemos seguimiento preventivo para anticipar fallas antes de que detengan tu operación.</p>
-            <ul class="qb-checks" role="list">
-              <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Mantenimiento programado por kilometraje</li>
-              <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Monitoreo preventivo de cada unidad</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="qb-row" data-reveal>
-          <div class="qb-row__media qb-media qb-media--3x2">
-            <picture>
-              <source type="image/webp" srcset="assets/img/10-asesor-checklist-600.webp 600w, assets/img/10-asesor-checklist.webp 1200w" sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw">
-              <img src="assets/img/10-asesor-checklist-600.jpg" srcset="assets/img/10-asesor-checklist-600.jpg 600w, assets/img/10-asesor-checklist.jpg 1200w" sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Asesor de servicio revisando un checklist junto a una unidad de la flota">
-            </picture>
-          </div>
-          <div class="qb-row__body">
-            <span class="qb-row__num" aria-hidden="true">02</span>
-            <h3>Presupuestos a medida y soporte directo</h3>
-            <p>Trabajamos con presupuestos cerrados según las necesidades de tu flota y un canal de atención directo para coordinar cada ingreso sin perder tiempo.</p>
-            <ul class="qb-checks" role="list">
-              <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Presupuestos cerrados a medida</li>
-              <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Canal de soporte directo</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="qb-row" data-reveal>
-          <div class="qb-row__media qb-media qb-media--3x2">
-            <picture>
-              <source type="image/webp" srcset="assets/img/11-grua-600.webp 600w, assets/img/11-grua.webp 1200w" sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw">
-              <img src="assets/img/11-grua-600.jpg" srcset="assets/img/11-grua-600.jpg 600w, assets/img/11-grua.jpg 1200w" sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Grúa trasladando un vehículo hacia el taller">
-            </picture>
-          </div>
-          <div class="qb-row__body">
-            <span class="qb-row__num" aria-hidden="true">03</span>
-            <h3>Traslado y grúa a nivel nacional</h3>
-            <p>Si una unidad se detiene, coordinamos su traslado o servicio de grúa con nuestros socios a nivel nacional para que llegue al taller.</p>
-            <ul class="qb-checks" role="list">
-              <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Traslado y grúa con socios a nivel nacional</li>
-              <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Atención en nuestras sedes de Ate y La Molina</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-
-      <div class="qb-rows__footer">
         <a class="qb-btn qb-btn--outline qb-btn--outline-dark" href="flotas.html">
           Conoce el servicio para flotas
           <svg class="qb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
         </a>
       </div>
+
+      <div class="qb-fleet__visual">
+        <div class="qb-fleet__photo">
+          <picture>
+            <source type="image/webp" srcset="assets/img/10-asesor-checklist-600.webp 600w, assets/img/10-asesor-checklist.webp 1200w" sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 100vw">
+            <img src="assets/img/10-asesor-checklist-600.jpg" srcset="assets/img/10-asesor-checklist-600.jpg 600w, assets/img/10-asesor-checklist.jpg 1200w" sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Asesor de servicio revisando un checklist junto a una unidad de la flota">
+          </picture>
+        </div>
+
+        <!-- Orden de trabajo: lo que incluye el servicio para flotas -->
+        <div class="qb-order" data-reveal>
+          <p class="qb-order__head">
+            <span class="qb-order__title">Orden de trabajo</span>
+            <span class="qb-order__meta">Flota empresarial</span>
+          </p>
+          <h3 class="qb-sr-only">Qué incluye el servicio para flotas</h3>
+          <ul class="qb-checks qb-order__list" role="list">
+            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Mantenimiento programado por kilometraje</li>
+            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Monitoreo preventivo de cada unidad</li>
+            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Presupuestos cerrados a medida</li>
+            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Canal de soporte directo</li>
+            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Traslado y grúa con socios a nivel nacional</li>
+            <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Atención en nuestras sedes de Ate y La Molina</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- SECTION: por qué Quick & Better -->
-  <section class="qb-section qb-section--gris" id="nosotros" aria-labelledby="nosotros-title">
-    <div class="qb-container qb-why">
-      <div class="qb-why__content">
-        <div class="qb-section-head" data-reveal>
-          <p class="qb-eyebrow">¿Por qué Quick &amp; Better?</p>
-          <h2 id="nosotros-title">Un taller que entiende que tu vehículo no puede detenerse</h2>
-          <p class="qb-lead">Desde hace más de 15 años atendemos a personas, emprendedores y empresas en Lima Este. Te explicamos qué tiene tu vehículo y qué opciones tienes antes de empezar.</p>
-        </div>
-        <div class="qb-benefits" data-reveal-group>
-          <div class="qb-benefit" data-reveal>
-            <span class="qb-benefit__icon" aria-hidden="true"><svg class="qb-icon"><use href="#i-award"/></svg></span>
-            <h3 class="qb-benefit__title">Experiencia comprobada</h3>
-            <p class="qb-benefit__text">Más de 15 años y más de 50 mil vehículos atendidos.</p>
-          </div>
-          <div class="qb-benefit" data-reveal>
-            <span class="qb-benefit__icon" aria-hidden="true"><svg class="qb-icon"><use href="#i-gauge"/></svg></span>
-            <h3 class="qb-benefit__title">Diagnóstico antes de reparar</h3>
-            <p class="qb-benefit__text">Encontramos la causa real para que solo pagues por lo que tu vehículo necesita.</p>
-          </div>
-          <div class="qb-benefit" data-reveal>
-            <span class="qb-benefit__icon" aria-hidden="true"><svg class="qb-icon"><use href="#i-map"/></svg></span>
-            <h3 class="qb-benefit__title">Dos sedes en Lima Este</h3>
-            <p class="qb-benefit__text">Salamanca (Ate) y La Molina: elige la que te quede más cerca.</p>
-          </div>
-          <div class="qb-benefit" data-reveal>
-            <span class="qb-benefit__icon" aria-hidden="true"><svg class="qb-icon"><use href="#i-headset"/></svg></span>
-            <h3 class="qb-benefit__title">Atención directa para empresas</h3>
-            <p class="qb-benefit__text">Presupuestos a medida y un canal de soporte directo para tu flota.</p>
-          </div>
-        </div>
+  <section class="qb-section qb-section--gris qb-why2" id="nosotros" aria-labelledby="nosotros-title">
+    <div class="qb-container qb-why2__grid">
+      <div class="qb-why2__media" data-reveal>
+        <picture>
+          <source type="image/webp" srcset="assets/img/12-equipo-v-480.webp 480w, assets/img/12-equipo-v.webp 800w" sizes="(min-width: 1280px) 520px, (min-width: 1024px) 42vw, 100vw">
+          <img src="assets/img/12-equipo-v-480.jpg" srcset="assets/img/12-equipo-v-480.jpg 480w, assets/img/12-equipo-v.jpg 800w" sizes="(min-width: 1280px) 520px, (min-width: 1024px) 42vw, 100vw" width="800" height="1000" loading="lazy" decoding="async" alt="Técnico de Quick &amp; Better aplica tratamiento cerámico sobre el capó de un auto">
+        </picture>
       </div>
 
-      <div class="qb-why__media" data-reveal>
-        <div class="qb-media qb-media--4x3">
-          <picture>
-            <source type="image/webp" srcset="assets/img/12-equipo-600.webp 600w, assets/img/12-equipo.webp 1200w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw">
-            <img src="assets/img/12-equipo-600.jpg" srcset="assets/img/12-equipo-600.jpg 600w, assets/img/12-equipo.jpg 1200w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async" alt="Técnico de Quick &amp; Better aplica tratamiento cerámico sobre el capó de un auto">
-          </picture>
-        </div>
-        <p class="qb-plate">
-          <span class="qb-plate__num">+15 años</span>
-          <span class="qb-plate__label">cuidando vehículos en Lima Este</span>
-        </p>
+      <div class="qb-why2__content">
+        <h2 id="nosotros-title" data-reveal>Un taller que entiende que tu vehículo no puede detenerse</h2>
+        <p class="qb-lead" data-reveal>Desde hace más de 15 años atendemos a personas, emprendedores y empresas en Lima Este. Te explicamos qué tiene tu vehículo y qué opciones tienes antes de empezar.</p>
+        <dl class="qb-reasons" data-reveal-group>
+          <div class="qb-reasons__item" data-reveal>
+            <dt>Diagnóstico antes de reparar</dt>
+            <dd>Encontramos la causa real para que solo pagues por lo que tu vehículo necesita.</dd>
+          </div>
+          <div class="qb-reasons__item" data-reveal>
+            <dt>Dos sedes en Lima Este</dt>
+            <dd>Salamanca (Ate) y La Molina: elige la que te quede más cerca.</dd>
+          </div>
+          <div class="qb-reasons__item" data-reveal>
+            <dt>Atención directa para empresas</dt>
+            <dd>Presupuestos a medida y un canal de soporte directo para tu flota.</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>

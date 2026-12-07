@@ -1,27 +1,22 @@
-<!-- SECTION: cifras -->
-  <section class="qb-stats" aria-label="Quick &amp; Better en cifras">
-    <div class="qb-container">
-      <ul class="qb-stats__list" role="list">
-        <li class="qb-stat">
-          <span class="qb-sr-only">Más de 15 años de experiencia</span>
-          <span class="qb-stat__num" aria-hidden="true"><span class="qb-stat__affix">+</span><span data-count="15">15</span></span>
-          <span class="qb-stat__label" aria-hidden="true">años de experiencia</span>
-        </li>
-        <li class="qb-stat">
-          <span class="qb-sr-only">Más de 50 000 vehículos atendidos</span>
-          <span class="qb-stat__num" aria-hidden="true"><span data-count="50">50</span><span class="qb-stat__affix">k+</span></span>
-          <span class="qb-stat__label" aria-hidden="true">vehículos atendidos</span>
-        </li>
-        <li class="qb-stat">
-          <span class="qb-sr-only">2 sedes en Lima Este</span>
-          <span class="qb-stat__num" aria-hidden="true"><span data-count="2">2</span></span>
-          <span class="qb-stat__label" aria-hidden="true">sedes en Lima Este</span>
-        </li>
-        <li class="qb-stat">
-          <span class="qb-sr-only">Servicio A1</span>
-          <span class="qb-stat__num" aria-hidden="true">A1</span>
-          <span class="qb-stat__label" aria-hidden="true">calidad de servicio</span>
-        </li>
+<!-- SECTION: cifras — el cuentakilómetros (template-parts/cifras.php) -->
+  <section class="qb-odo" aria-label="Quick &amp; Better en cifras">
+    <div class="qb-container qb-odo__inner">
+      <div class="qb-odo__meter">
+        <p class="qb-sr-only">Más de 50 000 vehículos atendidos</p>
+        <div class="qb-odo__window" aria-hidden="true" data-odometer>
+          <span class="qb-odo__drum qb-odo__drum--off" style="--d:0"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          <span class="qb-odo__drum" style="--d:5"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          <span class="qb-odo__drum" style="--d:0"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          <span class="qb-odo__drum" style="--d:0"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          <span class="qb-odo__drum" style="--d:0"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+          <span class="qb-odo__drum qb-odo__drum--last" style="--d:0"><span class="qb-odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+        </div>
+        <p class="qb-odo__caption" aria-hidden="true">Vehículos atendidos <span>y contando</span></p>
+      </div>
+      <ul class="qb-odo__facts" role="list">
+        <li><strong>+15</strong> <span>años de experiencia</span></li>
+        <li><strong>2</strong> <span>sedes en Lima Este</span></li>
+        <li><strong>A1</strong> <span>calidad de servicio</span></li>
       </ul>
     </div>
   </section>

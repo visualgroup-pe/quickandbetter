@@ -9,7 +9,6 @@
 .qb-section--noche,
 .qb-hero,
 .qb-page-hero,
-.qb-stats,
 .qb-footer,
 .qb-nav-mobile {
   --color-texto: var(--texto-claro);
@@ -400,52 +399,6 @@
 }
 
 /* ==========================================================================
-   Cifras
-   ========================================================================== */
-.qb-stat {
-  position: relative;
-  display: grid;
-  gap: var(--sp-1);
-  text-align: center;
-}
-
-.qb-stat__num {
-  font-size: var(--fs-stat);
-  font-weight: var(--fw-titulo);
-  font-style: italic;
-  line-height: 1;
-  color: var(--texto-claro);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.qb-stat__affix {
-  color: var(--naranja);
-  -webkit-text-fill-color: var(--naranja); /* el número es plata metálica; el signo, señal naranja */
-}
-
-.qb-stat__label {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medio);
-  color: var(--texto-tenue);
-  line-height: 1.4;
-}
-
-/* Separador: línea a −10.6° */
-@media (min-width: 768px) {
-  .qb-stat + .qb-stat::before {
-    content: "";
-    position: absolute;
-    left: calc(var(--sp-4) / -2 - 1px);
-    top: 8%;
-    bottom: 8%;
-    width: 2px;
-    background: var(--azul-luz);
-    transform: skewX(var(--diag-angulo));
-  }
-}
-
-/* ==========================================================================
    Beneficio (ícono + título + texto)
    ========================================================================== */
 .qb-benefit {
@@ -475,42 +428,6 @@
 .qb-benefit__text {
   font-size: 0.9375rem;
   line-height: 1.6;
-}
-
-/* Placa sobre foto (borde diagonal) */
-.qb-plate {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  z-index: 1;
-  display: grid;
-  gap: 0.125rem;
-  padding: var(--sp-4) var(--sp-8) var(--sp-4) var(--sp-5);
-  color: var(--plata);
-  isolation: isolate;
-}
-
-.qb-plate::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 -2rem;
-  z-index: -1;
-  background: var(--azul-marca);
-  transform: skewX(var(--diag-angulo));
-  transform-origin: bottom right;
-}
-
-.qb-plate__num {
-  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
-  font-weight: var(--fw-titulo);
-  font-style: italic;
-  line-height: 1;
-  color: var(--texto-claro);
-}
-
-.qb-plate__label {
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-medio);
 }
 
 /* ==========================================================================
@@ -2380,5 +2297,593 @@ a.qb-topbar__item:hover {
 @media (min-width: 1280px) {
   .qb-features--5 {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Odómetro: "050000" en tambores que ruedan al entrar en pantalla.
+   Sin JS (o con movimiento reducido) los tambores ya muestran la cifra final.
+   Cada tambor tiene 0-9 dos veces; --d es el dígito final.
+   ========================================================================== */
+.qb-odo {
+  position: relative;
+  background: var(--azul-noche);
+  color: var(--plata);
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+  overflow: hidden;
+}
+
+.qb-odo__inner {
+  display: grid;
+  gap: var(--sp-7);
+  align-items: end;
+}
+
+.qb-odo__meter {
+  display: grid;
+  gap: var(--sp-4);
+  justify-items: start;
+}
+
+.qb-odo__window {
+  --alto: 1.16em;
+  display: inline-flex;
+  gap: 0.07em;
+  padding: 0.09em 0.11em;
+  font-size: clamp(3.25rem, 1.4rem + 8vw, 7.25rem);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--alto);
+  background: #000d17;
+  box-shadow:
+    inset 0 0 0 2px #a3adb7,
+    inset 0 0 0 4px #000d17,
+    inset 0 0 0 5px rgba(199, 206, 214, 0.25);
+  transform: skewX(var(--diag-angulo));
+}
+
+.qb-odo__drum {
+  position: relative;
+  display: block;
+  width: 0.74em;
+  height: var(--alto);
+  overflow: hidden;
+  /* sombra de cilindro: más oscuro arriba y abajo */
+  background: linear-gradient(180deg, #010b13 0%, #0f3d66 30%, #134a79 50%, #0f3d66 70%, #010b13 100%);
+}
+
+.qb-odo__drum::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(1, 11, 19, 0.75) 0%, transparent 26%, transparent 74%, rgba(1, 11, 19, 0.75) 100%);
+  pointer-events: none;
+}
+
+.qb-odo__strip {
+  display: block;
+  transform: translateY(calc((var(--d) + 10) * var(--alto) * -1));
+}
+
+.qb-odo__strip > span {
+  display: block;
+  height: var(--alto);
+  text-align: center;
+  transform: skewX(calc(var(--diag-angulo) * -1)); /* el dígito queda recto dentro del tambor inclinado */
+  color: var(--plata);
+  background-image: var(--metal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* El cero de la izquierda todavía no ha girado */
+.qb-odo__drum--off .qb-odo__strip > span {
+  opacity: 0.32;
+}
+
+/* El tambor de las unidades: el que no deja de girar */
+.qb-odo__drum--last {
+  background: linear-gradient(180deg, #8a4407 0%, var(--naranja) 30%, #f4943f 50%, var(--naranja) 70%, #8a4407 100%);
+}
+
+.qb-odo__drum--last::after {
+  background: linear-gradient(180deg, rgba(3, 25, 42, 0.45) 0%, transparent 26%, transparent 74%, rgba(3, 25, 42, 0.45) 100%);
+}
+
+.qb-odo__drum--last .qb-odo__strip > span {
+  background: none;
+  color: var(--azul-noche);
+  -webkit-text-fill-color: var(--azul-noche);
+}
+
+/* JS: arma los tambores en cero y luego los suelta */
+.qb-odo__window.is-armed .qb-odo__strip {
+  transform: translateY(0);
+  transition: none;
+}
+
+.qb-odo__window.is-rolling .qb-odo__strip {
+  transition: transform calc(1.3s + var(--i, 0) * 0.28s) cubic-bezier(0.12, 0.6, 0.18, 1);
+}
+
+.qb-odo__caption {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--texto-claro);
+}
+
+.qb-odo__caption span {
+  color: #a3adb7;
+}
+
+.qb-odo__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.qb-odo__facts li {
+  position: relative;
+  display: grid;
+  gap: var(--sp-1);
+  padding-left: var(--sp-4);
+  align-content: start;
+}
+
+/* filete plateado inclinado, como las barras del logo */
+.qb-odo__facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 2px;
+  background: #a3adb7;
+  transform: skewX(var(--diag-angulo));
+}
+
+.qb-odo__facts strong {
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  font-weight: var(--fw-titulo);
+  font-style: italic;
+  line-height: 1.05;
+  padding-right: 0.15em;
+  justify-self: start;
+  color: var(--plata);
+  background-image: var(--metal);
+  background-origin: content-box;
+  background-size: 100% 1lh;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.qb-odo__facts span {
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--plata);
+}
+
+@media (min-width: 1024px) {
+  .qb-odo__inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-8);
+  }
+
+  .qb-odo__facts {
+    gap: var(--sp-6);
+  }
+
+  .qb-odo__facts li {
+    padding-left: var(--sp-5);
+  }
+}
+
+@media (forced-colors: active), print {
+  .qb-odo__strip > span,
+  .qb-odo__facts strong {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* ==========================================================================
+   Hero: especialidades en una línea
+   ========================================================================== */
+.qb-checks--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+}
+
+.qb-checks--inline li {
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.qb-checks--inline .qb-check {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0;
+}
+
+.qb-checks--inline .qb-check .qb-icon {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.qb-hero__checks {
+  margin-top: var(--sp-3);
+}
+
+.qb-hero__checks li {
+  color: var(--texto-claro);
+}
+
+/* ==========================================================================
+   Servicios: índice de 4 filas + foto que cambia con el servicio activo
+   ========================================================================== */
+.qb-svc__grid {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.qb-svc__head {
+  display: grid;
+  gap: var(--sp-4);
+  max-width: 40rem;
+}
+
+.qb-svc__media {
+  display: none;
+}
+
+.qb-svc__list {
+  border-top: 2px solid var(--azul-marca);
+}
+
+.qb-svc__item {
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.qb-svc__link {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-4);
+  padding-block: var(--sp-5);
+  text-decoration: none;
+  color: var(--color-texto);
+}
+
+.qb-svc__thumb {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--azul-marca);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 0.8rem));
+}
+
+.qb-svc__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qb-svc__text {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.qb-svc__name {
+  font-size: clamp(1.25rem, 0.9rem + 1.7vw, 2.375rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.qb-svc__desc {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--color-texto-cuerpo);
+  max-width: 34rem;
+}
+
+.qb-svc__arrow {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-borde-fuerte);
+  transition: transform var(--dur-sm) var(--ease), color var(--dur-sm) var(--ease);
+}
+
+.qb-svc__link:is(:hover, :focus-visible) .qb-svc__arrow {
+  color: var(--naranja-texto);
+  transform: translateX(0.375rem);
+}
+
+.qb-svc__link:hover .qb-svc__name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: var(--naranja);
+}
+
+.qb-svc__more {
+  font-size: var(--fs-sm);
+  color: var(--color-texto-cuerpo);
+}
+
+@media (min-width: 768px) {
+  .qb-svc__desc {
+    font-size: var(--fs-base);
+  }
+}
+
+@media (min-width: 1024px) {
+  .qb-svc__grid {
+    grid-template-columns: minmax(0, 1fr) clamp(20rem, 34vw, 28.75rem);
+    grid-template-areas:
+      "head  media"
+      "list  media"
+      "more  media";
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(3rem, 6vw, 6rem);
+    row-gap: var(--sp-6);
+  }
+
+  .qb-svc__head { grid-area: head; }
+  .qb-svc__list { grid-area: list; }
+  .qb-svc__more { grid-area: more; }
+
+  .qb-svc__media {
+    grid-area: media;
+    position: sticky;
+    top: calc(var(--alto-header) + var(--sp-6));
+    display: block;
+    align-self: start;
+    aspect-ratio: 4 / 5;
+    background: var(--azul-marca);
+    /* esquina inferior izquierda cortada a −10.6° */
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); /* −10.6°: en 4:5 es 15% del alto */
+  }
+
+  .qb-svc__photo {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity var(--dur-md) var(--ease);
+  }
+
+  .qb-svc__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .qb-svc__photo[data-svc="diagnostico"] {
+    opacity: 1;
+  }
+
+  .qb-svc__grid:has(.qb-svc__item:is(:hover, :focus-within)) .qb-svc__photo {
+    opacity: 0;
+  }
+
+  .qb-svc__grid:has([data-svc="diagnostico"]:is(:hover, :focus-within)) .qb-svc__photo[data-svc="diagnostico"],
+  .qb-svc__grid:has([data-svc="mantenimiento"]:is(:hover, :focus-within)) .qb-svc__photo[data-svc="mantenimiento"],
+  .qb-svc__grid:has([data-svc="reparacion"]:is(:hover, :focus-within)) .qb-svc__photo[data-svc="reparacion"],
+  .qb-svc__grid:has([data-svc="pintura"]:is(:hover, :focus-within)) .qb-svc__photo[data-svc="pintura"] {
+    opacity: 1;
+  }
+
+  .qb-svc__link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: var(--sp-6);
+  }
+
+  .qb-svc__thumb {
+    display: none;
+  }
+
+  /* marca naranja inclinada en la fila activa */
+  .qb-svc__link::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--sp-5) * -1);
+    top: var(--sp-6);
+    width: 0.375rem;
+    height: 1.6rem;
+    background: var(--naranja);
+    transform: skewX(var(--diag-angulo)) scaleY(0);
+    transform-origin: bottom;
+    transition: transform var(--dur-sm) var(--ease);
+  }
+
+  .qb-svc__link:is(:hover, :focus-visible)::before {
+    transform: skewX(var(--diag-angulo)) scaleY(1);
+  }
+}
+
+/* ==========================================================================
+   Flotas: orden de trabajo sobre la foto del asesor
+   ========================================================================== */
+.qb-fleet__grid {
+  display: grid;
+  gap: var(--sp-7);
+  align-items: center;
+}
+
+.qb-fleet__intro {
+  display: grid;
+  gap: var(--sp-4);
+  justify-items: start;
+}
+
+.qb-fleet__intro .qb-btn {
+  margin-top: var(--sp-3);
+}
+
+.qb-fleet__visual {
+  position: relative;
+}
+
+.qb-fleet__photo {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--azul-marca);
+}
+
+.qb-fleet__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qb-order {
+  position: relative;
+  margin: -3.5rem var(--sp-4) 0;
+  background: var(--blanco);
+  border: 1px solid var(--color-borde-fuerte);
+  box-shadow: var(--sombra-2);
+}
+
+.qb-order__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-4);
+  padding: var(--sp-3) var(--sp-5);
+  background: var(--azul-marca);
+}
+
+.qb-order__title {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--texto-claro);
+}
+
+.qb-order__meta {
+  font-size: var(--fs-xs);
+  color: var(--plata);
+}
+
+.qb-order__list {
+  gap: 0;
+  padding: var(--sp-2) var(--sp-5) var(--sp-4);
+}
+
+.qb-order__list li {
+  padding-block: var(--sp-3);
+  border-bottom: 1px dashed var(--color-borde-fuerte);
+  font-size: var(--fs-sm);
+}
+
+.qb-order__list li:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .qb-order__list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--sp-6);
+  }
+
+  .qb-order__list li:nth-last-child(2) {
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .qb-fleet__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(3rem, 5vw, 5rem);
+  }
+
+  .qb-fleet__photo {
+    margin-left: 12%;
+    /* borde izquierdo a −10.6°: en 3:2, tan(10.6°)·alto = 12.5% del ancho */
+    clip-path: polygon(12.5% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .qb-order {
+    margin: -7rem 0 0;
+    width: min(100%, 36rem);
+  }
+}
+
+/* ==========================================================================
+   Por qué Quick & Better: foto vertical + 3 razones
+   ========================================================================== */
+.qb-why2__grid {
+  display: grid;
+  gap: var(--sp-7);
+  align-items: center;
+}
+
+.qb-why2__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--azul-marca);
+}
+
+.qb-why2__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qb-why2__content {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.qb-reasons {
+  margin-top: var(--sp-3);
+  border-top: 2px solid var(--azul-marca);
+}
+
+.qb-reasons__item {
+  display: grid;
+  gap: var(--sp-2);
+  padding-block: var(--sp-5);
+  border-bottom: 1px solid var(--color-borde-fuerte);
+}
+
+.qb-reasons dt {
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-texto);
+}
+
+.qb-reasons dd {
+  color: var(--color-texto-cuerpo);
+}
+
+@media (min-width: 768px) {
+  .qb-reasons__item {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: var(--sp-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .qb-why2__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .qb-why2__media {
+    aspect-ratio: 4 / 5;
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
   }
 }

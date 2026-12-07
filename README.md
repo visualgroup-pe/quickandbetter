@@ -53,8 +53,22 @@ tools/
   usan `--metal`, el mismo degradado vertical de las letras del logo (#fff → #eef1f4 → #c7ced6 → #e4e8ec → #a3adb7),
   repetido en cada línea. El texto principal pasa de blanco a `--texto-claro` (#e4e8ec) y el de cuerpo a `--plata`
   (#c7ced6). Para aplicarlo a otro elemento, usa la clase `qb-metal`. En modo de alto contraste e impresión se ve plano.
-- Diagonal de −10.6° en el panel del hero, los botones, la pestaña que separa secciones, los separadores de cifras,
-  las etiquetas de vehículos y la marca de los antetítulos.
+- Diagonal de −10.6° en el panel del hero, los botones, la pestaña que separa secciones, el odómetro y sus filetes,
+  los cortes de las fotos, las etiquetas de vehículos y la marca de los antetítulos.
+- **Tipografía:** la cursiva 800 se reserva para el slogan del hero, las cifras y el logo. Los títulos de sección (h2–h4)
+  van rectos en 700 con interletrado −0.022em, para que la cursiva destaque donde aparece.
+
+## Dirección de arte de la home
+
+- **Odómetro** (`partials/cifras.html`, también en `flotas.html`): «050000» en tambores que ruedan hasta la cifra al entrar
+  en pantalla. El cero de la izquierda está apagado y el tambor de las unidades es naranja (el que sigue girando).
+  Sin JavaScript o con movimiento reducido, los tambores ya muestran la cifra final. El lector de pantalla lee
+  «Más de 50 000 vehículos atendidos». Para cambiar la cifra, ajusta `--d` de cada tambor (dígito final).
+- **Servicios como índice:** 4 filas grandes. En escritorio, la foto vertical de la derecha cambia según la fila con
+  el cursor o el foco (solo CSS, `:has()`); en móvil cada fila lleva su miniatura. Los `id` `servicio-*` se mantienen.
+- **Flotas como orden de trabajo:** lo que incluye el servicio, como una hoja de taller sobre la foto del asesor.
+- **Por qué Quick & Better:** foto vertical y 3 razones en lista, sin íconos.
+- Menos antetítulos: solo donde dicen algo que el título no dice.
 
 ## Fotos: cómo reemplazarlas
 
@@ -82,7 +96,7 @@ En WordPress puede salir de un campo ACF.
 | `09-flota-patio` | 1200×800 | Varias unidades de una flota en el patio (también es el hero de `flotas.html`) |
 | `10-asesor-checklist` | 1200×800 | Asesor con checklist o tablet junto a una unidad |
 | `11-grua` | 1200×800 | Grúa trasladando un vehículo |
-| `12-equipo` | 1200×900 | Equipo de técnicos con uniforme (abajo a la izquierda va la placa «+15 años») |
+| `12-equipo` | 1200×900 | Equipo de técnicos con uniforme (en la home se usa el recorte vertical `12-equipo-v`) |
 | `13-sede-salamanca` · `14-sede-lamolina` | 1200×800 | Fachada de cada sede, reconocible desde la calle |
 | `15-blog-mantenimiento` · `16-blog-diagnostico` · `17-blog-flotas` | 1200×675 (16:9) | Fotos de los artículos del blog |
 | `clientes/logo-1.svg` … `logo-8.svg` | SVG (o PNG transparente de unos 400×160) | Logos de clientes, con su autorización |
@@ -147,10 +161,10 @@ assets/  (esta misma carpeta)
 
 | Dónde | Campos |
 |---|---|
-| Página de opciones «Quick & Better» | teléfono/WhatsApp, mensaje prellenado, correo, redes, cifras (repetidor: prefijo, número, sufijo, etiqueta), clientes (repetidor: logo, nombre) |
+| Página de opciones «Quick & Better» | teléfono/WhatsApp, mensaje prellenado, correo, redes, cifras (número del odómetro; repetidor de 3 datos: cifra, etiqueta), clientes (repetidor: logo, nombre) |
 | CPT **Servicios** (`servicio`) | ícono, bajada, imagen, «qué incluye» (repetidor: ícono, título, texto), pasos (repetidor), FAQ (repetidor), valor del select del formulario |
 | CPT o repetidor **Sedes** | nombre, dirección, referencia, foto, URL del mapa, lat/long, horario (alimenta las tarjetas y el JSON-LD) |
-| Home (front-page) | textos del hero, comerciales, flota (3 filas) y «por qué» |
+| Home (front-page) | textos del hero, servicios (repetidor: nombre, bajada, foto vertical, enlace), comerciales, flota (repetidor de ítems de la orden de trabajo) y «por qué» (repetidor de razones) |
 | Entradas (blog nativo) | se listan las 3 últimas con `WP_Query` en `blog.php` |
 
 **3. Formulario:** Contact Form 7 o WPForms con el marcado y las clases `qb-` de `form-cita.html`,
@@ -169,8 +183,10 @@ reutilizando el mismo template-part y CSS, para que el equipo arme páginas desd
   menú móvil con trampa de foco, Esc y devolución del foco al botón.
 - `prefers-reduced-motion`: sin animaciones ni carrusel en movimiento. Sin JavaScript, el contenido y las cifras se ven igual.
 - Lighthouse (servidor con gzip y caché, como un hosting real), en móvil y escritorio:
-  - Con Poppins, las fotos provisionales y el chat, en móvil: Home 98, Servicio 99 y Flotas 99 en rendimiento,
-    y 100 en accesibilidad, buenas prácticas y SEO. En escritorio, la Home saca 100 en las cuatro. CLS 0–0.001.
+  - Con el rediseño de la home (odómetro, índice de servicios, orden de trabajo), en móvil: Home 99 en rendimiento
+    y 100 en accesibilidad, buenas prácticas y SEO. En escritorio, 100 en las cuatro. CLS 0–0.007.
+- Pruebas de punta a punta de la home: 35 (incluye el odómetro armado, rodando y en la cifra final sin JS
+  o con movimiento reducido, y el cambio de foto de servicios).
 - Chat: 28 pruebas de punta a punta (flujos, mensajes de WhatsApp, formulario prellenado, teclado, móvil, movimiento
   reducido) y axe sin incidencias con el chat abierto.
   - Optimiza cada foto nueva con `tools/imagenes.py` (calidad 78–82, WebP).
