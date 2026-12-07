@@ -7,7 +7,7 @@
 (function (QB) {
   'use strict';
 
-  ['whatsapp', 'nav', 'reveal', 'counters', 'carousel', 'map', 'accordion', 'form'].forEach(function (m) {
+  ['whatsapp', 'chat', 'nav', 'reveal', 'counters', 'carousel', 'map', 'accordion', 'form'].forEach(function (m) {
     if (QB[m] && typeof QB[m].init === 'function') {
       try {
         QB[m].init();

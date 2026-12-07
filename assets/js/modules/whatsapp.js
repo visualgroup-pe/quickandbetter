@@ -34,5 +34,5 @@
     }, 6000);
   }
 
-  QB.whatsapp = { init: init, link: link, numero: NUMERO };
+  QB.whatsapp = { init: init, link: link, numero: NUMERO, mensaje: MENSAJE };
 })(window.QB = window.QB || {});

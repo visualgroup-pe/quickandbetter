@@ -4,32 +4,72 @@
    En WordPress: encolar primero (wp_enqueue_style 'qb-tokens').
    ========================================================================== */
 
-/* Respaldo con métricas de Montserrat: evita saltos (CLS) mientras carga la fuente */
-/* Montserrat (SIL Open Font License 1.1), variable 500–800, subconjunto latino
-   (incluye tildes, ñ, ¿ ¡, º y guiones). Archivos en assets/fonts/. */
+/* Poppins (SIL Open Font License 1.1), subconjunto latino (tildes, ñ, ¿ ¡, º, guiones).
+   Pesos: 500 cuerpo · 600 medio · 700 negrita · 800 títulos (cursiva). Archivos en assets/fonts/. */
 @font-face {
-  font-family: "Montserrat";
+  font-family: "Poppins";
   font-style: normal;
-  font-weight: 500 800;
+  font-weight: 500;
   font-display: swap;
-  src: url("../fonts/montserrat-latin.woff2") format("woff2");
+  src: url("../fonts/poppins-500-latin.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Montserrat";
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-600-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/poppins-700-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/poppins-800-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
   font-style: italic;
-  font-weight: 500 800;
+  font-weight: 500;
   font-display: swap;
-  src: url("../fonts/montserrat-italic-latin.woff2") format("woff2");
+  src: url("../fonts/poppins-500-italic-latin.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Montserrat Fallback";
+  font-family: "Poppins";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/poppins-700-italic-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/poppins-800-italic-latin.woff2") format("woff2");
+}
+
+/* Respaldo con las métricas de Poppins sobre Arial: evita saltos (CLS) mientras carga */
+@font-face {
+  font-family: "Poppins Fallback";
   src: local("Arial"), local("Helvetica"), local("Liberation Sans");
-  size-adjust: 113.4%;
-  ascent-override: 85.4%;
-  descent-override: 22.2%;
-  line-gap-override: 0%;
+  size-adjust: 113.73%;
+  ascent-override: 92.33%;
+  descent-override: 30.78%;
+  line-gap-override: 8.79%;
 }
 
 :root {
@@ -40,7 +80,10 @@
   --naranja: #f07e19;      /* solo señales: CTAs, checks, acentos — siempre plano */
   --naranja-texto: #b35500;/* naranja para texto pequeño sobre blanco (5.0:1) */
   --naranja-texto-gris: #a64f00; /* mismo tono, oscurecido para AA sobre gris-fondo (5.0:1) */
-  --plata: #c7ced6;        /* solo logo */
+  --plata: #c7ced6;        /* plata del logo: texto de cuerpo sobre fondos oscuros */
+  --texto-claro: #e4e8ec;  /* plata clara del logo: texto principal sobre fondos oscuros (en vez de blanco) */
+  /* Plata metálica: el mismo degradado vertical de las letras del logo */
+  --metal: linear-gradient(180deg, #ffffff 0%, #eef1f4 28%, #c7ced6 55%, #e4e8ec 72%, #a3adb7 100%);
   --texto-suave: #d6e4ec;
   --texto-tenue: #9fbccc;
   --gris-fondo: #eef2f5;
@@ -61,8 +104,8 @@
   --color-borde-fuerte: #9fb1c1;
   --color-foco: var(--naranja);
 
-  /* ---------- Tipografía (solo Montserrat) ---------- */
-  --ff: "Montserrat", "Montserrat Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* ---------- Tipografía (solo Poppins) ---------- */
+  --ff: "Poppins", "Poppins Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --fw-cuerpo: 500;
   --fw-medio: 600;
   --fw-bold: 700;
@@ -122,6 +165,7 @@
   --z-header: 100;
   --z-nav-movil: 400;
   --z-flotante: 300;
+  --z-chat: 350;
   --z-skip: 1000;
 
   /* ---------- Componentes ---------- */

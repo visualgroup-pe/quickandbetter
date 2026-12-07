@@ -109,6 +109,38 @@ h1,
   font-size: var(--fs-h1);
 }
 
+/* ---------- Plata metálica (degradado de las letras del logo) ----------
+   Títulos y cifras sobre fondos oscuros. El degradado se repite en cada línea (1lh)
+   para que todas brillen igual. "color" queda como respaldo y referencia de contraste
+   (el tono más oscuro, #a3adb7, da 6.3:1 sobre azul-marca y 4.9:1 sobre azul-luz). */
+.qb-metal,
+:is(.qb-dark, .qb-section--azul, .qb-section--noche, .qb-hero, .qb-page-hero, .qb-stats, .qb-footer, .qb-nav-mobile) :is(h1, h2, h3, .qb-h1, .qb-h2, .qb-h3),
+.qb-stat__num,
+.qb-plate__num,
+.qb-nav-mobile__link,
+.qb-chat__title {
+  color: var(--plata);
+  padding-right: 0.15em; /* la cursiva sobresale a la derecha: que no se recorte */
+  background-image: var(--metal);
+  background-origin: content-box;
+  background-size: 100% 1lh;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (forced-colors: active), print {
+  .qb-metal,
+  :is(.qb-dark, .qb-section--azul, .qb-section--noche, .qb-hero, .qb-page-hero, .qb-stats, .qb-footer, .qb-nav-mobile) :is(h1, h2, h3, .qb-h1, .qb-h2, .qb-h3),
+  .qb-stat__num,
+  .qb-plate__num,
+  .qb-nav-mobile__link,
+  .qb-chat__title {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
 h2,
 .qb-h2 {
   font-size: var(--fs-h2);

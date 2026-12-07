@@ -1,7 +1,7 @@
 # Quick & Better — sitio web (HTML + CSS + JS vanilla)
 
 Rediseño de **quickandbetterperu.com**, listo para migrar a un tema de WordPress.
-Sin frameworks ni jQuery. Mobile-first, WCAG 2.2 AA, Lighthouse 97–100 en las cuatro categorías.
+Sin frameworks ni jQuery. Mobile-first, WCAG 2.2 AA, Lighthouse 98–100 en las cuatro categorías.
 
 | Página | Archivo | Uso en WordPress |
 |---|---|---|
@@ -25,9 +25,9 @@ assets/
   css/  tokens.css  base.css  layout.css  components.css  animations.css   ← fuentes (editar aquí)
         qb.min.css                                                         ← generado (lo que cargan las páginas)
   js/   main.js
-        modules/  nav.js  reveal.js  counters.js  form.js  whatsapp.js  carousel.js  map.js  accordion.js
+        modules/  nav.js  reveal.js  counters.js  form.js  whatsapp.js  chat.js  carousel.js  map.js  accordion.js
   img/  fotos (JPG + WebP), logo-qb.svg, og-image.jpg, favicons, clientes/logo-N.svg
-  fonts/ montserrat-latin.woff2  montserrat-italic-latin.woff2
+  fonts/ poppins-{500,600,700,800}-latin.woff2  poppins-{500,700,800}-italic-latin.woff2
   icons/sprite.svg   ← íconos SVG de trazo (se insertan en línea en cada página)
 tools/
   build.py      ← inserta los parciales en las páginas y genera qb.min.css
@@ -43,12 +43,16 @@ tools/
 ## Sistema de diseño (resumen)
 
 - Colores en `assets/css/tokens.css` (custom properties). El naranja es solo para señales (CTAs, checks, acentos).
-  Sobre naranja el texto va en azul-noche. El plata se usa solo en el logo.
+  Sobre naranja el texto va en azul-noche.
 - Se añadió **un** token derivado: `--naranja-texto-gris: #a64f00`. Es el mismo naranja de texto, oscurecido
   porque `#b35500` sobre `#eef2f5` da 4.4:1 (no llega a AA). Solo se usa en antetítulos y enlaces de secciones grises.
-- Montserrat **alojada en el sitio** (`assets/fonts/`, licencia SIL OFL 1.1): variable 500–800, normal y cursiva,
-  subconjunto latino. Se precarga, usa `display: swap` y tiene una fuente de respaldo con métricas ajustadas,
-  para que la página no salte al cambiar de fuente. No depende de Google Fonts (más rápido y sin terceros).
+- Poppins **alojada en el sitio** (`assets/fonts/`, licencia SIL OFL 1.1): 500, 600, 700 y 800 rectas; 500, 700 y 800
+  cursivas; subconjunto latino. Se precargan 500 y 800 cursiva, con `display: swap` y una fuente de respaldo con
+  métricas ajustadas (Arial al 113.73 %), para que la página no salte al cambiar de fuente. No depende de Google Fonts.
+- **Plata metálica** (pedido del cliente): sobre fondos oscuros los títulos, cifras, el menú móvil y el título del chat
+  usan `--metal`, el mismo degradado vertical de las letras del logo (#fff → #eef1f4 → #c7ced6 → #e4e8ec → #a3adb7),
+  repetido en cada línea. El texto principal pasa de blanco a `--texto-claro` (#e4e8ec) y el de cuerpo a `--plata`
+  (#c7ced6). Para aplicarlo a otro elemento, usa la clase `qb-metal`. En modo de alto contraste e impresión se ve plano.
 - Diagonal de −10.6° en el panel del hero, los botones, la pestaña que separa secciones, los separadores de cifras,
   las etiquetas de vehículos y la marca de los antetítulos.
 
@@ -103,6 +107,22 @@ En WordPress puede salir de un campo ACF.
 - El número y el mensaje de WhatsApp están centralizados en `modules/whatsapp.js`.
   Desde WordPress se pueden sobrescribir con `wp_localize_script('qb-main', 'qbConfig', ['whatsapp' => '51940666997', …])`.
 
+## Asesor virtual (chat)
+
+El botón flotante de WhatsApp abre el chat **«Asesor Quick & Better»** (`assets/js/modules/chat.js`).
+Sin JavaScript el botón sigue abriendo WhatsApp directamente.
+
+- Conversación guiada con botones y texto libre: agendar cita (servicio → sede → nombre → placa), servicios,
+  empresas y flotas (unidades → empresa → nombre), sedes con «Cómo llegar» y hablar con un asesor.
+- Siempre termina en **WhatsApp con el mensaje armado** (servicio, sede, nombre, placa o datos de la flota)
+  o en el **formulario prellenado** de la página («Prefiero el formulario»).
+- No da precios, plazos, horarios ni promociones: las preguntas sobre eso se derivan a un asesor con la consulta incluida.
+- Los textos están en el objeto `GUION`, y los servicios y las sedes en `SERVICIOS` y `SEDES`. Desde WordPress se
+  pueden pasar con `qbConfig.chat` (`servicios`, `sedes`, `urls: { servicio, flotas, contacto }`).
+- Cualquier enlace con `data-chat-abrir` abre el chat.
+- Accesible: diálogo no modal, conversación con `role="log"`, foco gestionado, Esc cierra y devuelve el foco al botón,
+  pantalla completa en móvil con bloqueo de scroll, y sin animaciones con `prefers-reduced-motion`.
+
 ## Migración a WordPress (pasos sugeridos)
 
 **1. Tema a medida (recomendado)** — `wp-content/themes/quickandbetter/`
@@ -149,6 +169,8 @@ reutilizando el mismo template-part y CSS, para que el equipo arme páginas desd
   menú móvil con trampa de foco, Esc y devolución del foco al botón.
 - `prefers-reduced-motion`: sin animaciones ni carrusel en movimiento. Sin JavaScript, el contenido y las cifras se ven igual.
 - Lighthouse (servidor con gzip y caché, como un hosting real), en móvil y escritorio:
-  - Con las fotos reales provisionales, en móvil: Home 98, Servicio 97 y Flotas 98 en rendimiento,
-    y 100 en accesibilidad, buenas prácticas y SEO. En escritorio, la Home saca 100 en las cuatro. CLS 0 en todas.
+  - Con Poppins, las fotos provisionales y el chat, en móvil: Home 98, Servicio 99 y Flotas 99 en rendimiento,
+    y 100 en accesibilidad, buenas prácticas y SEO. En escritorio, la Home saca 100 en las cuatro. CLS 0–0.001.
+- Chat: 28 pruebas de punta a punta (flujos, mensajes de WhatsApp, formulario prellenado, teclado, móvil, movimiento
+  reducido) y axe sin incidencias con el chat abierto.
   - Optimiza cada foto nueva con `tools/imagenes.py` (calidad 78–82, WebP).

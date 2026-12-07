@@ -25,9 +25,9 @@
 
 .qb-section--azul,
 .qb-section--noche {
-  color: var(--texto-suave);
-  --color-texto: var(--blanco);
-  --color-texto-cuerpo: var(--texto-suave);
+  color: var(--plata);
+  --color-texto: var(--texto-claro);
+  --color-texto-cuerpo: var(--plata);
 }
 
 .qb-section--azul {
@@ -124,10 +124,10 @@
 .qb-hero {
   position: relative;
   isolation: isolate;
-  color: var(--texto-suave);
+  color: var(--plata);
   background: var(--azul-marca);
   overflow: hidden;
-  --color-texto: var(--blanco);
+  --color-texto: var(--texto-claro);
 }
 
 /* --hero-foto: alto de la franja de foto que queda bajo el panel en móvil.
@@ -185,15 +185,18 @@
 }
 
 .qb-hero__title {
-  color: var(--blanco);
+  color: var(--texto-claro);
   text-wrap: pretty;
 }
 
 /* Slogan de la home: es corto, así que va en tamaño display. */
 .qb-hero__title--slogan {
   font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
-  line-height: 1;
+  line-height: 1.02;
   text-wrap: balance;
+  /* aire para tildes y cursiva: el texto metálico se recorta a la caja */
+  padding-block: 0.12em;
+  margin-block: -0.12em;
 }
 
 /* Mensaje principal de la marca, justo bajo el slogan. */
@@ -201,7 +204,7 @@
   font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.5rem);
   font-weight: 700;
   line-height: 1.35;
-  color: var(--blanco);
+  color: var(--texto-claro);
   max-width: 34rem;
   text-wrap: pretty;
 }
@@ -209,7 +212,7 @@
 .qb-hero__text {
   font-size: var(--fs-lead);
   line-height: 1.6;
-  color: var(--texto-suave);
+  color: var(--plata);
   max-width: 34rem;
 }
 
@@ -442,8 +445,8 @@
   isolation: isolate;
   overflow: hidden;
   background: var(--azul-marca);
-  color: var(--texto-suave);
-  --color-texto: var(--blanco);
+  color: var(--plata);
+  --color-texto: var(--texto-claro);
 }
 
 .qb-page-hero {
