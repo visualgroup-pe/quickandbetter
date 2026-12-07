@@ -1,0 +1,123 @@
+<a class="qb-skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- SECTION: masthead (template-parts/header.php) -->
+<div class="qb-masthead">
+  <!-- SECTION: topbar -->
+  <div class="qb-topbar">
+    <div class="qb-container qb-topbar__inner">
+      <div class="qb-topbar__group">
+        <span class="qb-topbar__item">
+          <svg class="qb-icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+          <span class="qb-topbar__short">Sedes: Salamanca (Ate) · La Molina</span>
+          <span class="qb-topbar__long">Ca. Las Azucenas 132, Salamanca, Ate · Av. La Molina 660, La Molina</span>
+        </span>
+      </div>
+      <div class="qb-topbar__group">
+        <a class="qb-topbar__item qb-topbar__mail" href="mailto:citas@quickandbetterperu.com">
+          <svg class="qb-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+          citas@quickandbetterperu.com
+        </a>
+        <a class="qb-topbar__item" href="https://wa.me/51940666997" data-wa aria-label="WhatsApp 940 666 997 (abre en una pestaña nueva)">
+          <svg class="qb-icon qb-icon--fill qb-icon--wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          940 666 997
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: header -->
+  <header class="qb-header">
+    <div class="qb-container qb-header__inner">
+      <a class="qb-header__logo" href="index.html" aria-label="Quick &amp; Better — Inicio">
+        <img src="assets/img/logo-qb.svg" alt="Quick &amp; Better · Disfruta tu vehículo" width="918" height="286">
+      </a>
+
+      <nav class="qb-nav" aria-label="Principal">
+        <ul class="qb-nav__list" role="list">
+          <li class="qb-nav__item"><a class="qb-nav__link" href="index.html" data-nav="inicio">Inicio</a></li>
+          <li class="qb-nav__item" data-submenu>
+            <button class="qb-nav__link" type="button" aria-expanded="false" aria-controls="qb-submenu-servicios" data-nav="servicios">
+              Servicios
+              <svg class="qb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <ul class="qb-submenu" id="qb-submenu-servicios" role="list">
+              <li><a href="servicio.html"><svg class="qb-icon" aria-hidden="true"><use href="#i-gauge"/></svg>Diagnóstico Avanzado</a></li>
+              <li><a href="index.html#servicio-mantenimiento"><svg class="qb-icon" aria-hidden="true"><use href="#i-calendar-check"/></svg>Mantenimiento Preventivo</a></li>
+              <li><a href="index.html#servicio-reparacion"><svg class="qb-icon" aria-hidden="true"><use href="#i-wrench"/></svg>Reparación Especializada</a></li>
+              <li><a href="index.html#servicio-pintura"><svg class="qb-icon" aria-hidden="true"><use href="#i-spray"/></svg>Carrocería y Pintura</a></li>
+              <li class="qb-submenu__all"><a href="index.html#servicios">Ver todos los servicios <svg class="qb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+            </ul>
+          </li>
+          <li class="qb-nav__item"><a class="qb-nav__link" href="index.html#comerciales" data-nav="comerciales">Comerciales</a></li>
+          <li class="qb-nav__item"><a class="qb-nav__link" href="flotas.html" data-nav="flotas">Flotas</a></li>
+          <li class="qb-nav__item"><a class="qb-nav__link" href="index.html#nosotros" data-nav="nosotros">Nosotros</a></li>
+          <li class="qb-nav__item"><a class="qb-nav__link" href="index.html#blog" data-nav="blog">Blog</a></li>
+          <li class="qb-nav__item"><a class="qb-nav__link" href="index.html#contacto" data-nav="contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="qb-header__actions">
+        <a class="qb-btn qb-btn--sm qb-header__cta" href="index.html#contacto">
+          <svg class="qb-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+          Agendar cita
+        </a>
+        <button class="qb-burger" type="button" aria-expanded="false" aria-controls="qb-nav-mobile" aria-label="Abrir menú" data-nav-open>
+          <span class="qb-burger__bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- SECTION: menú móvil (fuera del masthead: un ancestro con transform rompería position:fixed) -->
+<div class="qb-nav-mobile" id="qb-nav-mobile" role="dialog" aria-modal="true" aria-label="Menú" inert>
+  <div class="qb-nav-mobile__top">
+    <img src="assets/img/logo-qb.svg" alt="Quick &amp; Better" width="918" height="286" loading="lazy">
+    <button class="qb-nav-mobile__close" type="button" aria-label="Cerrar menú" data-nav-close>
+      <svg class="qb-icon" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="qb-nav-mobile__body">
+    <nav aria-label="Principal (móvil)">
+      <ul class="qb-nav-mobile__list" role="list">
+        <li><a class="qb-nav-mobile__link" href="index.html" data-nav="inicio">Inicio</a></li>
+        <li>
+          <button class="qb-nav-mobile__link" type="button" aria-expanded="false" aria-controls="qb-mobile-servicios" data-collapse-toggle data-nav="servicios">
+            Servicios
+            <svg class="qb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="qb-collapse qb-nav-mobile__sub" id="qb-mobile-servicios" inert>
+            <div>
+              <ul role="list">
+                <li><a href="servicio.html">Diagnóstico Avanzado</a></li>
+                <li><a href="index.html#servicio-mantenimiento">Mantenimiento Preventivo</a></li>
+                <li><a href="index.html#servicio-reparacion">Reparación Especializada</a></li>
+                <li><a href="index.html#servicio-pintura">Carrocería y Pintura</a></li>
+                <li><a href="index.html#servicios">Ver todos los servicios</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a class="qb-nav-mobile__link" href="index.html#comerciales" data-nav="comerciales">Comerciales</a></li>
+        <li><a class="qb-nav-mobile__link" href="flotas.html" data-nav="flotas">Flotas</a></li>
+        <li><a class="qb-nav-mobile__link" href="index.html#nosotros" data-nav="nosotros">Nosotros</a></li>
+        <li><a class="qb-nav-mobile__link" href="index.html#blog" data-nav="blog">Blog</a></li>
+        <li><a class="qb-nav-mobile__link" href="index.html#contacto" data-nav="contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="qb-btn qb-btn--block" href="index.html#contacto">
+      <svg class="qb-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+      Agendar cita
+    </a>
+    <div class="qb-nav-mobile__contact">
+      <a href="https://wa.me/51940666997" data-wa>
+        <svg class="qb-icon qb-icon--fill qb-icon--wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        WhatsApp 940 666 997
+      </a>
+      <a href="mailto:citas@quickandbetterperu.com">
+        <svg class="qb-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+        citas@quickandbetterperu.com
+      </a>
+    </div>
+  </div>
+</div>

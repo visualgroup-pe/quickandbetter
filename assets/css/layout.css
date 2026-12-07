@@ -1,0 +1,452 @@
+/* ==========================================================================
+   Layout: contenedor, secciones, rejillas y composición de cada sección
+   Mobile-first · breakpoints 480 / 768 / 1024 / 1280
+   ========================================================================== */
+
+/* ---------- Contenedor ---------- */
+.qb-container {
+  width: 100%;
+  max-width: calc(var(--contenedor) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Secciones ---------- */
+.qb-section {
+  position: relative;
+  padding-block: var(--sp-seccion);
+}
+
+.qb-section--gris {
+  background: var(--gris-fondo);
+  --color-eyebrow: var(--naranja-texto-gris);
+  --color-link: var(--naranja-texto-gris);
+}
+
+.qb-section--azul,
+.qb-section--noche {
+  color: var(--texto-suave);
+  --color-texto: var(--blanco);
+  --color-texto-cuerpo: var(--texto-suave);
+}
+
+.qb-section--azul {
+  /* Única luz permitida: azul-luz en el centro de un radial */
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 90%, var(--azul-luz) 0%, transparent 70%),
+    var(--azul-marca);
+}
+
+.qb-section--noche {
+  background: var(--azul-noche);
+}
+
+/* Separador de sección: pestaña con el borde derecho a −10.6° (como las barras del logo) */
+.qb-section--pestana::before {
+  content: "";
+  position: absolute;
+  left: -2rem;
+  top: 1px;
+  width: min(46%, 36rem);
+  height: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+  background: var(--blanco);
+  transform: translateY(-100%) skewX(var(--diag-angulo));
+  transform-origin: bottom right;
+  pointer-events: none;
+}
+
+.qb-section--azul.qb-section--pestana::before {
+  background: var(--azul-marca);
+}
+
+.qb-section--gris.qb-section--pestana::before {
+  background: var(--gris-fondo);
+}
+
+/* ---------- Encabezado de sección ---------- */
+.qb-section-head {
+  display: grid;
+  gap: var(--sp-4);
+  max-width: 46rem;
+  margin-bottom: clamp(2.5rem, 1.8rem + 3vw, 4rem);
+}
+
+.qb-section-head--center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+.qb-section-head--split {
+  max-width: none;
+}
+
+@media (min-width: 1024px) {
+  .qb-section-head--split {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+    column-gap: var(--sp-8);
+  }
+
+  .qb-section-head--split > .qb-eyebrow {
+    grid-column: 1 / -1;
+  }
+}
+
+.qb-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--color-texto-cuerpo);
+  max-width: 62ch;
+}
+
+/* ---------- Rejillas ---------- */
+.qb-grid {
+  display: grid;
+  gap: clamp(1.25rem, 0.9rem + 1.4vw, 2rem);
+}
+
+.qb-grid--cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+}
+
+.qb-grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.qb-grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+/* ==========================================================================
+   SECTION: hero
+   ========================================================================== */
+.qb-hero {
+  position: relative;
+  isolation: isolate;
+  color: var(--texto-suave);
+  background: var(--azul-marca);
+  overflow: hidden;
+  --color-texto: var(--blanco);
+}
+
+.qb-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.qb-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 40%;
+}
+
+/* Velo azul en móvil */
+.qb-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 43, 74, 0.6);
+}
+
+.qb-hero__inner {
+  position: relative;
+  padding-bottom: clamp(11rem, 52vw, 22rem); /* deja ver la foto bajo la franja */
+}
+
+/* Móvil: franja superior con borde diagonal abajo */
+.qb-hero__panel {
+  position: relative;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: clamp(2.5rem, 8vw, 4rem) var(--gutter) calc(18.7vw + var(--sp-6));
+  background: var(--azul-marca);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18.7vw), 0 100%);
+}
+
+.qb-hero__content {
+  display: grid;
+  gap: var(--sp-5);
+  max-width: 38rem;
+}
+
+.qb-hero__title {
+  color: var(--blanco);
+}
+
+.qb-hero__text {
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--texto-suave);
+  max-width: 34rem;
+}
+
+.qb-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-4);
+  margin-top: var(--sp-2);
+}
+
+@media (min-width: 1024px) {
+  .qb-hero__media::after {
+    display: none;
+  }
+
+  .qb-hero__media img {
+    object-position: 85% 45%;
+  }
+
+  .qb-hero__inner {
+    display: flex;
+    align-items: stretch;
+    min-height: clamp(36rem, calc(100svh - var(--alto-header) - var(--alto-topbar)), 48rem);
+    padding-bottom: 0;
+  }
+
+  /* Escritorio: panel a la izquierda con borde derecho a −10.6° */
+  .qb-hero__panel {
+    display: flex;
+    align-items: center;
+    width: min(58%, 44rem);
+    margin: 0;
+    padding: var(--sp-8) var(--sp-8) var(--sp-8) 0;
+    background: none;
+    clip-path: none;
+  }
+
+  .qb-hero__panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -100vw;
+    right: 0;
+    z-index: -1;
+    background: var(--azul-marca);
+    transform: skewX(var(--diag-angulo));
+    transform-origin: bottom right;
+  }
+}
+
+/* ==========================================================================
+   SECTION: cifras
+   ========================================================================== */
+.qb-stats {
+  background: var(--azul-noche);
+  color: var(--texto-tenue);
+  padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+}
+
+.qb-stats__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6) var(--sp-4);
+}
+
+@media (min-width: 768px) {
+  .qb-stats__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-4);
+  }
+}
+
+/* ==========================================================================
+   SECTION: vehículos comerciales
+   ========================================================================== */
+.qb-comerciales__intro {
+  display: grid;
+  gap: var(--sp-5);
+  margin-bottom: clamp(2.5rem, 1.8rem + 3vw, 4rem);
+}
+
+.qb-comerciales__intro .qb-section-head {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1024px) {
+  .qb-comerciales__intro {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: end;
+    column-gap: var(--sp-8);
+  }
+}
+
+.qb-comerciales__aside {
+  display: grid;
+  gap: var(--sp-5);
+  justify-items: start;
+}
+
+/* ==========================================================================
+   SECTION: gestión de flota (filas alternadas)
+   ========================================================================== */
+.qb-rows {
+  display: grid;
+  gap: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.qb-row {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .qb-row {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 1rem + 3vw, 5rem);
+  }
+
+  .qb-row:nth-child(even) .qb-row__media {
+    order: 2;
+  }
+}
+
+.qb-row__body {
+  display: grid;
+  gap: var(--sp-4);
+  justify-items: start;
+}
+
+.qb-row__num {
+  font-size: clamp(3rem, 2.2rem + 3vw, 4.5rem);
+  font-weight: var(--fw-titulo);
+  font-style: italic;
+  line-height: 1;
+  color: var(--naranja-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.qb-rows__footer {
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   SECTION: por qué Quick & Better
+   ========================================================================== */
+.qb-why {
+  display: grid;
+  gap: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .qb-why {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+.qb-why__content .qb-section-head {
+  margin-bottom: var(--sp-6);
+}
+
+.qb-benefits {
+  display: grid;
+  gap: var(--sp-5) var(--sp-6);
+}
+
+@media (min-width: 480px) {
+  .qb-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.qb-why__media {
+  position: relative;
+}
+
+/* ==========================================================================
+   SECTION: clientes
+   ========================================================================== */
+.qb-clients {
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
+  border-top: 1px solid var(--color-borde);
+}
+
+.qb-clients .qb-section-head {
+  margin-bottom: var(--sp-6);
+}
+
+/* ==========================================================================
+   SECTION: contacto
+   ========================================================================== */
+.qb-contact {
+  display: grid;
+  gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .qb-contact {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+.qb-contact__sedes {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .qb-contact__sedes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   Páginas internas
+   ========================================================================== */
+.qb-page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--azul-marca);
+  color: var(--texto-suave);
+  --color-texto: var(--blanco);
+}
+
+.qb-page-hero .qb-hero__inner {
+  padding-bottom: clamp(8rem, 40vw, 16rem);
+}
+
+@media (min-width: 1024px) {
+  .qb-page-hero .qb-hero__inner {
+    min-height: clamp(26rem, 55vh, 34rem);
+    padding-bottom: 0;
+  }
+}
+
+.qb-split {
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 4.5rem);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .qb-split {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .qb-split__aside {
+    position: sticky;
+    top: calc(var(--alto-header) + var(--sp-5));
+  }
+}
+
+.qb-prose {
+  display: grid;
+  gap: var(--sp-4);
+  max-width: 68ch;
+}
+
+.qb-prose h2 {
+  margin-top: var(--sp-5);
+}
+
+.qb-prose h3 {
+  margin-top: var(--sp-3);
+}

@@ -1,0 +1,138 @@
+<!-- SECTION: formulario de cita (template-parts/form-cita.php) -->
+<div class="qb-form-card" data-form-wrap>
+  <div class="qb-form-card__head">
+    <h3 class="qb-form-card__title">Agenda tu cita</h3>
+    <p>Déjanos tus datos y un asesor te contactará para confirmar el día y la sede.</p>
+  </div>
+
+  <form class="qb-form" action="#" method="post" data-qb-form>
+    <p class="qb-form__summary" data-form-summary role="alert" tabindex="-1" hidden></p>
+
+    <div class="qb-form__grid">
+      <div class="qb-field">
+        <label class="qb-label" for="f-nombre">Nombre y apellido <span class="qb-req" aria-hidden="true">*</span></label>
+        <input class="qb-input" id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="f-nombre-error">
+        <p class="qb-field__error" id="f-nombre-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-empresa">Empresa <span class="qb-label__opt">(opcional)</span></label>
+        <input class="qb-input" id="f-empresa" name="empresa" type="text" autocomplete="organization">
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-celular">Celular <span class="qb-req" aria-hidden="true">*</span></label>
+        <input class="qb-input" id="f-celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="9XX XXX XXX" required aria-describedby="f-celular-error">
+        <p class="qb-field__error" id="f-celular-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-correo">Correo <span class="qb-label__opt">(opcional)</span></label>
+        <input class="qb-input" id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" aria-describedby="f-correo-error">
+        <p class="qb-field__error" id="f-correo-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-placa">Placa del vehículo <span class="qb-req" aria-hidden="true">*</span></label>
+        <input class="qb-input" id="f-placa" name="placa" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ABC-123" required aria-describedby="f-placa-hint f-placa-error">
+        <p class="qb-field__hint" id="f-placa-hint">Si es una flota, escribe una de las placas.</p>
+        <p class="qb-field__error" id="f-placa-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-servicio">Servicio <span class="qb-req" aria-hidden="true">*</span></label>
+        <select class="qb-select" id="f-servicio" name="servicio" required aria-describedby="f-servicio-error">
+          <option value="">Selecciona un servicio</option>
+          <option value="diagnostico">Diagnóstico Avanzado</option>
+          <option value="mantenimiento">Mantenimiento Preventivo</option>
+          <option value="reparacion">Reparación Especializada</option>
+          <option value="carroceria-pintura">Carrocería y Pintura</option>
+          <option value="comerciales">Vehículos comerciales</option>
+          <option value="flotas">Gestión de flota</option>
+          <option value="otro">Otro / no estoy seguro</option>
+        </select>
+        <p class="qb-field__error" id="f-servicio-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-sede">Sede <span class="qb-req" aria-hidden="true">*</span></label>
+        <select class="qb-select" id="f-sede" name="sede" required aria-describedby="f-sede-error">
+          <option value="">Selecciona una sede</option>
+          <option value="salamanca">Sede Salamanca (Ate)</option>
+          <option value="la-molina">Sede La Molina</option>
+          <option value="cualquiera">Cualquiera, la más cercana</option>
+        </select>
+        <p class="qb-field__error" id="f-sede-error" aria-live="polite"></p>
+      </div>
+
+      <fieldset class="qb-field qb-fieldset">
+        <legend class="qb-fieldset__legend">Tipo de cliente</legend>
+        <div class="qb-segmented">
+          <div class="qb-segmented__option">
+            <input class="qb-segmented__input" type="radio" id="f-tipo-particular" name="tipo" value="particular" checked>
+            <label class="qb-segmented__label" for="f-tipo-particular">
+              <svg class="qb-icon" aria-hidden="true"><use href="#i-user"/></svg>Particular
+            </label>
+          </div>
+          <div class="qb-segmented__option">
+            <input class="qb-segmented__input" type="radio" id="f-tipo-empresa" name="tipo" value="empresa">
+            <label class="qb-segmented__label" for="f-tipo-empresa">
+              <svg class="qb-icon" aria-hidden="true"><use href="#i-building"/></svg>Empresa
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="qb-collapse qb-field--full" data-unidades inert>
+        <div>
+          <div class="qb-collapse__inner qb-field">
+            <label class="qb-label" for="f-unidades">N.º de unidades <span class="qb-req" aria-hidden="true">*</span></label>
+            <input class="qb-input" id="f-unidades" name="unidades" type="number" inputmode="numeric" min="1" max="9999" disabled aria-describedby="f-unidades-error">
+            <p class="qb-field__error" id="f-unidades-error" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qb-field qb-field--full">
+        <label class="qb-label" for="f-mensaje">¿Qué necesita tu vehículo? <span class="qb-req" aria-hidden="true">*</span></label>
+        <textarea class="qb-textarea" id="f-mensaje" name="mensaje" rows="4" required aria-describedby="f-mensaje-error"></textarea>
+        <p class="qb-field__error" id="f-mensaje-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field qb-field--full qb-consent">
+        <label class="qb-checkbox" for="f-privacidad">
+          <input class="qb-checkbox__input" type="checkbox" id="f-privacidad" name="privacidad" value="1" required aria-describedby="f-privacidad-error">
+          <span>He leído y acepto la <a href="#politica-privacidad">política de privacidad</a> y el tratamiento de mis datos para gestionar mi solicitud.</span>
+        </label>
+        <p class="qb-field__error" id="f-privacidad-error" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="qb-form__actions">
+      <button class="qb-btn" type="submit">
+        <span class="qb-btn__spinner" aria-hidden="true"></span>
+        <svg class="qb-icon qb-btn__icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <span data-label="Enviar solicitud">Enviar solicitud</span>
+      </button>
+      <p class="qb-form__note"><span class="qb-req" aria-hidden="true">*</span> Campos obligatorios</p>
+    </div>
+  </form>
+
+  <div class="qb-form-success" data-form-success hidden>
+    <span class="qb-form-success__icon" aria-hidden="true">
+      <svg class="qb-icon"><use href="#i-check"/></svg>
+    </span>
+    <h3 class="qb-form-card__title" tabindex="-1">¡Gracias, <span data-success-name>cliente</span>! Recibimos tu solicitud.</h3>
+    <p>Un asesor te contactará pronto para confirmar tu cita. Si prefieres, envíanos también tus datos por WhatsApp y te respondemos por ahí.</p>
+    <div class="qb-form-success__actions">
+      <a class="qb-btn qb-btn--outline qb-btn--outline-dark" href="https://wa.me/51940666997" data-wa-form>
+        <svg class="qb-icon qb-icon--fill qb-icon--wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        Enviar también por WhatsApp
+      </a>
+      <button class="qb-link" type="button" data-form-reset>
+        Enviar otra solicitud
+        <svg class="qb-icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+      </button>
+    </div>
+  </div>
+</div>

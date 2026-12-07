@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Animaciones — solo transform y opacity (salvo la entrada del panel del hero)
+   Todas se anulan con prefers-reduced-motion (ver base.css y al final).
+   ========================================================================== */
+
+/* ---------- Revelado al hacer scroll ----------
+   Solo se oculta si JS está activo (.qb-js en <html>), así el contenido
+   nunca queda invisible sin JavaScript. */
+.qb-js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-reveal) var(--ease),
+    transform var(--dur-reveal) var(--ease);
+  transition-delay: calc(var(--reveal-i, 0) * var(--stagger));
+}
+
+.qb-js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Entrada del hero ---------- */
+@keyframes qb-panel-in-mobile {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 calc(100% - 18.7vw), 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18.7vw), 0 100%);
+  }
+}
+
+@keyframes qb-panel-in-desktop {
+  from {
+    clip-path: polygon(0 0, calc(100% - 70vw) 0, calc(100% - 70vw) 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes qb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes qb-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.qb-hero__panel,
+.qb-page-hero .qb-hero__panel {
+  animation: qb-panel-in-mobile 560ms var(--ease) both;
+}
+
+.qb-hero__media img {
+  animation: qb-fade 700ms var(--ease) both;
+}
+
+.qb-hero__content > * {
+  animation: qb-fade-up 600ms var(--ease) both;
+  animation-delay: calc(260ms + var(--hero-i, 0) * 90ms);
+}
+
+.qb-hero__content > :nth-child(1) { --hero-i: 0; }
+.qb-hero__content > :nth-child(2) { --hero-i: 1; }
+.qb-hero__content > :nth-child(3) { --hero-i: 2; }
+.qb-hero__content > :nth-child(4) { --hero-i: 3; }
+.qb-hero__content > :nth-child(5) { --hero-i: 4; }
+.qb-hero__content > :nth-child(6) { --hero-i: 5; }
+
+/* Los checks aparecen en secuencia */
+.qb-hero .qb-checks li {
+  animation: qb-fade-up 500ms var(--ease) both;
+  animation-delay: calc(560ms + var(--check-i, 0) * 110ms);
+}
+
+.qb-hero .qb-checks li:nth-child(1) { --check-i: 0; }
+.qb-hero .qb-checks li:nth-child(2) { --check-i: 1; }
+.qb-hero .qb-checks li:nth-child(3) { --check-i: 2; }
+
+@media (min-width: 1024px) {
+  .qb-hero__panel,
+  .qb-page-hero .qb-hero__panel {
+    animation: none;
+  }
+
+  .qb-hero__panel::before {
+    animation: qb-panel-in-desktop 620ms var(--ease) both;
+  }
+}
+
+/* ---------- Carrusel ---------- */
+@keyframes qb-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Spinner ---------- */
+@keyframes qb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Éxito del formulario ---------- */
+@keyframes qb-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.qb-form-success {
+  animation: qb-fade-up 500ms var(--ease) both;
+}
+
+.qb-form-success__icon {
+  animation: qb-pop 520ms var(--ease) 120ms both;
+}
+
+/* ---------- Movimiento reducido: todo visible y quieto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .qb-js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .qb-hero__panel,
+  .qb-hero__panel::before,
+  .qb-hero__media img,
+  .qb-hero__content > *,
+  .qb-hero .qb-checks li,
+  .qb-form-success,
+  .qb-form-success__icon {
+    animation: none !important;
+  }
+
+  .qb-nav-mobile__list > li {
+    opacity: 1;
+    transform: none;
+  }
+}

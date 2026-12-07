@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Quick & Better — Design tokens
+   Única fuente de verdad de color, tipografía, espaciado y movimiento.
+   En WordPress: encolar primero (wp_enqueue_style 'qb-tokens').
+   ========================================================================== */
+
+:root {
+  /* ---------- Color de marca ---------- */
+  --azul-marca: #082b4a;   /* identidad, fondos principales */
+  --azul-luz: #0f3d66;     /* solo luces: centros de radiales, superficies secundarias */
+  --azul-noche: #03192a;   /* el "negro" de la marca (nunca #000) */
+  --naranja: #f07e19;      /* solo señales: CTAs, checks, acentos — siempre plano */
+  --naranja-texto: #b35500;/* naranja para texto pequeño sobre blanco (5.0:1) */
+  --naranja-texto-gris: #a64f00; /* mismo tono, oscurecido para AA sobre gris-fondo (5.0:1) */
+  --plata: #c7ced6;        /* solo logo */
+  --texto-suave: #d6e4ec;
+  --texto-tenue: #9fbccc;
+  --gris-fondo: #eef2f5;
+  --texto-cuerpo-claro: #3b5670;
+  --blanco: #ffffff;
+  --whatsapp: #25d366;     /* solo el ícono */
+  --error: #b42318;        /* errores sobre blanco (6.6:1) */
+  --error-sobre-azul: #ffb4a8;
+
+  /* ---------- Roles semánticos ---------- */
+  --color-fondo: var(--blanco);
+  --color-fondo-alt: var(--gris-fondo);
+  --color-texto: var(--azul-marca);
+  --color-texto-cuerpo: var(--texto-cuerpo-claro);
+  --color-acento: var(--naranja);
+  --color-sobre-acento: var(--azul-noche);
+  --color-borde: #d3dce4;
+  --color-borde-fuerte: #9fb1c1;
+  --color-foco: var(--naranja);
+
+  /* ---------- Tipografía (solo Montserrat) ---------- */
+  --ff: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fw-cuerpo: 500;
+  --fw-medio: 600;
+  --fw-bold: 700;
+  --fw-titulo: 800;
+
+  /* Escala fluida 360px → 1280px */
+  --fs-xs: 0.8125rem;                                   /* 13px */
+  --fs-sm: 0.875rem;                                    /* 14px */
+  --fs-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);  /* 16 → 17 */
+  --fs-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);/* 17 → 20 */
+  --fs-h4: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  --fs-h3: clamp(1.25rem, 1.12rem + 0.6vw, 1.5rem);
+  --fs-h2: clamp(1.75rem, 1.38rem + 1.65vw, 2.75rem);
+  --fs-h1: clamp(2rem, 1.42rem + 2.6vw, 3.5rem);
+  --fs-stat: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);
+
+  --lh-titulo: 1.08;
+  --lh-cuerpo: 1.65;
+  --ls-eyebrow: 0.3em;
+
+  /* ---------- Espaciado (base 4/8) ---------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-seccion: clamp(4rem, 2.8rem + 5vw, 7.5rem);
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 2.5rem);
+  --contenedor: 80rem; /* 1280px */
+
+  /* ---------- Recurso gráfico: diagonal −10.6° ---------- */
+  --diag-angulo: -10.6deg;
+  --diag-tan: 0.1871;                 /* tan(10.6°) */
+  --corte-btn: 10px;                  /* 52px de alto × 0.187 ≈ 10px */
+  --radio-check: 6px;                 /* única excepción a los bordes rectos */
+
+  /* ---------- Elevación (escala única) ---------- */
+  --sombra-1: 0 1px 2px rgba(3, 25, 42, 0.08), 0 2px 6px rgba(3, 25, 42, 0.06);
+  --sombra-2: 0 6px 16px rgba(3, 25, 42, 0.10), 0 14px 32px rgba(3, 25, 42, 0.10);
+  --sombra-header: 0 6px 20px rgba(3, 25, 42, 0.28);
+
+  /* ---------- Movimiento ---------- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dur-xs: 150ms;
+  --dur-sm: 220ms;
+  --dur-md: 320ms;
+  --dur-reveal: 600ms;
+  --stagger: 70ms;
+
+  /* ---------- Capas ---------- */
+  --z-base: 1;
+  --z-header: 100;
+  --z-nav-movil: 200;
+  --z-flotante: 300;
+  --z-skip: 1000;
+
+  /* ---------- Componentes ---------- */
+  --alto-control: 3.25rem;   /* 52px: ≥48px táctil */
+  --alto-header: 5rem;       /* 80px */
+  --alto-topbar: 2.5rem;     /* 40px (JS lo mide y actualiza) */
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --alto-header: 5.75rem;  /* 92px */
+  }
+}
