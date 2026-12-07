@@ -1932,3 +1932,90 @@ a.qb-topbar__item:hover {
     gap: var(--sp-3);
   }
 }
+
+/* ==========================================================================
+   Páginas internas: pasos, tarjeta lateral, rasgos
+   ========================================================================== */
+.qb-steps {
+  display: grid;
+  gap: var(--sp-6) var(--sp-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.qb-step {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  padding-top: var(--sp-5);
+  border-top: 3px solid var(--color-texto);
+}
+
+.qb-step__num {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-titulo);
+  font-style: italic;
+  line-height: 1;
+  color: var(--color-eyebrow, var(--naranja-texto));
+  font-variant-numeric: tabular-nums;
+}
+
+.qb-step__title {
+  font-size: var(--fs-h4);
+}
+
+.qb-step__text {
+  font-size: 0.9375rem;
+}
+
+.qb-aside-card {
+  display: grid;
+  gap: var(--sp-4);
+  justify-items: start;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  background:
+    radial-gradient(ellipse 90% 70% at 80% 100%, var(--azul-luz) 0%, transparent 70%),
+    var(--azul-marca);
+  color: var(--texto-suave);
+  --color-texto: var(--blanco);
+  --color-eyebrow: var(--naranja);
+  --color-link: var(--blanco);
+}
+
+.qb-aside-card__title {
+  font-size: var(--fs-h3);
+}
+
+.qb-aside-card__actions {
+  display: grid;
+  gap: var(--sp-3);
+  width: 100%;
+}
+
+.qb-features {
+  display: grid;
+  gap: var(--sp-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.qb-feature {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  background: var(--blanco);
+  box-shadow: var(--sombra-1);
+}
+
+.qb-feature .qb-benefit__icon {
+  margin-bottom: var(--sp-1);
+}
+
+.qb-page-hero .qb-breadcrumb {
+  margin-bottom: var(--sp-2);
+}
+
+@media (min-width: 1280px) {
+  .qb-features--5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

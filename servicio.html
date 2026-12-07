@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('qb-js');</script>
+<!-- PLANTILLA: página interna de servicio (WP: single-servicio.php · CPT "servicio") -->
+<title>Diagnóstico Avanzado | Quick &amp; Better · Ate y La Molina</title>
+<meta name="description" content="Diagnóstico automotriz con escáner, afinamiento electrónico, diagnóstico 360 y revisión pre-compra en Ate y La Molina. Encuentra la causa real antes de reparar.">
+<link rel="canonical" href="https://www.quickandbetterperu.com/servicios/diagnostico-avanzado/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="Quick &amp; Better">
+<meta property="og:title" content="Diagnóstico Avanzado · Quick &amp; Better">
+<meta property="og:description" content="Encuentra la causa real de la falla antes de reparar. Sedes en Ate y La Molina.">
+<meta property="og:url" content="https://www.quickandbetterperu.com/servicios/diagnostico-avanzado/">
+<meta property="og:image" content="https://www.quickandbetterperu.com/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high"
+      imagesrcset="assets/img/02-diagnostico-600.webp 600w, assets/img/02-diagnostico.webp 1200w" imagesizes="100vw">
+<!-- INCLUDE:head -->
+<meta name="theme-color" content="#082b4a">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Montserrat sin bloquear el render (display=swap + respaldo con métricas ajustadas en tokens.css) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap"></noscript>
+<!-- CSS empaquetado por tools/build.py desde tokens, base, layout, components y animations.css -->
+<link rel="stylesheet" href="assets/css/qb.min.css">
+<script src="assets/js/modules/whatsapp.js" defer></script>
+<script src="assets/js/modules/nav.js" defer></script>
+<script src="assets/js/modules/reveal.js" defer></script>
+<script src="assets/js/modules/counters.js" defer></script>
+<script src="assets/js/modules/carousel.js" defer></script>
+<script src="assets/js/modules/map.js" defer></script>
+<script src="assets/js/modules/accordion.js" defer></script>
+<script src="assets/js/modules/form.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<!-- /INCLUDE:head -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Diagnóstico Avanzado",
+      "serviceType": "Diagnóstico automotriz",
+      "provider": { "@id": "https://www.quickandbetterperu.com/#organizacion" },
+      "areaServed": "Lima, Perú"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.quickandbetterperu.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Servicios", "item": "https://www.quickandbetterperu.com/#servicios" },
+        { "@type": "ListItem", "position": 3, "name": "Diagnóstico Avanzado" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="qb-body" data-page="servicios">
+<!-- INCLUDE:icons -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Íconos de trazo (24×24, stroke 2). Uso: <svg class="qb-icon"><use href="#i-check"/></svg> -->
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.59-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-calendar-check" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-spray" viewBox="0 0 24 24"><path d="M3 3h.01M7 5h.01M11 7h.01M3 7h.01M7 9h.01M3 11h.01"/><rect x="15" y="5" width="4" height="4"/><path d="m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2"/><path d="m13 14 8-2M13 19l8-2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 5.55a2 2 0 0 0 1.8 0l3.65-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.55 2.27a2 2 0 0 1-1.8 0l-4.2-2.1a2 2 0 0 0-1.8 0l-3.65 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9L8.1 3.45a2 2 0 0 1 1.8 0z"/><path d="M15 5.76v15M9 3.24v15"/></symbol>
+  <symbol id="i-navigation" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 13h4M10 17h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h7M9 11h5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9V3z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V3c.5 2.5 2.5 4.5 5 5"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+</svg>
+<!-- /INCLUDE:icons -->
+
+<!-- INCLUDE:header -->
+<a class="qb-skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- SECTION: masthead (template-parts/header.php) -->
+<header class="qb-masthead">
+  <!-- SECTION: topbar -->
+  <div class="qb-topbar">
+    <div class="qb-container qb-topbar__inner">
+      <div class="qb-topbar__group">
+        <span class="qb-topbar__item">
+          <svg class="qb-icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+          <span class="qb-topbar__short"><span class="qb-topbar__pre">Sedes: </span>Salamanca (Ate) · La Molina</span>
+          <span class="qb-topbar__long">Ca. Las Azucenas 132, Salamanca, Ate · Av. La Molina 660, La Molina</span>
+        </span>
+      </div>
+      <div class="qb-topbar__group">
+        <a class="qb-topbar__item qb-topbar__mail" href="mailto:citas@quickandbetterperu.com">
+          <svg class="qb-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+          citas@quickandbetterperu.com
+        </a>
+        <a class="qb-topbar__item" href="https://wa.me/51940666997" data-wa aria-label="WhatsApp 940 666 997 (abre en una pestaña nueva)">
+          <svg class="qb-icon qb-icon--fill qb-icon--wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          940 666 997
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: header -->
+  <div class="qb-header">
+    <div class="qb-container qb-header__inner">
+      <a class="qb-header__logo" href="index.html" aria-label="Quick &amp; Better — Inicio">
+        <img src="assets/img/logo-qb.svg" alt="Quick &amp; Better · Disfruta tu vehículo" width="918" height="286">
+      </a>
+
+      <nav class="qb-nav" aria-label="Principal">
+        <ul class="qb-nav__list" role="list">
+          <li class="qb-nav__item"><a class="qb-nav__link" href="index.html" data-nav="inicio">Inicio</a></li>
+          <li class="qb-nav__item" data-submenu>
+            <button class="qb-nav__link" type="button" aria-expanded="false" aria-controls="qb-submenu-servicios" data-nav="servicios" aria-current="page">
+              Servicios
+              <svg class="qb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <ul class="qb-submenu" id="qb-submenu-servicios" role="list">
+              <li><a href="servicio.html"><svg class="qb-icon" aria-hidden="true"><use href="#i-gauge"/></svg>Diagnóstico Avanzado</a></li>
+              <li><a href="index.html#servicio-mantenimiento"><svg class="qb-icon" aria-hidden="true"><use href="#i-calendar-check"/></svg>Mantenimiento Preventivo</a></li>
+              <li><a href="index.html#servicio-reparacion"><svg class="qb-icon" aria-hidden="true"><use href="#i-wrench"/></svg>Reparación Especializada</a></li>
+              <li><a href="index.html#servicio-pintura"><svg class="qb-icon" aria-hidden="true"><use href="#i-spray"/></svg>Carrocería y Pintura</a></li>
+              <li class="qb-submenu__all"><a href="index.html#servicios">Ver todos los servicios <svg class="qb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+            </ul>
+          </li>
+          <li class="qb-nav__item"><a class="qb-nav__link" href="index.html#comerciales" data-nav="comerciales">Comerciales</a></li>
+          <li class="qb-nav__item"><a class="qb-nav__link" href="flotas.html" data-nav="flotas">Flotas</a></li>
+          <li class="qb-nav__item"><a class="qb-nav__link" href="index.html#nosotros" data-nav="nosotros">Nosotros</a></li>
+          <li class="qb-nav__item"><a class="qb-nav__link" href="index.html#blog" data-nav="blog">Blog</a></li>
+          <li class="qb-nav__item"><a class="qb-nav__link" href="index.html#contacto" data-nav="contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="qb-header__actions">
+        <a class="qb-btn qb-btn--sm qb-header__cta" href="index.html#contacto">
+          <svg class="qb-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+          Agendar cita
+        </a>
+        <button class="qb-burger" type="button" aria-expanded="false" aria-controls="qb-nav-mobile" aria-label="Abrir menú" data-nav-open>
+          <span class="qb-burger__bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION: menú móvil (fuera del masthead: un ancestro con transform rompería position:fixed) -->
+<div class="qb-nav-mobile" id="qb-nav-mobile" role="dialog" aria-modal="true" aria-label="Menú" inert>
+  <div class="qb-nav-mobile__top">
+    <img src="assets/img/logo-qb.svg" alt="Quick &amp; Better" width="918" height="286" loading="lazy">
+    <button class="qb-nav-mobile__close" type="button" aria-label="Cerrar menú" data-nav-close>
+      <svg class="qb-icon" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+  </div>
+  <div class="qb-nav-mobile__body">
+    <nav aria-label="Principal (móvil)">
+      <ul class="qb-nav-mobile__list" role="list">
+        <li><a class="qb-nav-mobile__link" href="index.html" data-nav="inicio">Inicio</a></li>
+        <li>
+          <button class="qb-nav-mobile__link" type="button" aria-expanded="false" aria-controls="qb-mobile-servicios" data-collapse-toggle data-nav="servicios" aria-current="page">
+            Servicios
+            <svg class="qb-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="qb-collapse qb-nav-mobile__sub" id="qb-mobile-servicios" inert>
+            <div>
+              <ul role="list">
+                <li><a href="servicio.html">Diagnóstico Avanzado</a></li>
+                <li><a href="index.html#servicio-mantenimiento">Mantenimiento Preventivo</a></li>
+                <li><a href="index.html#servicio-reparacion">Reparación Especializada</a></li>
+                <li><a href="index.html#servicio-pintura">Carrocería y Pintura</a></li>
+                <li><a href="index.html#servicios">Ver todos los servicios</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a class="qb-nav-mobile__link" href="index.html#comerciales" data-nav="comerciales">Comerciales</a></li>
+        <li><a class="qb-nav-mobile__link" href="flotas.html" data-nav="flotas">Flotas</a></li>
+        <li><a class="qb-nav-mobile__link" href="index.html#nosotros" data-nav="nosotros">Nosotros</a></li>
+        <li><a class="qb-nav-mobile__link" href="index.html#blog" data-nav="blog">Blog</a></li>
+        <li><a class="qb-nav-mobile__link" href="index.html#contacto" data-nav="contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="qb-btn qb-btn--block" href="index.html#contacto">
+      <svg class="qb-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+      Agendar cita
+    </a>
+    <div class="qb-nav-mobile__contact">
+      <a href="https://wa.me/51940666997" data-wa>
+        <svg class="qb-icon qb-icon--fill qb-icon--wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        WhatsApp 940 666 997
+      </a>
+      <a href="mailto:citas@quickandbetterperu.com">
+        <svg class="qb-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+        citas@quickandbetterperu.com
+      </a>
+    </div>
+  </div>
+</div>
+<!-- /INCLUDE:header -->
+
+<main id="contenido">
+
+  <!-- SECTION: page-hero (WP: título, extracto e imagen destacada del servicio) -->
+  <section class="qb-page-hero" aria-labelledby="page-title">
+    <div class="qb-hero__media">
+      <picture>
+        <source type="image/webp" srcset="assets/img/02-diagnostico-600.webp 600w, assets/img/02-diagnostico.webp 1200w" sizes="100vw">
+        <img src="assets/img/02-diagnostico.jpg" srcset="assets/img/02-diagnostico-600.jpg 600w, assets/img/02-diagnostico.jpg 1200w" sizes="100vw" width="1200" height="800" fetchpriority="high" decoding="async" alt="Escáner de diagnóstico conectado al puerto OBD de un auto">
+      </picture>
+    </div>
+    <div class="qb-container qb-hero__inner">
+      <div class="qb-hero__panel">
+        <div class="qb-hero__content">
+          <nav class="qb-breadcrumb" aria-label="Migas de pan">
+            <ol role="list">
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="index.html#servicios">Servicios</a></li>
+              <li><span aria-current="page">Diagnóstico Avanzado</span></li>
+            </ol>
+          </nav>
+          <p class="qb-eyebrow">Servicio principal</p>
+          <h1 class="qb-hero__title" id="page-title">Diagnóstico Avanzado</h1>
+          <p class="qb-hero__text">Encontramos la causa real de la falla antes de reparar, para que tomes decisiones con información clara.</p>
+          <div class="qb-hero__actions">
+            <a class="qb-btn" href="#contacto">
+              <svg class="qb-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+              Agendar diagnóstico
+            </a>
+            <a class="qb-btn qb-btn--outline" href="https://wa.me/51940666997" data-wa data-wa-msg="Hola Quick &amp; Better, quiero información sobre el servicio de Diagnóstico Avanzado." aria-label="WhatsApp 940 666 997 (abre en una pestaña nueva)">
+              <svg class="qb-icon qb-icon--fill qb-icon--wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              WhatsApp 940 666 997
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: intro (WP: contenido del editor + tarjeta lateral) -->
+  <section class="qb-section" aria-labelledby="intro-title">
+    <div class="qb-container qb-split">
+      <div class="qb-prose" data-reveal>
+        <p class="qb-eyebrow">Qué es</p>
+        <h2 id="intro-title">Saber qué tiene tu vehículo es el primer paso para repararlo bien</h2>
+        <p class="qb-lead">Un testigo encendido en el tablero, un ruido nuevo o un consumo que cambió: antes de cambiar piezas, revisamos el vehículo con escáner y pruebas para entender qué está pasando.</p>
+        <p>Con el diagnóstico te explicamos lo que encontramos y las opciones que tienes. Así decides con información, sin cambiar piezas que no lo necesitan.</p>
+        <h3>¿Cuándo conviene un diagnóstico?</h3>
+        <ul class="qb-checks" role="list">
+          <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Se encendió un testigo en el tablero</li>
+          <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Notas pérdida de fuerza, vibraciones o ruidos nuevos</li>
+          <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Vas a comprar un vehículo usado</li>
+          <li><span class="qb-check" aria-hidden="true"><svg class="qb-icon"><use href="#i-check"/></svg></span>Una unidad de tu flota presenta fallas repetidas</li>
+        </ul>
+      </div>
+
+      <aside class="qb-split__aside" aria-label="Agenda tu diagnóstico">
+        <div class="qb-aside-card" data-reveal>
+          <p class="qb-eyebrow">Sedes en Ate y La Molina</p>
+          <h2 class="qb-aside-card__title">¿Tu vehículo muestra una falla?</h2>
+          <p>Cuéntanos qué notas y te ayudamos a agendar el diagnóstico en la sede más cercana.</p>
+          <div class="qb-aside-card__actions">
+            <a class="qb-btn qb-btn--block" href="#contacto">
+              <svg class="qb-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+              Agendar diagnóstico
+            </a>
+            <a class="qb-btn qb-btn--outline qb-btn--block" href="https://wa.me/51940666997" data-wa data-wa-msg="Hola Quick &amp; Better, quiero información sobre el servicio de Diagnóstico Avanzado." aria-label="Consultar por WhatsApp (abre en una pestaña nueva)">
+              <svg class="qb-icon qb-icon--fill qb-icon--wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Consultar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION: qué incluye (WP: repetidor ACF "incluye") -->
+  <section class="qb-section qb-section--gris" aria-labelledby="incluye-title">
+    <div class="qb-container">
+      <div class="qb-section-head" data-reveal>
+        <p class="qb-eyebrow">Qué incluye</p>
+        <h2 id="incluye-title">Herramientas de diagnóstico para cada necesidad</h2>
+      </div>
+      <div class="qb-features" data-reveal-group>
+        <div class="qb-feature" data-reveal>
+          <span class="qb-benefit__icon" aria-hidden="true"><svg class="qb-icon"><use href="#i-gauge"/></svg></span>
+          <h3 class="qb-benefit__title">Diagnóstico con escáner</h3>
+          <p class="qb-benefit__text">Lectura de los sistemas electrónicos del vehículo para ubicar el origen de la falla.</p>
+        </div>
+        <div class="qb-feature" data-reveal>
+          <span class="qb-benefit__icon" aria-hidden="true"><svg class="qb-icon"><use href="#i-wrench"/></svg></span>
+          <h3 class="qb-benefit__title">Afinamiento electrónico</h3>
+          <p class="qb-benefit__text">Ajuste del motor para recuperar su rendimiento y funcionamiento correcto.</p>
+        </div>
+        <div class="qb-feature" data-reveal>
+          <span class="qb-benefit__icon" aria-hidden="true"><svg class="qb-icon"><use href="#i-shield"/></svg></span>
+          <h3 class="qb-benefit__title">Diagnóstico 360</h3>
+          <p class="qb-benefit__text">Revisión integral del vehículo para conocer su estado general.</p>
+        </div>
+        <div class="qb-feature" data-reveal>
+          <span class="qb-benefit__icon" aria-hidden="true"><svg class="qb-icon"><use href="#i-clipboard"/></svg></span>
+          <h3 class="qb-benefit__title">Revisión pre-compra</h3>
+          <p class="qb-benefit__text">Antes de comprar un usado, conoce en qué estado está y qué necesitará.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: proceso -->
+  <section class="qb-section" aria-labelledby="proceso-title">
+    <div class="qb-container">
+      <div class="qb-section-head" data-reveal>
+        <p class="qb-eyebrow">Cómo trabajamos</p>
+        <h2 id="proceso-title">De la falla a la solución, paso a paso</h2>
+      </div>
+      <ol class="qb-steps" role="list" data-reveal-group>
+        <li class="qb-step" data-reveal>
+          <span class="qb-step__num" aria-hidden="true">01</span>
+          <h3 class="qb-step__title">Te escuchamos</h3>
+          <p class="qb-step__text">Nos cuentas qué notas en el vehículo y desde cuándo.</p>
+        </li>
+        <li class="qb-step" data-reveal>
+          <span class="qb-step__num" aria-hidden="true">02</span>
+          <h3 class="qb-step__title">Diagnosticamos</h3>
+          <p class="qb-step__text">Revisamos con escáner y pruebas para encontrar la causa.</p>
+        </li>
+        <li class="qb-step" data-reveal>
+          <span class="qb-step__num" aria-hidden="true">03</span>
+          <h3 class="qb-step__title">Te explicamos</h3>
+          <p class="qb-step__text">Te mostramos lo que encontramos y tus opciones, con un presupuesto.</p>
+        </li>
+        <li class="qb-step" data-reveal>
+          <span class="qb-step__num" aria-hidden="true">04</span>
+          <h3 class="qb-step__title">Reparamos</h3>
+          <p class="qb-step__text">Con tu aprobación, hacemos el trabajo y te entregamos el vehículo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION: preguntas frecuentes (WP: repetidor ACF "faq" + schema FAQPage opcional) -->
+  <section class="qb-section qb-section--gris" aria-labelledby="faq-title">
+    <div class="qb-container qb-split qb-split--reverse">
+      <div class="qb-section-head" data-reveal>
+        <p class="qb-eyebrow">Preguntas frecuentes</p>
+        <h2 id="faq-title">Lo que más nos preguntan</h2>
+        <p class="qb-lead">¿Tienes otra duda? Escríbenos por <a href="https://wa.me/51940666997" data-wa>WhatsApp</a>.</p>
+      </div>
+      <div class="qb-accordion" data-reveal>
+        <div class="qb-accordion__item">
+          <h3><button class="qb-accordion__btn" type="button" aria-expanded="false" aria-controls="faq-1">¿Necesito cita para un diagnóstico?<svg class="qb-icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="qb-collapse qb-accordion__panel" id="faq-1" inert><div><p>Te recomendamos agendar para tener tu vehículo atendido en el horario que te convenga. Puedes hacerlo con el formulario o por WhatsApp al 940 666 997.</p></div></div>
+        </div>
+        <div class="qb-accordion__item">
+          <h3><button class="qb-accordion__btn" type="button" aria-expanded="false" aria-controls="faq-2">¿Qué es la revisión pre-compra?<svg class="qb-icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="qb-collapse qb-accordion__panel" id="faq-2" inert><div><p>Es una revisión del vehículo usado que piensas comprar, para que conozcas su estado antes de cerrar el trato.</p></div></div>
+        </div>
+        <div class="qb-accordion__item">
+          <h3><button class="qb-accordion__btn" type="button" aria-expanded="false" aria-controls="faq-3">¿Atienden vehículos comerciales y flotas?<svg class="qb-icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="qb-collapse qb-accordion__panel" id="faq-3" inert><div><p>Sí. Atendemos pick-ups, furgonetas, minivans y camiones livianos, y tenemos un servicio de <a href="flotas.html">gestión de flotas</a> para empresas.</p></div></div>
+        </div>
+        <div class="qb-accordion__item">
+          <h3><button class="qb-accordion__btn" type="button" aria-expanded="false" aria-controls="faq-4">¿En qué sedes hacen diagnóstico?<svg class="qb-icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+          <div class="qb-collapse qb-accordion__panel" id="faq-4" inert><div><p>En nuestras dos sedes: Salamanca (Ca. Las Azucenas 132, Ate) y La Molina (Av. La Molina 660).</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: otros servicios (WP: WP_Query del CPT "servicio", excluyendo el actual) -->
+  <section class="qb-section" aria-labelledby="otros-title">
+    <div class="qb-container">
+      <div class="qb-section-head" data-reveal>
+        <p class="qb-eyebrow">Otros servicios</p>
+        <h2 id="otros-title">También podemos ayudarte con</h2>
+      </div>
+      <div class="qb-grid qb-grid--3" data-reveal-group>
+        <article class="qb-card" data-reveal>
+          <div class="qb-card__media qb-media qb-media--3x2">
+            <picture>
+              <source type="image/webp" srcset="assets/img/03-mantenimiento-600.webp 600w, assets/img/03-mantenimiento.webp 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw">
+              <img src="assets/img/03-mantenimiento-600.jpg" srcset="assets/img/03-mantenimiento-600.jpg 600w, assets/img/03-mantenimiento.jpg 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico realizando cambio de aceite con el auto en el elevador">
+            </picture>
+          </div>
+          <div class="qb-card__body">
+            <h3 class="qb-card__title">Mantenimiento Preventivo</h3>
+            <p class="qb-card__text">Express, menor y mayor según el kilometraje.</p>
+          </div>
+          <div class="qb-card__footer">
+            <a class="qb-link qb-card__link" href="index.html#servicio-mantenimiento">Más información <span class="qb-sr-only">sobre Mantenimiento Preventivo</span><svg class="qb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </article>
+        <article class="qb-card" data-reveal>
+          <div class="qb-card__media qb-media qb-media--3x2">
+            <picture>
+              <source type="image/webp" srcset="assets/img/04-reparacion-600.webp 600w, assets/img/04-reparacion.webp 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw">
+              <img src="assets/img/04-reparacion-600.jpg" srcset="assets/img/04-reparacion-600.jpg 600w, assets/img/04-reparacion.jpg 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico reparando el motor de un vehículo">
+            </picture>
+          </div>
+          <div class="qb-card__body">
+            <h3 class="qb-card__title">Reparación Especializada</h3>
+            <p class="qb-card__text">Correctivo de motor, caja y sistemas del vehículo.</p>
+          </div>
+          <div class="qb-card__footer">
+            <a class="qb-link qb-card__link" href="index.html#servicio-reparacion">Más información <span class="qb-sr-only">sobre Reparación Especializada</span><svg class="qb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </article>
+        <article class="qb-card" data-reveal>
+          <div class="qb-card__media qb-media qb-media--3x2">
+            <picture>
+              <source type="image/webp" srcset="assets/img/05-pintura-600.webp 600w, assets/img/05-pintura.webp 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw">
+              <img src="assets/img/05-pintura-600.jpg" srcset="assets/img/05-pintura-600.jpg 600w, assets/img/05-pintura.jpg 1200w" sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Auto dentro de la cabina de pintura con horno">
+            </picture>
+          </div>
+          <div class="qb-card__body">
+            <h3 class="qb-card__title">Carrocería y Pintura</h3>
+            <p class="qb-card__text">Planchado y pintura en horno, cerámico, undercoating y zincado.</p>
+          </div>
+          <div class="qb-card__footer">
+            <a class="qb-link qb-card__link" href="index.html#servicio-pintura">Más información <span class="qb-sr-only">sobre Carrocería y Pintura</span><svg class="qb-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: contacto -->
+  <section class="qb-section qb-section--gris" id="contacto" aria-labelledby="contacto-title" data-preset-servicio="diagnostico">
+    <div class="qb-container">
+      <div class="qb-section-head" data-reveal>
+        <p class="qb-eyebrow">Agenda tu diagnóstico</p>
+        <h2 id="contacto-title">Elige la sede y te confirmamos la cita</h2>
+      </div>
+      <div class="qb-contact">
+        <div data-reveal>
+<!-- INCLUDE:form-cita -->
+<!-- SECTION: formulario de cita (template-parts/form-cita.php) -->
+<div class="qb-form-card" data-form-wrap>
+  <div class="qb-form-card__head">
+    <h3 class="qb-form-card__title">Solicita tu cita</h3>
+    <p>Déjanos tus datos y un asesor te contactará para confirmar el día y la sede.</p>
+  </div>
+
+  <form class="qb-form" action="#" method="post" data-qb-form>
+    <p class="qb-form__summary" data-form-summary role="alert" tabindex="-1" hidden></p>
+
+    <div class="qb-form__grid">
+      <div class="qb-field">
+        <label class="qb-label" for="f-nombre">Nombre y apellido <span class="qb-req" aria-hidden="true">*</span></label>
+        <input class="qb-input" id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="f-nombre-error">
+        <p class="qb-field__error" id="f-nombre-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-empresa">Empresa <span class="qb-label__opt">(opcional)</span></label>
+        <input class="qb-input" id="f-empresa" name="empresa" type="text" autocomplete="organization">
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-celular">Celular <span class="qb-req" aria-hidden="true">*</span></label>
+        <input class="qb-input" id="f-celular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="9XX XXX XXX" required aria-describedby="f-celular-error">
+        <p class="qb-field__error" id="f-celular-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-correo">Correo <span class="qb-label__opt">(opcional)</span></label>
+        <input class="qb-input" id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" aria-describedby="f-correo-error">
+        <p class="qb-field__error" id="f-correo-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-placa">Placa del vehículo <span class="qb-req" aria-hidden="true">*</span></label>
+        <input class="qb-input" id="f-placa" name="placa" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ABC-123" required aria-describedby="f-placa-hint f-placa-error">
+        <p class="qb-field__hint" id="f-placa-hint">Si es una flota, escribe una de las placas.</p>
+        <p class="qb-field__error" id="f-placa-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-servicio">Servicio <span class="qb-req" aria-hidden="true">*</span></label>
+        <select class="qb-select" id="f-servicio" name="servicio" required aria-describedby="f-servicio-error">
+          <option value="">Selecciona un servicio</option>
+          <option value="diagnostico">Diagnóstico Avanzado</option>
+          <option value="mantenimiento">Mantenimiento Preventivo</option>
+          <option value="reparacion">Reparación Especializada</option>
+          <option value="carroceria-pintura">Carrocería y Pintura</option>
+          <option value="comerciales">Vehículos comerciales</option>
+          <option value="flotas">Gestión de flota</option>
+          <option value="otro">Otro / no estoy seguro</option>
+        </select>
+        <p class="qb-field__error" id="f-servicio-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field">
+        <label class="qb-label" for="f-sede">Sede <span class="qb-req" aria-hidden="true">*</span></label>
+        <select class="qb-select" id="f-sede" name="sede" required aria-describedby="f-sede-error">
+          <option value="">Selecciona una sede</option>
+          <option value="salamanca">Sede Salamanca (Ate)</option>
+          <option value="la-molina">Sede La Molina</option>
+          <option value="cualquiera">Cualquiera, la más cercana</option>
+        </select>
+        <p class="qb-field__error" id="f-sede-error" aria-live="polite"></p>
+      </div>
+
+      <fieldset class="qb-field qb-fieldset">
+        <legend class="qb-fieldset__legend">Tipo de cliente</legend>
+        <div class="qb-segmented">
+          <div class="qb-segmented__option">
+            <input class="qb-segmented__input" type="radio" id="f-tipo-particular" name="tipo" value="particular" checked>
+            <label class="qb-segmented__label" for="f-tipo-particular">
+              <svg class="qb-icon" aria-hidden="true"><use href="#i-user"/></svg>Particular
+            </label>
+          </div>
+          <div class="qb-segmented__option">
+            <input class="qb-segmented__input" type="radio" id="f-tipo-empresa" name="tipo" value="empresa">
+            <label class="qb-segmented__label" for="f-tipo-empresa">
+              <svg class="qb-icon" aria-hidden="true"><use href="#i-building"/></svg>Empresa
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="qb-collapse qb-field--full" data-unidades inert>
+        <div>
+          <div class="qb-collapse__inner qb-field">
+            <label class="qb-label" for="f-unidades">N.º de unidades <span class="qb-req" aria-hidden="true">*</span></label>
+            <input class="qb-input" id="f-unidades" name="unidades" type="number" inputmode="numeric" min="1" max="9999" disabled aria-describedby="f-unidades-error">
+            <p class="qb-field__error" id="f-unidades-error" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qb-field qb-field--full">
+        <label class="qb-label" for="f-mensaje">¿Qué necesita tu vehículo? <span class="qb-req" aria-hidden="true">*</span></label>
+        <textarea class="qb-textarea" id="f-mensaje" name="mensaje" rows="4" required aria-describedby="f-mensaje-error"></textarea>
+        <p class="qb-field__error" id="f-mensaje-error" aria-live="polite"></p>
+      </div>
+
+      <div class="qb-field qb-field--full qb-consent">
+        <label class="qb-checkbox" for="f-privacidad">
+          <input class="qb-checkbox__input" type="checkbox" id="f-privacidad" name="privacidad" value="1" required aria-describedby="f-privacidad-error">
+          <span>He leído y acepto la <a href="#politica-privacidad">política de privacidad</a> y el tratamiento de mis datos para gestionar mi solicitud.</span>
+        </label>
+        <p class="qb-field__error" id="f-privacidad-error" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="qb-form__actions">
+      <button class="qb-btn" type="submit">
+        <span class="qb-btn__spinner" aria-hidden="true"></span>
+        <svg class="qb-icon qb-btn__icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <span data-label="Enviar solicitud">Enviar solicitud</span>
+      </button>
+      <p class="qb-form__note"><span class="qb-req" aria-hidden="true">*</span> Campos obligatorios</p>
+    </div>
+  </form>
+
+  <div class="qb-form-success" data-form-success hidden>
+    <span class="qb-form-success__icon" aria-hidden="true">
+      <svg class="qb-icon"><use href="#i-check"/></svg>
+    </span>
+    <h3 class="qb-form-card__title" tabindex="-1">¡Gracias, <span data-success-name>cliente</span>! Recibimos tu solicitud.</h3>
+    <p>Un asesor te contactará pronto para confirmar tu cita. Si prefieres, envíanos también tus datos por WhatsApp y te respondemos por ahí.</p>
+    <div class="qb-form-success__actions">
+      <a class="qb-btn qb-btn--outline qb-btn--outline-dark" href="https://wa.me/51940666997" data-wa-form>
+        <svg class="qb-icon qb-icon--fill qb-icon--wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        Enviar también por WhatsApp
+      </a>
+      <button class="qb-link" type="button" data-form-reset>
+        Enviar otra solicitud
+        <svg class="qb-icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+<!-- /INCLUDE:form-cita -->
+        </div>
+        <div class="qb-contact__sedes" data-reveal-group>
+<!-- INCLUDE:sedes -->
+<!-- SECTION: sedes (template-parts/sedes.php · WP: CPT/ACF "sedes") -->
+<article class="qb-sede" data-reveal aria-labelledby="sede-salamanca">
+  <div class="qb-media qb-media--16x9">
+    <picture>
+      <source type="image/webp" srcset="assets/img/13-sede-salamanca-600.webp 600w, assets/img/13-sede-salamanca.webp 1200w" sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw">
+      <img src="assets/img/13-sede-salamanca-600.jpg" srcset="assets/img/13-sede-salamanca-600.jpg 600w, assets/img/13-sede-salamanca.jpg 1200w" sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Fachada de la sede Salamanca de Quick &amp; Better en Ate">
+    </picture>
+  </div>
+  <div class="qb-sede__body">
+    <h3 class="qb-sede__title" id="sede-salamanca">Sede Salamanca</h3>
+    <ul class="qb-sede__data" role="list">
+      <li>
+        <svg class="qb-icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+        <address>Ca. Las Azucenas 132, Salamanca, Ate<br>Alt. cuadra 23 de Av. Circunvalación</address>
+      </li>
+      <li>
+        <svg class="qb-icon" aria-hidden="true"><use href="#i-phone"/></svg>
+        <a href="tel:+51940666997">+51 940 666 997</a>
+      </li>
+    </ul>
+    <div class="qb-sede__actions">
+      <a class="qb-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ca.%20Las%20Azucenas%20132%2C%20Salamanca%2C%20Ate%2C%20Lima" target="_blank" rel="noopener">
+        <svg class="qb-icon" aria-hidden="true"><use href="#i-navigation"/></svg>
+        Cómo llegar <span class="qb-sr-only">a la sede Salamanca (abre Google Maps)</span>
+      </a>
+    </div>
+  </div>
+  <div class="qb-map" data-map-src="https://maps.google.com/maps?q=Ca.%20Las%20Azucenas%20132%2C%20Salamanca%2C%20Ate%2C%20Lima&amp;z=16&amp;output=embed" data-map-title="Mapa de la sede Salamanca, Ate">
+    <div class="qb-map__fallback">
+      <svg class="qb-icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+      <button class="qb-link" type="button" data-map-load>Cargar mapa de la sede Salamanca</button>
+    </div>
+  </div>
+</article>
+
+<article class="qb-sede" data-reveal aria-labelledby="sede-la-molina">
+  <div class="qb-media qb-media--16x9">
+    <picture>
+      <source type="image/webp" srcset="assets/img/14-sede-lamolina-600.webp 600w, assets/img/14-sede-lamolina.webp 1200w" sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw">
+      <img src="assets/img/14-sede-lamolina-600.jpg" srcset="assets/img/14-sede-lamolina-600.jpg 600w, assets/img/14-sede-lamolina.jpg 1200w" sizes="(min-width: 1280px) 520px, (min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Fachada de la sede La Molina de Quick &amp; Better">
+    </picture>
+  </div>
+  <div class="qb-sede__body">
+    <h3 class="qb-sede__title" id="sede-la-molina">Sede La Molina</h3>
+    <ul class="qb-sede__data" role="list">
+      <li>
+        <svg class="qb-icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+        <address>Av. La Molina 660, La Molina, Lima 15012</address>
+      </li>
+      <li>
+        <svg class="qb-icon" aria-hidden="true"><use href="#i-phone"/></svg>
+        <a href="tel:+51940666997">+51 940 666 997</a>
+      </li>
+    </ul>
+    <div class="qb-sede__actions">
+      <a class="qb-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20La%20Molina%20660%2C%20La%20Molina%2C%20Lima%2015012" target="_blank" rel="noopener">
+        <svg class="qb-icon" aria-hidden="true"><use href="#i-navigation"/></svg>
+        Cómo llegar <span class="qb-sr-only">a la sede La Molina (abre Google Maps)</span>
+      </a>
+    </div>
+  </div>
+  <div class="qb-map" data-map-src="https://maps.google.com/maps?q=Av.%20La%20Molina%20660%2C%20La%20Molina%2C%20Lima%2015012&amp;z=16&amp;output=embed" data-map-title="Mapa de la sede La Molina">
+    <div class="qb-map__fallback">
+      <svg class="qb-icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+      <button class="qb-link" type="button" data-map-load>Cargar mapa de la sede La Molina</button>
+    </div>
+  </div>
+</article>
+<!-- /INCLUDE:sedes -->
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- INCLUDE:footer -->
+<!-- SECTION: footer (template-parts/footer.php) -->
+<footer class="qb-footer">
+  <div class="qb-container qb-footer__main">
+    <div class="qb-footer__brand">
+      <a href="index.html" aria-label="Quick &amp; Better — Inicio">
+        <img src="assets/img/logo-qb.svg" alt="Quick &amp; Better · Disfruta tu vehículo" width="918" height="286" loading="lazy">
+      </a>
+      <p>Taller automotriz con más de 10 años en Lima Este. Aseguramos la continuidad operativa de empresas y emprendedores.</p>
+      <!-- WP: URLs de redes desde el Personalizador o ACF Options -->
+      <ul class="qb-social" role="list" aria-label="Redes sociales">
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook de Quick &amp; Better (abre en una pestaña nueva)"><svg class="qb-icon" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram de Quick &amp; Better (abre en una pestaña nueva)"><svg class="qb-icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok de Quick &amp; Better (abre en una pestaña nueva)"><svg class="qb-icon" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+        <li><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube de Quick &amp; Better (abre en una pestaña nueva)"><svg class="qb-icon" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+      </ul>
+    </div>
+
+    <nav aria-labelledby="footer-servicios">
+      <h2 class="qb-footer__title" id="footer-servicios">Servicios</h2>
+      <ul class="qb-footer__list" role="list">
+        <li><a href="servicio.html">Diagnóstico Avanzado</a></li>
+        <li><a href="index.html#servicio-mantenimiento">Mantenimiento Preventivo</a></li>
+        <li><a href="index.html#servicio-reparacion">Reparación Especializada</a></li>
+        <li><a href="index.html#servicio-pintura">Carrocería y Pintura</a></li>
+        <li><a href="index.html#comerciales">Vehículos comerciales</a></li>
+        <li><a href="flotas.html">Gestión de flotas</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="qb-footer__title">Sedes</h2>
+      <ul class="qb-footer__list" role="list">
+        <li class="qb-footer__sede">
+          <span>
+            <svg class="qb-icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+            <span><strong>Sede Salamanca</strong>Ca. Las Azucenas 132, Salamanca, Ate<br>(alt. cuadra 23 de Av. Circunvalación)</span>
+          </span>
+        </li>
+        <li class="qb-footer__sede">
+          <span>
+            <svg class="qb-icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+            <span><strong>Sede La Molina</strong>Av. La Molina 660, La Molina, Lima 15012</span>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="qb-footer__title">Contacto</h2>
+      <ul class="qb-footer__list" role="list">
+        <li>
+          <a href="https://wa.me/51940666997" data-wa>
+            <svg class="qb-icon qb-icon--fill qb-icon--wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            WhatsApp 940 666 997
+          </a>
+        </li>
+        <li>
+          <a href="tel:+51940666997">
+            <svg class="qb-icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            +51 940 666 997
+          </a>
+        </li>
+        <li>
+          <a href="mailto:citas@quickandbetterperu.com">
+            <svg class="qb-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            citas@quickandbetterperu.com
+          </a>
+        </li>
+        <li>
+          <a href="index.html#contacto">
+            <svg class="qb-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+            Agendar cita
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="qb-footer__bottom">
+    <div class="qb-container qb-footer__bottom-inner">
+      <p>© 2026 Quick &amp; Better. Todos los derechos reservados.</p>
+      <ul class="qb-footer__legal" role="list">
+        <li><a href="#politica-privacidad">Política de privacidad</a></li>
+        <li>
+          <!-- WP: enlazar a la página del Libro de Reclamaciones (obligatorio — INDECOPI) -->
+          <a href="#libro-de-reclamaciones">
+            <svg class="qb-icon" aria-hidden="true"><use href="#i-book"/></svg>
+            Libro de Reclamaciones
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- SECTION: whatsapp flotante -->
+<aside aria-label="Contacto rápido por WhatsApp">
+<a class="qb-wa-float" href="https://wa.me/51940666997" data-wa aria-label="Chatea por WhatsApp con Quick &amp; Better al 940 666 997 (abre en una pestaña nueva)">
+  <span class="qb-wa-float__label" aria-hidden="true">
+    <span class="qb-wa-float__hello">¿Hablamos?</span>
+    <span class="qb-wa-float__number">940 666 997</span>
+  </span>
+  <span class="qb-wa-float__btn">
+    <svg class="qb-icon qb-icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </span>
+</a>
+</aside>
+<!-- /INCLUDE:footer -->
+</body>
+</html>

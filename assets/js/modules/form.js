@@ -152,6 +152,19 @@
 
       form.setAttribute('novalidate', '');
 
+      /* Valores iniciales por página (p. ej. flotas: data-preset-tipo="empresa") */
+      function aplicarPresets() {
+        if (!contenedor) return;
+        var pTipo = contenedor.closest('[data-preset-tipo]');
+        var pServ = contenedor.closest('[data-preset-servicio]');
+        if (pTipo) {
+          var radio = form.querySelector('input[name="tipo"][value="' + pTipo.getAttribute('data-preset-tipo') + '"]');
+          if (radio) radio.checked = true;
+        }
+        if (pServ && form.elements.servicio) form.elements.servicio.value = pServ.getAttribute('data-preset-servicio');
+      }
+      aplicarPresets();
+
       /* Particular / Empresa */
       function actualizarTipo() {
         var esEmpresa = valor(form, 'tipo') === 'empresa';
@@ -261,6 +274,7 @@
             tocados = {};
             form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
             form.querySelectorAll('.qb-field__error').forEach(function (el) { el.textContent = ''; });
+            aplicarPresets();
             actualizarTipo();
             exito.hidden = true;
             form.hidden = false;
