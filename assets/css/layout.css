@@ -371,10 +371,11 @@
     padding-bottom: 0;
   }
 
-  /* En páginas internas la foto ocupa solo la mitad derecha: así el sujeto
-     no queda bajo el panel aunque esté a la izquierda de la foto. */
+  /* En páginas internas la foto empieza donde termina el panel inclinado:
+     así el sujeto no queda debajo aunque esté a la izquierda de la foto.
+     Cada página puede ajustarlo con --media-left en .qb-hero__media. */
   .qb-page-hero .qb-hero__media {
-    left: 50%;
+    left: var(--media-left, 50%);
   }
 }
 

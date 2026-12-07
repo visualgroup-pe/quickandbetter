@@ -67,17 +67,16 @@ tools/
 - **Servicios como índice:** 4 filas grandes. En escritorio, la foto vertical de la derecha cambia según la fila con
   el cursor o el foco (solo CSS, `:has()`); en móvil cada fila lleva su miniatura. Los `id` `servicio-*` se mantienen.
 - **Flotas como orden de trabajo:** lo que incluye el servicio, como una hoja de taller sobre la foto del asesor.
-- **Por qué Quick & Better:** foto vertical y 3 razones en lista, sin íconos.
+- **Así trabajamos** (`#como-trabajamos`): los 4 pasos de la visita (recibimos, encontramos la causa, te explicamos,
+  hacemos el trabajo), con fotos en paralelogramo a −10.6°. Va numerado porque es un orden real.
+- **Por qué Quick & Better:** panorámica del equipo con el borde inferior en diagonal, y 3 razones en lista, sin íconos.
+- **Dentro del taller:** mosaico de 5 fotos (pintura, cabina, lavado, detalle de pintura, secado).
 - Menos antetítulos: solo donde dicen algo que el título no dice.
 
 ## Fotos: cómo reemplazarlas
 
-Doce espacios ya tienen **fotos reales** (recortadas con el encuadre de `FOCO` y, si hace falta acercarse, `RECORTE`
-en `tools/imagenes.py`): `01` hero (inspección con lámpara en cabina), `02` diagnóstico (tablet), `03` mantenimiento
-(aceite), `04` reparación (pulido de faro: **provisional**, falta una foto de motor o caja), `05` pintura (pistola en
-cabina), `06` pick-up, `07` furgoneta y `08` camión (frente a la sede La Molina), `09` flota (las tres unidades juntas:
-hero de `flotas.html` y foto de la orden de trabajo en la home), `12` (tratamiento cerámico) y `13`/`14` fachadas de las sedes.
-El resto siguen siendo **placeholders de marca** con el nombre definitivo del archivo escrito.
+Casi todos los espacios tienen **fotos reales** del cliente (recortadas con `FOCO` y, si hace falta acercarse, `RECORTE`
+en `tools/imagenes.py`). Solo `11-grua` sigue como placeholder, y está sin uso.
 
 El encuadre del hero se ajusta por página con variables CSS en `.qb-hero__media`:
 `--foco` (escritorio) y `--foco-movil` (móvil), con valores de `object-position` (p. ej. `style="--foco: 30% 35%"`).
@@ -96,9 +95,12 @@ En WordPress puede salir de un campo ACF.
 | `05-pintura` | 1200×800 | Auto en cabina de pintura / horno |
 | `06-pickup` · `07-furgoneta` · `08-camion` | 1200×900 (4:3) | Cada tipo de vehículo comercial en el taller (deja aire abajo a la izquierda: ahí va la etiqueta) |
 | `09-flota-patio` | 1200×675 (16:9) | Varias unidades de una flota (hero de `flotas.html` y foto de flotas en la home) |
-| `10-asesor-checklist` | 1200×800 | Asesor con checklist o tablet junto a una unidad (hoy sin uso: reservado) |
+| `10-asesor-checklist` | 1200×675 (16:9) | Asesor con checklist junto a las unidades (foto de flotas en la home) |
 | `11-grua` | 1200×800 | Grúa trasladando un vehículo |
-| `12-equipo` | 1200×900 | Equipo de técnicos con uniforme (en la home se usa el recorte vertical `12-equipo-v`) |
+| `12-equipo` | 1600×700 | Técnicos trabajando en los elevadores (panorámica de «Por qué Quick & Better») |
+| `18-recepcion` · `19-inspeccion` · `20-explicacion` · `21-trabajo` | 800×1000 (4:5) | Los 4 pasos de «Así trabajamos» |
+| `22-taller-pintura` | 1600×680 | Área de pintura (foto ancha de «Dentro del taller») |
+| `23-cabina` · `24-lavado` · `25-pintura-detalle` · `26-secado` | 800×1000 (4:5) | Resto del mosaico «Dentro del taller» |
 | `13-sede-salamanca` · `14-sede-lamolina` | 1200×675 (16:9) | Fachada de cada sede, reconocible desde la calle (ya tienen las fotos reales que envió el cliente) |
 | `15-blog-mantenimiento` · `16-blog-diagnostico` · `17-blog-flotas` | 1200×675 (16:9) | Fotos de los artículos del blog |
 | `clientes/logo-1.svg` … `logo-8.svg` | SVG (o PNG transparente de unos 400×160) | Logos de clientes, con su autorización |
@@ -146,7 +148,7 @@ Sin JavaScript el botón sigue abriendo WhatsApp directamente.
 ```
 style.css  functions.php  front-page.php  page-flotas.php  single-servicio.php  archive-servicio.php
 header.php (partials/head + header)   footer.php (partials/footer)
-template-parts/  hero.php  cifras.php  servicios.php  comerciales.php  flota.php  por-que.php
+template-parts/  hero.php  cifras.php  servicios.php  como-trabajamos.php  comerciales.php  flota.php  por-que.php  galeria.php
                  clientes.php  contacto.php  form-cita.php  sedes.php  blog.php  icons.php
 assets/  (esta misma carpeta)
 ```
@@ -166,7 +168,7 @@ assets/  (esta misma carpeta)
 | Página de opciones «Quick & Better» | teléfono/WhatsApp, mensaje prellenado, correo, redes, cifras (número del odómetro; repetidor de 3 datos: cifra, etiqueta), clientes (repetidor: logo, nombre) |
 | CPT **Servicios** (`servicio`) | ícono, bajada, imagen, «qué incluye» (repetidor: ícono, título, texto), pasos (repetidor), FAQ (repetidor), valor del select del formulario |
 | CPT o repetidor **Sedes** | nombre, dirección, referencia, foto, URL del mapa, lat/long, horario (alimenta las tarjetas y el JSON-LD) |
-| Home (front-page) | textos del hero, servicios (repetidor: nombre, bajada, foto vertical, enlace), comerciales, flota (repetidor de ítems de la orden de trabajo) y «por qué» (repetidor de razones) |
+| Home (front-page) | textos del hero, servicios (repetidor: nombre, bajada, foto vertical, enlace), comerciales, flota (repetidor de ítems de la orden de trabajo), «así trabajamos» (repetidor: foto, título, texto), «por qué» (repetidor de razones) y galería (campo de galería ACF) |
 | Entradas (blog nativo) | se listan las 3 últimas con `WP_Query` en `blog.php` |
 
 **3. Formulario:** Contact Form 7 o WPForms con el marcado y las clases `qb-` de `form-cita.html`,

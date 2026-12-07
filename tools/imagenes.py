@@ -35,9 +35,9 @@ FOTOS = {
     "07-furgoneta": (1200, 900, [600], "Furgoneta o minivan comercial"),
     "08-camion": (1200, 900, [600], "Camión liviano de reparto"),
     "09-flota-patio": (1200, 675, [600], "Varias unidades de una flota frente al taller"),
-    "10-asesor-checklist": (1200, 800, [600], "Asesor con checklist / tablet junto a una unidad"),
+    "10-asesor-checklist": (1200, 675, [600], "Asesor con checklist junto a las unidades"),
     "11-grua": (1200, 800, [600], "Grúa trasladando un vehículo"),
-    "12-equipo": (1200, 900, [600], "Equipo de técnicos con uniforme de la marca"),
+    "12-equipo": (1600, 700, [800], "Equipo de técnicos trabajando en los elevadores"),
     "13-sede-salamanca": (1200, 675, [600], "Fachada de la sede Salamanca (Ate)"),
     "14-sede-lamolina": (1200, 675, [600], "Fachada de la sede La Molina"),
     "15-blog-mantenimiento": (1200, 675, [600], "Foto del artículo: mantenimiento preventivo"),
@@ -48,7 +48,17 @@ FOTOS = {
     "03-mantenimiento-v": (800, 1000, [480], "Mantenimiento (vertical)"),
     "04-reparacion-v": (800, 1000, [480], "Reparación (vertical)"),
     "05-pintura-v": (800, 1000, [480], "Pintura (vertical)"),
-    "12-equipo-v": (800, 1000, [480], "Equipo (vertical)"),
+    # «Así trabajamos» (verticales 4:5)
+    "18-recepcion": (800, 1000, [480], "Recepción: el cliente entrega las llaves"),
+    "19-inspeccion": (800, 1000, [480], "Inspección bajo el vehículo en elevador"),
+    "20-explicacion": (800, 1000, [480], "El técnico explica el diagnóstico al cliente"),
+    "21-trabajo": (800, 1000, [480], "Dos técnicos trabajando bajo un vehículo"),
+    # «Dentro del taller» (galería)
+    "22-taller-pintura": (1600, 680, [800], "Área de pintura con cabina"),
+    "23-cabina": (800, 1000, [480], "Pick-up en la cabina de pintura"),
+    "24-lavado": (800, 1000, [480], "Lavado con espuma"),
+    "25-pintura-detalle": (800, 1000, [480], "Pintura y pistola junto a la cabina"),
+    "26-secado": (800, 1000, [480], "Secado a mano"),
 }
 
 # Las versiones "-v" usan el original de su foto base (02-diagnostico-v → originales/02-diagnostico.*)
@@ -59,11 +69,15 @@ def origen_de(nombre):
 # Las fotos provisionales son verticales: "y" elige qué franja horizontal se conserva.
 FOCO = {
     "01-hero-diagnostico": (0.5, 0.62),
-    "02-diagnostico": (0.5, 0.32),
-    "03-mantenimiento": (0.5, 0.43),
-    "04-reparacion": (0.5, 0.49),
-    "05-pintura": (0.5, 0.41),
-    "12-equipo": (0.5, 0.19),
+    "02-diagnostico": (0.5, 0.77),
+    "03-mantenimiento": (0.5, 0.61),
+    "04-reparacion": (0.5, 0.66),
+    "05-pintura": (0.5, 0.66),
+    "12-equipo": (0.5, 0.6),
+    "15-blog-mantenimiento": (0.5, 0.73),
+    "16-blog-diagnostico": (0.5, 0.65),
+    "17-blog-flotas": (0.5, 0.68),
+    "19-inspeccion": (0.5, 0.42),
     "13-sede-salamanca": (0.5, 0.15),  # conserva el letrero completo
     "14-sede-lamolina": (0.5, 0.5),
     # Vehículos comerciales frente a la sede La Molina: el vehículo queda al centro

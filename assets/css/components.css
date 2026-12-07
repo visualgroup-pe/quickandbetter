@@ -2821,12 +2821,11 @@ a.qb-topbar__item:hover {
 }
 
 /* ==========================================================================
-   Por qué Quick & Better: foto vertical + 3 razones
+   Por qué Quick & Better: panorámica del equipo + texto y 3 razones
    ========================================================================== */
 .qb-why2__grid {
   display: grid;
   gap: var(--sp-7);
-  align-items: center;
 }
 
 .qb-why2__media {
@@ -2839,15 +2838,16 @@ a.qb-topbar__item:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 30% 50%;
 }
 
 .qb-why2__content {
   display: grid;
   gap: var(--sp-5);
+  align-items: start;
 }
 
 .qb-reasons {
-  margin-top: var(--sp-3);
   border-top: 2px solid var(--azul-marca);
 }
 
@@ -2871,20 +2871,157 @@ a.qb-topbar__item:hover {
 }
 
 @media (min-width: 768px) {
+  .qb-why2__media {
+    aspect-ratio: 16 / 7;
+    /* borde inferior a −10.6°: en 16:7, tan(10.6°)·ancho = 42.8% del alto */
+    clip-path: polygon(0 0, 100% 0, 100% 57.2%, 0 100%);
+  }
+
   .qb-reasons__item {
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
     gap: var(--sp-6);
   }
 }
 
 @media (min-width: 1024px) {
   .qb-why2__grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(3rem, 6vw, 6rem);
+    gap: var(--sp-6);
   }
 
-  .qb-why2__media {
-    aspect-ratio: 4 / 5;
-    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+  .qb-why2__content {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
   }
+
+  .qb-why2__content > h2,
+  .qb-why2__content > .qb-lead {
+    grid-column: 1;
+  }
+
+  .qb-why2__content > .qb-reasons {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+/* ==========================================================================
+   Así trabajamos: 4 pasos de la visita, fotos en paralelogramo a −10.6°
+   (como los tambores del odómetro y las barras del logo)
+   ========================================================================== */
+.qb-steps__heading {
+  margin-bottom: var(--sp-6);
+}
+
+.qb-steps__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-6) var(--sp-4);
+  counter-reset: paso;
+}
+
+.qb-steps__item {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  counter-increment: paso;
+}
+
+.qb-steps__photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  margin-bottom: var(--sp-3);
+  background: var(--azul-marca);
+  /* 4:5 → tan(10.6°)·alto = 23.4% del ancho */
+  clip-path: polygon(23.4% 0, 100% 0, 76.6% 100%, 0 100%);
+}
+
+.qb-steps__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qb-steps__title {
+  font-size: var(--fs-h4);
+  line-height: 1.2;
+}
+
+.qb-steps__title::before {
+  content: counter(paso, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-titulo);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--naranja-texto-gris);
+}
+
+.qb-steps__text {
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--color-texto-cuerpo);
+}
+
+@media (min-width: 768px) {
+  .qb-steps__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-5);
+  }
+}
+
+/* ==========================================================================
+   Dentro del taller: mosaico de fotos
+   ========================================================================== */
+.qb-gallery__title {
+  margin-bottom: var(--sp-6);
+}
+
+.qb-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.qb-gallery__item {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--azul-marca);
+}
+
+.qb-gallery__item--a {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 7;
+}
+
+.qb-gallery__item picture {
+  display: block;
+  height: 100%;
+}
+
+.qb-gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .qb-gallery__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, clamp(12rem, 18vw, 16rem));
+    grid-template-areas:
+      "a a b c"
+      "d e b c";
+    gap: var(--sp-3);
+  }
+
+  .qb-gallery__item {
+    aspect-ratio: auto;
+  }
+
+  .qb-gallery__item--a { grid-area: a; aspect-ratio: auto; }
+  .qb-gallery__item--b { grid-area: b; }
+  .qb-gallery__item--c { grid-area: c; }
+  .qb-gallery__item--d { grid-area: d; }
+  .qb-gallery__item--e { grid-area: e; }
 }
