@@ -97,7 +97,7 @@ En WordPress puede salir de un campo ACF.
 | `10-asesor-checklist` | 1200×800 | Asesor con checklist o tablet junto a una unidad |
 | `11-grua` | 1200×800 | Grúa trasladando un vehículo |
 | `12-equipo` | 1200×900 | Equipo de técnicos con uniforme (en la home se usa el recorte vertical `12-equipo-v`) |
-| `13-sede-salamanca` · `14-sede-lamolina` | 1200×800 | Fachada de cada sede, reconocible desde la calle |
+| `13-sede-salamanca` · `14-sede-lamolina` | 1200×675 (16:9) | Fachada de cada sede, reconocible desde la calle (ya tienen las fotos reales que envió el cliente) |
 | `15-blog-mantenimiento` · `16-blog-diagnostico` · `17-blog-flotas` | 1200×675 (16:9) | Fotos de los artículos del blog |
 | `clientes/logo-1.svg` … `logo-8.svg` | SVG (o PNG transparente de unos 400×160) | Logos de clientes, con su autorización |
 

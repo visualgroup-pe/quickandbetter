@@ -38,8 +38,8 @@ FOTOS = {
     "10-asesor-checklist": (1200, 800, [600], "Asesor con checklist / tablet junto a una unidad"),
     "11-grua": (1200, 800, [600], "Grúa trasladando un vehículo"),
     "12-equipo": (1200, 900, [600], "Equipo de técnicos con uniforme de la marca"),
-    "13-sede-salamanca": (1200, 800, [600], "Fachada de la sede Salamanca (Ate)"),
-    "14-sede-lamolina": (1200, 800, [600], "Fachada de la sede La Molina"),
+    "13-sede-salamanca": (1200, 675, [600], "Fachada de la sede Salamanca (Ate)"),
+    "14-sede-lamolina": (1200, 675, [600], "Fachada de la sede La Molina"),
     "15-blog-mantenimiento": (1200, 675, [600], "Foto del artículo: mantenimiento preventivo"),
     "16-blog-diagnostico": (1200, 675, [600], "Foto del artículo: luces del tablero"),
     "17-blog-flotas": (1200, 675, [600], "Foto del artículo: gestión de flotas"),
@@ -64,6 +64,8 @@ FOCO = {
     "04-reparacion": (0.5, 0.49),
     "05-pintura": (0.5, 0.41),
     "12-equipo": (0.5, 0.19),
+    "13-sede-salamanca": (0.5, 0.15),  # conserva el letrero completo
+    "14-sede-lamolina": (0.5, 0.5),
 }
 
 AZUL_MARCA = (8, 43, 74)
