@@ -14,12 +14,11 @@
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/layout.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<link rel="stylesheet" href="assets/css/animations.css">
+<!-- Montserrat sin bloquear el render (display=swap + respaldo con métricas ajustadas en tokens.css) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap"></noscript>
+<!-- CSS empaquetado por tools/build.py desde tokens, base, layout, components y animations.css -->
+<link rel="stylesheet" href="assets/css/qb.min.css">
 <script src="assets/js/modules/whatsapp.js" defer></script>
 <script src="assets/js/modules/nav.js" defer></script>
 <script src="assets/js/modules/reveal.js" defer></script>
@@ -470,6 +469,7 @@
 </footer>
 
 <!-- SECTION: whatsapp flotante -->
+<aside aria-label="Contacto rápido por WhatsApp">
 <a class="qb-wa-float" href="https://wa.me/51940666997" data-wa aria-label="Chatea por WhatsApp con Quick &amp; Better al 940 666 997 (abre en una pestaña nueva)">
   <span class="qb-wa-float__label" aria-hidden="true">
     <span class="qb-wa-float__hello">¿Hablamos?</span>
@@ -479,6 +479,7 @@
     <svg class="qb-icon qb-icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </span>
 </a>
+</aside>
 <!-- /INCLUDE:footer -->
 </body>
 </html>

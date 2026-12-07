@@ -70,7 +70,7 @@
 
 .qb-hero__content > * {
   animation: qb-fade-up 600ms var(--ease) both;
-  animation-delay: calc(260ms + var(--hero-i, 0) * 90ms);
+  animation-delay: calc(140ms + var(--hero-i, 0) * 80ms);
 }
 
 .qb-hero__content > :nth-child(1) { --hero-i: 0; }
@@ -83,7 +83,7 @@
 /* Los checks aparecen en secuencia */
 .qb-hero .qb-checks li {
   animation: qb-fade-up 500ms var(--ease) both;
-  animation-delay: calc(560ms + var(--check-i, 0) * 110ms);
+  animation-delay: calc(420ms + var(--check-i, 0) * 100ms);
 }
 
 .qb-hero .qb-checks li:nth-child(1) { --check-i: 0; }

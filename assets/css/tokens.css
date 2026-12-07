@@ -4,6 +4,16 @@
    En WordPress: encolar primero (wp_enqueue_style 'qb-tokens').
    ========================================================================== */
 
+/* Respaldo con métricas de Montserrat: evita saltos (CLS) mientras carga la fuente */
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 113.4%;
+  ascent-override: 85.4%;
+  descent-override: 22.2%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* ---------- Color de marca ---------- */
   --azul-marca: #082b4a;   /* identidad, fondos principales */
@@ -34,7 +44,7 @@
   --color-foco: var(--naranja);
 
   /* ---------- Tipografía (solo Montserrat) ---------- */
-  --ff: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --ff: "Montserrat", "Montserrat Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --fw-cuerpo: 500;
   --fw-medio: 600;
   --fw-bold: 700;

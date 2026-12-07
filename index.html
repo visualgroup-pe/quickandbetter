@@ -31,12 +31,11 @@
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/layout.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<link rel="stylesheet" href="assets/css/animations.css">
+<!-- Montserrat sin bloquear el render (display=swap + respaldo con métricas ajustadas en tokens.css) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap"></noscript>
+<!-- CSS empaquetado por tools/build.py desde tokens, base, layout, components y animations.css -->
+<link rel="stylesheet" href="assets/css/qb.min.css">
 <script src="assets/js/modules/whatsapp.js" defer></script>
 <script src="assets/js/modules/nav.js" defer></script>
 <script src="assets/js/modules/reveal.js" defer></script>
@@ -143,7 +142,7 @@
 <a class="qb-skip-link" href="#contenido">Saltar al contenido</a>
 
 <!-- SECTION: masthead (template-parts/header.php) -->
-<div class="qb-masthead">
+<header class="qb-masthead">
   <!-- SECTION: topbar -->
   <div class="qb-topbar">
     <div class="qb-container qb-topbar__inner">
@@ -168,7 +167,7 @@
   </div>
 
   <!-- SECTION: header -->
-  <header class="qb-header">
+  <div class="qb-header">
     <div class="qb-container qb-header__inner">
       <a class="qb-header__logo" href="index.html" aria-label="Quick &amp; Better — Inicio">
         <img src="assets/img/logo-qb.svg" alt="Quick &amp; Better · Disfruta tu vehículo" width="918" height="286">
@@ -208,8 +207,8 @@
         </button>
       </div>
     </div>
-  </header>
-</div>
+  </div>
+</header>
 
 <!-- SECTION: menú móvil (fuera del masthead: un ancestro con transform rompería position:fixed) -->
 <div class="qb-nav-mobile" id="qb-nav-mobile" role="dialog" aria-modal="true" aria-label="Menú" inert>
@@ -997,6 +996,7 @@
 </footer>
 
 <!-- SECTION: whatsapp flotante -->
+<aside aria-label="Contacto rápido por WhatsApp">
 <a class="qb-wa-float" href="https://wa.me/51940666997" data-wa aria-label="Chatea por WhatsApp con Quick &amp; Better al 940 666 997 (abre en una pestaña nueva)">
   <span class="qb-wa-float__label" aria-hidden="true">
     <span class="qb-wa-float__hello">¿Hablamos?</span>
@@ -1006,6 +1006,7 @@
     <svg class="qb-icon qb-icon--fill" aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </span>
 </a>
+</aside>
 <!-- /INCLUDE:footer -->
 </body>
 </html>
