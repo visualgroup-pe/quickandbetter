@@ -1,7 +1,7 @@
 # Quick & Better — sitio web (HTML + CSS + JS vanilla)
 
 Rediseño de **quickandbetterperu.com**, listo para migrar a un tema de WordPress.
-Sin frameworks ni jQuery. Mobile-first, WCAG 2.2 AA, Lighthouse 99–100 en las cuatro categorías.
+Sin frameworks ni jQuery. Mobile-first, WCAG 2.2 AA, Lighthouse 97–100 en las cuatro categorías.
 
 | Página | Archivo | Uso en WordPress |
 |---|---|---|
@@ -27,6 +27,7 @@ assets/
   js/   main.js
         modules/  nav.js  reveal.js  counters.js  form.js  whatsapp.js  carousel.js  map.js  accordion.js
   img/  fotos (JPG + WebP), logo-qb.svg, og-image.jpg, favicons, clientes/logo-N.svg
+  fonts/ montserrat-latin.woff2  montserrat-italic-latin.woff2
   icons/sprite.svg   ← íconos SVG de trazo (se insertan en línea en cada página)
 tools/
   build.py      ← inserta los parciales en las páginas y genera qb.min.css
@@ -45,14 +46,22 @@ tools/
   Sobre naranja el texto va en azul-noche. El plata se usa solo en el logo.
 - Se añadió **un** token derivado: `--naranja-texto-gris: #a64f00`. Es el mismo naranja de texto, oscurecido
   porque `#b35500` sobre `#eef2f5` da 4.4:1 (no llega a AA). Solo se usa en antetítulos y enlaces de secciones grises.
-- Montserrat (Google Fonts, variable con cursiva). Se carga sin bloquear el render (`display=swap`) y con una
-  fuente de respaldo con métricas ajustadas, para que la página no salte al cambiar de fuente.
+- Montserrat **alojada en el sitio** (`assets/fonts/`, licencia SIL OFL 1.1): variable 500–800, normal y cursiva,
+  subconjunto latino. Se precarga, usa `display: swap` y tiene una fuente de respaldo con métricas ajustadas,
+  para que la página no salte al cambiar de fuente. No depende de Google Fonts (más rápido y sin terceros).
 - Diagonal de −10.6° en el panel del hero, los botones, la pestaña que separa secciones, los separadores de cifras,
   las etiquetas de vehículos y la marca de los antetítulos.
 
 ## Fotos: cómo reemplazarlas
 
-Las fotos actuales son **placeholders de marca** que llevan escrito el nombre definitivo del archivo.
+Seis espacios ya tienen **fotos reales provisionales** (verticales, recortadas con el encuadre de `FOCO` en `tools/imagenes.py`):
+`01` hero (inspección con lámpara en cabina), `02` diagnóstico (tablet), `03` mantenimiento (aceite), `04` reparación
+(pulido de faro: **provisional**, falta una foto de motor o caja), `05` pintura (pistola en cabina) y `12` (tratamiento cerámico).
+El resto siguen siendo **placeholders de marca** con el nombre definitivo del archivo escrito.
+
+El encuadre del hero se ajusta por página con variables CSS en `.qb-hero__media`:
+`--foco` (escritorio) y `--foco-movil` (móvil), con valores de `object-position` (p. ej. `style="--foco: 30% 35%"`).
+En WordPress puede salir de un campo ACF.
 
 1. Crea `assets/img/originales/` y coloca allí cada foto con el **mismo nombre base** (JPG o PNG en buena resolución).
 2. Ejecuta `python3 tools/imagenes.py optimizar` (requiere `pip install Pillow`).
@@ -60,7 +69,7 @@ Las fotos actuales son **placeholders de marca** que llevan escrito el nombre de
 
 | Archivo | Tamaño final | Qué debe mostrar |
 |---|---|---|
-| `01-hero-diagnostico` | 2400×1350 (16:9) | Técnico con escáner explicando el diagnóstico al cliente. **Sujeto en el tercio derecho**: a la izquierda va el panel azul |
+| `01-hero-diagnostico` | 1600×900 hoy · 2400×1350 con foto horizontal (16:9) | Técnico con escáner explicando el diagnóstico al cliente. **Sujeto en el tercio derecho**: a la izquierda va el panel azul |
 | `02-diagnostico` | 1200×800 (3:2) | Escáner conectado al OBD / pantalla con datos |
 | `03-mantenimiento` | 1200×800 | Cambio de aceite / filtros, auto en elevador |
 | `04-reparacion` | 1200×800 | Técnico trabajando en motor o caja |
@@ -140,6 +149,6 @@ reutilizando el mismo template-part y CSS, para que el equipo arme páginas desd
   menú móvil con trampa de foco, Esc y devolución del foco al botón.
 - `prefers-reduced-motion`: sin animaciones ni carrusel en movimiento. Sin JavaScript, el contenido y las cifras se ven igual.
 - Lighthouse (servidor con gzip y caché, como un hosting real), en móvil y escritorio:
-  - Home: 99 / 100 / 100 / 100, con CLS 0.
-  - Servicio: 100 / 100 / 100 / 100 y Flotas: 99 / 100 / 100 / 100 (medidas en móvil).
-  - Con las fotos reales el LCP subirá un poco. Optimízalas con `tools/imagenes.py` (calidad 78–82, WebP).
+  - Con las fotos reales provisionales, en móvil: Home 98, Servicio 97 y Flotas 98 en rendimiento,
+    y 100 en accesibilidad, buenas prácticas y SEO. En escritorio, la Home saca 100 en las cuatro. CLS 0 en todas.
+  - Optimiza cada foto nueva con `tools/imagenes.py` (calidad 78–82, WebP).

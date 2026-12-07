@@ -2,11 +2,10 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Montserrat sin bloquear el render (display=swap + respaldo con métricas ajustadas en tokens.css) -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap"></noscript>
+<!-- Montserrat alojada en el sitio (variable 500–800, normal y cursiva, subconjunto latino).
+     Se precarga y usa font-display: swap con un respaldo de métricas ajustadas (tokens.css). -->
+<link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- CSS empaquetado por tools/build.py desde tokens, base, layout, components y animations.css -->
 <link rel="stylesheet" href="assets/css/qb.min.css">
 <script src="assets/js/modules/whatsapp.js" defer></script>

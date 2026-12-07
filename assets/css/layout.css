@@ -130,17 +130,30 @@
   --color-texto: var(--blanco);
 }
 
+/* --hero-foto: alto de la franja de foto que queda bajo el panel en móvil.
+   --foco / --foco-movil: encuadre de la foto (object-position); se puede fijar por página. */
+.qb-hero {
+  --hero-foto: clamp(11rem, 52vw, 22rem);
+}
+
+/* Móvil: la foto ocupa solo la franja inferior (bajo el borde diagonal del panel) */
 .qb-hero__media {
   position: absolute;
-  inset: 0;
+  inset: auto 0 0;
+  height: calc(var(--hero-foto) + 18.7vw + var(--sp-6));
   z-index: -2;
+}
+
+.qb-hero__media picture {
+  display: block;
+  height: 100%;
 }
 
 .qb-hero__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 70% 40%;
+  object-position: var(--foco-movil, var(--foco, 70% 40%));
 }
 
 /* Velo azul en móvil */
@@ -153,7 +166,7 @@
 
 .qb-hero__inner {
   position: relative;
-  padding-bottom: clamp(11rem, 52vw, 22rem); /* deja ver la foto bajo la franja */
+  padding-bottom: var(--hero-foto); /* deja ver la foto bajo la franja */
 }
 
 /* Móvil: franja superior con borde diagonal abajo */
@@ -212,8 +225,13 @@
     display: none;
   }
 
+  .qb-hero__media {
+    inset: 0;
+    height: auto;
+  }
+
   .qb-hero__media img {
-    object-position: 85% 45%;
+    object-position: var(--foco, 85% 45%);
   }
 
   .qb-hero__inner {
@@ -428,14 +446,20 @@
   --color-texto: var(--blanco);
 }
 
-.qb-page-hero .qb-hero__inner {
-  padding-bottom: clamp(8rem, 40vw, 16rem);
+.qb-page-hero {
+  --hero-foto: clamp(8rem, 40vw, 16rem);
 }
 
 @media (min-width: 1024px) {
   .qb-page-hero .qb-hero__inner {
     min-height: clamp(26rem, 55vh, 34rem);
     padding-bottom: 0;
+  }
+
+  /* En páginas internas la foto ocupa solo la mitad derecha: así el sujeto
+     no queda bajo el panel aunque esté a la izquierda de la foto. */
+  .qb-page-hero .qb-hero__media {
+    left: 50%;
   }
 }
 

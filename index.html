@@ -22,18 +22,17 @@
 
 <!-- LCP: la foto del hero se pide antes que todo -->
 <link rel="preload" as="image" type="image/webp" fetchpriority="high"
-      imagesrcset="assets/img/01-hero-diagnostico-800.webp 800w, assets/img/01-hero-diagnostico-1600.webp 1600w, assets/img/01-hero-diagnostico.webp 2400w"
+      imagesrcset="assets/img/01-hero-diagnostico-800.webp 800w, assets/img/01-hero-diagnostico.webp 1600w"
       imagesizes="100vw">
 <!-- INCLUDE:head -->
 <meta name="theme-color" content="#082b4a">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Montserrat sin bloquear el render (display=swap + respaldo con métricas ajustadas en tokens.css) -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500..800;1,500..800&amp;display=swap"></noscript>
+<!-- Montserrat alojada en el sitio (variable 500–800, normal y cursiva, subconjunto latino).
+     Se precarga y usa font-display: swap con un respaldo de métricas ajustadas (tokens.css). -->
+<link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- CSS empaquetado por tools/build.py desde tokens, base, layout, components y animations.css -->
 <link rel="stylesheet" href="assets/css/qb.min.css">
 <script src="assets/js/modules/whatsapp.js" defer></script>
@@ -268,10 +267,10 @@
 
   <!-- SECTION: hero -->
   <section class="qb-hero" id="inicio" aria-labelledby="hero-title">
-    <div class="qb-hero__media">
+    <div class="qb-hero__media" style="--foco-movil: 80% 45%">
       <picture>
-        <source type="image/webp" srcset="assets/img/01-hero-diagnostico-800.webp 800w, assets/img/01-hero-diagnostico-1600.webp 1600w, assets/img/01-hero-diagnostico.webp 2400w" sizes="100vw">
-        <img src="assets/img/01-hero-diagnostico-1600.jpg" srcset="assets/img/01-hero-diagnostico-800.jpg 800w, assets/img/01-hero-diagnostico-1600.jpg 1600w, assets/img/01-hero-diagnostico.jpg 2400w" sizes="100vw" width="2400" height="1350" fetchpriority="high" decoding="async" alt="Técnico de Quick &amp; Better explica a un cliente el diagnóstico de su auto con un escáner">
+        <source type="image/webp" srcset="assets/img/01-hero-diagnostico-800.webp 800w, assets/img/01-hero-diagnostico.webp 1600w" sizes="100vw">
+        <img src="assets/img/01-hero-diagnostico.jpg" srcset="assets/img/01-hero-diagnostico-800.jpg 800w, assets/img/01-hero-diagnostico.jpg 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" decoding="async" alt="Técnico de Quick &amp; Better revisa con una lámpara el acabado de una camioneta en la cabina de pintura">
       </picture>
     </div>
     <div class="qb-container qb-hero__inner">
@@ -345,7 +344,7 @@
           <div class="qb-card__media qb-media qb-media--3x2">
             <picture>
               <source type="image/webp" srcset="assets/img/02-diagnostico-600.webp 600w, assets/img/02-diagnostico.webp 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw">
-              <img src="assets/img/02-diagnostico-600.jpg" srcset="assets/img/02-diagnostico-600.jpg 600w, assets/img/02-diagnostico.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Escáner de diagnóstico conectado al puerto OBD de un auto">
+              <img src="assets/img/02-diagnostico-600.jpg" srcset="assets/img/02-diagnostico-600.jpg 600w, assets/img/02-diagnostico.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico de Quick &amp; Better revisa en una tablet de diagnóstico los datos de una camioneta">
             </picture>
           </div>
           <div class="qb-card__body">
@@ -361,7 +360,7 @@
           <div class="qb-card__media qb-media qb-media--3x2">
             <picture>
               <source type="image/webp" srcset="assets/img/03-mantenimiento-600.webp 600w, assets/img/03-mantenimiento.webp 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw">
-              <img src="assets/img/03-mantenimiento-600.jpg" srcset="assets/img/03-mantenimiento-600.jpg 600w, assets/img/03-mantenimiento.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico realizando cambio de aceite con el auto en el elevador">
+              <img src="assets/img/03-mantenimiento-600.jpg" srcset="assets/img/03-mantenimiento-600.jpg 600w, assets/img/03-mantenimiento.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico de Quick &amp; Better revisa el nivel de aceite de una camioneta con el capó abierto">
             </picture>
           </div>
           <div class="qb-card__body">
@@ -377,7 +376,7 @@
           <div class="qb-card__media qb-media qb-media--3x2">
             <picture>
               <source type="image/webp" srcset="assets/img/04-reparacion-600.webp 600w, assets/img/04-reparacion.webp 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw">
-              <img src="assets/img/04-reparacion-600.jpg" srcset="assets/img/04-reparacion-600.jpg 600w, assets/img/04-reparacion.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico reparando el motor de un vehículo">
+              <img src="assets/img/04-reparacion-600.jpg" srcset="assets/img/04-reparacion-600.jpg 600w, assets/img/04-reparacion.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico de Quick &amp; Better pule el faro delantero de una camioneta">
             </picture>
           </div>
           <div class="qb-card__body">
@@ -393,7 +392,7 @@
           <div class="qb-card__media qb-media qb-media--3x2">
             <picture>
               <source type="image/webp" srcset="assets/img/05-pintura-600.webp 600w, assets/img/05-pintura.webp 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw">
-              <img src="assets/img/05-pintura-600.jpg" srcset="assets/img/05-pintura-600.jpg 600w, assets/img/05-pintura.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Auto dentro de la cabina de pintura con horno">
+              <img src="assets/img/05-pintura-600.jpg" srcset="assets/img/05-pintura-600.jpg 600w, assets/img/05-pintura.jpg 1200w" sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw" width="1200" height="800" loading="lazy" decoding="async" alt="Técnico de Quick &amp; Better con mascarilla pinta una camioneta con pistola en la cabina">
             </picture>
           </div>
           <div class="qb-card__body">
@@ -568,7 +567,7 @@
         <div class="qb-media qb-media--4x3">
           <picture>
             <source type="image/webp" srcset="assets/img/12-equipo-600.webp 600w, assets/img/12-equipo.webp 1200w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw">
-            <img src="assets/img/12-equipo-600.jpg" srcset="assets/img/12-equipo-600.jpg 600w, assets/img/12-equipo.jpg 1200w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async" alt="Equipo de técnicos de Quick &amp; Better con uniforme en el taller">
+            <img src="assets/img/12-equipo-600.jpg" srcset="assets/img/12-equipo-600.jpg 600w, assets/img/12-equipo.jpg 1200w" sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async" alt="Técnico de Quick &amp; Better aplica tratamiento cerámico sobre el capó de un auto">
           </picture>
         </div>
         <p class="qb-plate">

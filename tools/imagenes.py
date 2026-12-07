@@ -24,7 +24,9 @@ ORIGINALES = IMG / "originales"
 
 # nombre: (ancho, alto, variantes, descripción para el placeholder)
 FOTOS = {
-    "01-hero-diagnostico": (2400, 1350, [800, 1600], "Técnico con escáner explicando el diagnóstico al cliente"),
+    # Hero: 1600×900 mientras la foto provisional sea vertical (no se amplía).
+    # Con una foto horizontal en alta, sube a (2400, 1350, [800, 1600]) y añade 2400w al srcset.
+    "01-hero-diagnostico": (1600, 900, [800], "Técnico con escáner explicando el diagnóstico al cliente"),
     "02-diagnostico": (1200, 800, [600], "Escáner conectado al puerto OBD, pantalla con datos"),
     "03-mantenimiento": (1200, 800, [600], "Cambio de aceite / filtros en elevador"),
     "04-reparacion": (1200, 800, [600], "Técnico trabajando en motor o caja"),
@@ -41,6 +43,17 @@ FOTOS = {
     "15-blog-mantenimiento": (1200, 675, [600], "Foto del artículo: mantenimiento preventivo"),
     "16-blog-diagnostico": (1200, 675, [600], "Foto del artículo: luces del tablero"),
     "17-blog-flotas": (1200, 675, [600], "Foto del artículo: gestión de flotas"),
+}
+
+# Punto de encuadre por foto (x, y de 0 a 1) para el recorte. Por defecto, centrado.
+# Las fotos provisionales son verticales: "y" elige qué franja horizontal se conserva.
+FOCO = {
+    "01-hero-diagnostico": (0.5, 0.62),
+    "02-diagnostico": (0.5, 0.32),
+    "03-mantenimiento": (0.5, 0.43),
+    "04-reparacion": (0.5, 0.49),
+    "05-pintura": (0.5, 0.41),
+    "12-equipo": (0.5, 0.19),
 }
 
 AZUL_MARCA = (8, 43, 74)
@@ -128,7 +141,7 @@ def cmd_optimizar():
         if not origen:
             continue
         img = ImageOps.exif_transpose(Image.open(origen)).convert("RGB")
-        img = ImageOps.fit(img, (w, h), Image.LANCZOS, centering=(0.5, 0.5))
+        img = ImageOps.fit(img, (w, h), Image.LANCZOS, centering=FOCO.get(nombre, (0.5, 0.5)))
         guardar(img, nombre, w, variantes)
         hechos += 1
         print("ok", nombre)

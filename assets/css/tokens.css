@@ -5,6 +5,24 @@
    ========================================================================== */
 
 /* Respaldo con métricas de Montserrat: evita saltos (CLS) mientras carga la fuente */
+/* Montserrat (SIL Open Font License 1.1), variable 500–800, subconjunto latino
+   (incluye tildes, ñ, ¿ ¡, º y guiones). Archivos en assets/fonts/. */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("../fonts/montserrat-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: italic;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("../fonts/montserrat-italic-latin.woff2") format("woff2");
+}
+
 @font-face {
   font-family: "Montserrat Fallback";
   src: local("Arial"), local("Helvetica"), local("Liberation Sans");
